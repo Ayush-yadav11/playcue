@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<title>Songless — name the song from 0.1s</title>
+<meta name="description" content="Name the song from 0.1 seconds of audio. Widen the clip if you must, the less you needed the more it's worth.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9835;</text></svg>">
+</head>
+<body>
+<main id="app">
+
+  <header class="top">
+    <div class="brand">Songless</div>
+    <div class="best">Best <span id="bestScore">0</span></div>
+  </header>
+
+  <!-- START -->
+  <section id="screen-start" class="screen">
+    <h1>Name the song from <em>0.1s</em></h1>
+    <p class="lede">Five songs. Play the sliver. Widen it only if you must, because the less you needed, the more it's worth.</p>
+
+    <details class="opts" id="opts">
+      <summary>Round options <span class="summary-note" id="optSummary"></span></summary>
+      <div class="opt-block">
+        <div class="opt-label">Genres</div>
+        <div class="chips" id="genres"></div>
+      </div>
+      <div class="opt-block">
+        <div class="opt-label">Era</div>
+        <div class="chips" id="eras"></div>
+      </div>
+    </details>
+
+    <button id="start" class="primary wide">Start a run</button>
+    <p class="meta" id="poolInfo"></p>
+
+    <details class="how">
+      <summary>How it works</summary>
+      <ul>
+        <li>Press play to hear the first 0.1 seconds.</li>
+        <li>Drag the waveform or use <b>+1s</b> to unlock more of the clip. Every unlock lowers what the song is worth.</li>
+        <li>Type a title or artist, then tap the song in the list to commit the guess.</li>
+        <li>A wrong guess costs 500 and the song carries on. You can keep guessing.</li>
+        <li>Five songs, one from each difficulty band, scored out of 50,000.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen hidden">
+    <div class="hud">
+      <div class="dots" id="dots"></div>
+      <div class="total"><span id="total">0</span><small> pts</small></div>
+    </div>
+
+    <div class="card">
+      <div id="stage-play">
+        <canvas id="wave" height="120" aria-label="Waveform, drag to unlock more of the clip"></canvas>
+        <div class="wave-meta">
+          <span id="clipLabel">0.10s</span>
+          <span id="worth">10,000 pts</span>
+        </div>
+
+        <div class="controls">
+          <button id="play" class="play" aria-label="Play clip">
+            <span id="playIcon">▶</span>
+          </button>
+          <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
+          <button id="extend" class="ghost">+1s</button>
+        </div>
+
+        <div class="answer">
+          <input id="guess" type="search" placeholder="Type a song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Guess the song">
+          <ul id="results" class="results" hidden></ul>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="wrongs" id="wrongs"></div>
+
+        <div class="card-actions">
+          <button id="skip" class="ghost">Skip</button>
+        </div>
+      </div>
+
+      <div id="stage-reveal" class="hidden">
+        <div class="reveal">
+          <img id="art" alt="" loading="lazy">
+          <div class="reveal-info">
+            <div class="reveal-title" id="revealTitle"></div>
+            <div class="reveal-artist" id="revealArtist"></div>
+            <div class="reveal-year" id="revealYear"></div>
+          </div>
+        </div>
+        <div class="reveal-points" id="revealPoints"></div>
+        <button id="revealPlay" class="ghost wide-ghost">Play the clip</button>
+        <button id="next" class="primary wide">Next song</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen hidden">
+    <h2 id="endHeadline">Run over</h2>
+    <div class="final"><span id="finalScore">0</span><small> / 50,000</small></div>
+    <p class="meta" id="endNote"></p>
+    <ol class="summary" id="summary"></ol>
+    <button id="again" class="primary wide">Play another run</button>
+  </section>
+
+  <footer class="foot">
+    Audio previews stream from Apple's catalogue. <span id="countNote"></span>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

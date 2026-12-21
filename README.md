@@ -1,0 +1,108 @@
+# Songless
+
+A small browser game: name the song from 0.1 seconds of audio. Widen the clip if you must, because the less you needed, the more the song is worth.
+
+Five songs a run, one from each difficulty band, scored out of 50,000.
+
+No framework, no build step. Three files and a JSON catalogue.
+
+```
+index.html      markup
+styles.css      styles
+app.js          all the game logic, CONFIG at the top
+songs.json      the catalogue, edit freely
+scripts/add_songs.py   pull more songs in from the iTunes catalogue
+```
+
+## Run it
+
+```
+python3 -m http.server 8000
+```
+
+Open <http://localhost:8000>. It has to be served over http, not opened as a file, because the page fetches `songs.json` and the audio.
+
+## Adding songs
+
+Three ways, in order of laziness:
+
+**1. The script, by artist and title**
+
+```
+python3 scripts/add_songs.py "Daft Punk - One More Time" "M83 - Midnight City"
+python3 scripts/add_songs.py --file my-songs.txt        # one "Artist - Title" per line
+python3 scripts/add_songs.py --query "blinding lights"  # just look, do not add
+python3 scripts/add_songs.py --popularity 85 "Radiohead - Creep"
+```
+
+It looks each one up on iTunes, keeps the 30 second preview, artwork and year, and appends to `songs.json`. Duplicates are skipped, and anything with no preview is reported rather than added. It sleeps about a second between lookups because Apple rate limits the API.
+
+**2. By hand.** Add an object to the `songs` array:
+
+```json
+{
+  "id": "any-unique-string",
+  "title": "One More Time",
+  "artist": "Daft Punk",
+  "year": 2000,
+  "genre": "dance",
+  "popularity": 82,
+  "artwork": "https://.../300x300bb.jpg",
+  "preview": "https://.../file.m4a"
+}
+```
+
+`preview` is the only required field that does real work: it has to be a direct audio URL the browser can fetch, and the browser needs CORS on it. Apple's preview URLs have it. `artwork` can be empty. `popularity` (0-100) only decides the running order: the game sorts the pool by it and takes one song from each of five equal bands, easiest first. Leave it out and the song sits in the middle.
+
+**3. Both.** The script is a plain Python file with no dependencies, so change the `to_entry` function if you want different fields.
+
+## Tuning the game
+
+Everything lives in `CONFIG` at the top of `app.js`:
+
+| key | meaning |
+| --- | --- |
+| `songsPerRun` | songs in a run, default 5 |
+| `minClipMs` / `maxClipMs` | 100 ms to 30,000 ms. The previews are 30 seconds, so raising `maxClipMs` gives you silence |
+| `presetsMs` | the quick jump buttons |
+| `topPoints` / `basePoints` | what a song is worth at the shortest and longest clip |
+| `penaltyPerWrong` | what a wrong guess costs. The song keeps going either way |
+| `curve` | how fast the value falls as the clip grows |
+| `recentMemory` | how many recent songs to avoid re-dealing |
+
+## How the scoring works
+
+The clip slider is logarithmic, the way hearing is: 0.1s to 1s takes up as much of the bar as 3s to 30s.
+
+```
+s(ms)   = ln(ms / 100) / ln(300)                  // 0 at 0.1s, 1 at 30s
+worth   = max(3500, round(3500 + 6500 * (1 - s)^1.55))
+score   = max(0, worth - 500 * wrongGuesses)
+```
+
+Which gives:
+
+| clip | points |
+| --- | --- |
+| 0.1s | 10,000 |
+| 0.5s | 7,388 |
+| 1s | 6,417 |
+| 3s | 5,093 |
+| 10s | 4,006 |
+| 30s | 3,500 |
+
+A wrong guess costs 500 and the song carries on, so guessing blind is rarely the cheap option. Skip is zero.
+
+## How the answer box works
+
+It is a search-and-select, not free text. Every keystroke scores the catalogue against what you typed (exact title, title prefix, word boundary, artist, and so on) and shows the top matches. Tap one, or press Enter for the first. Titles are normalised first, so `The Weeknd` matches `Weeknd`, `Blinding Lights` matches `Blinding Lights (feat. ...)`, and ` - Remastered 2011` tails are ignored. See `scoreSong()` and `findCandidates()`.
+
+## Deploying
+
+GitHub Pages serves this repo as is, from the root of `main`. Nothing to build. Push and it is live.
+
+## A note on the audio
+
+Previews stream from Apple's catalogue, which the game does not host. Apple's terms describe those previews as promotional, for store content rather than entertainment, so a game like this sits outside them. Every site in this genre does the same thing and publishes a takedown page. Your call how far you want to take it. If you ever want it clean, the swap is `songs.json`: point `preview` at audio you have the rights to and nothing else changes.
+
+The starter catalogue was assembled from publicly listed chart and streaming data, with each preview URL checked live when it was built.
