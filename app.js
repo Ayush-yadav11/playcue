@@ -231,6 +231,9 @@ const AudioKit = {
 // ---------- state -----------------------------------------------------------
 const state = {
   catalogue: [],
+  playlists: [],
+  playlist: null,
+  playlistSongs: new Map(),
   pool: [],
   run: null,
   current: null,
@@ -280,7 +283,12 @@ async function boot() {
     return;
   }
 
+  await loadPlaylists();
+
   state.filters = loadJSON(STORE.settings, { genres: [], eras: [] });
+  state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
+    ? state.filters.playlist
+    : null;
   state.filters.genres = (state.filters.genres || []).filter((g) =>
     state.catalogue.some((s) => s.genre === g)
   );
@@ -291,8 +299,75 @@ async function boot() {
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
   buildFilters();
-  refreshPool();
+  buildPlaylistChips();
+  await ensurePlaylist(state.playlist);
+  await refreshPool();
   wire();
+}
+
+// ---------- playlists -------------------------------------------------------
+async function loadPlaylists() {
+  try {
+    const res = await fetch('playlists/index.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    state.playlists = (Array.isArray(data) ? data : data.playlists || []).filter((p) => p && p.slug);
+  } catch (_) {
+    state.playlists = [];
+  }
+}
+
+async function ensurePlaylist(slug) {
+  if (!slug) return null;
+  if (state.playlistSongs.has(slug)) return state.playlistSongs.get(slug);
+  try {
+    const res = await fetch('playlists/' + slug + '.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    const songs = (Array.isArray(data) ? data : data.songs || []).filter(
+      (s) => s && s.title && s.preview
+    );
+    state.playlistSongs.set(slug, songs);
+    return songs;
+  } catch (_) {
+    state.playlistSongs.set(slug, []);
+    return [];
+  }
+}
+
+function buildPlaylistChips() {
+  const box = $('playlists');
+  const block = $('playlistBlock');
+  box.innerHTML = '';
+  if (!state.playlists.length) {
+    block.classList.add('hidden');
+    return;
+  }
+  block.classList.remove('hidden');
+
+  const all = document.createElement('button');
+  all.className = 'chip';
+  all.textContent = 'All songs';
+  all.setAttribute('aria-pressed', String(!state.playlist));
+  all.addEventListener('click', () => selectPlaylist(null));
+  box.appendChild(all);
+
+  for (const list of state.playlists) {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = list.name + (list.count ? ' (' + list.count + ')' : '');
+    btn.setAttribute('aria-pressed', String(state.playlist === list.slug));
+    btn.addEventListener('click', () => selectPlaylist(list.slug));
+    box.appendChild(btn);
+  }
+}
+
+async function selectPlaylist(slug) {
+  state.playlist = slug;
+  persistFilters();
+  buildPlaylistChips();
+  await ensurePlaylist(slug);
+  await refreshPool();
 }
 
 // ---------- filters ---------------------------------------------------------
@@ -370,10 +445,21 @@ function buildFilters() {
   }
 }
 
-const persistFilters = () => saveJSON(STORE.settings, state.filters);
+const persistFilters = () =>
+  saveJSON(STORE.settings, {
+    genres: state.filters.genres,
+    eras: state.filters.eras,
+    playlist: state.playlist,
+  });
 
-function refreshPool() {
-  state.pool = state.catalogue.filter((song) => {
+async function refreshPool() {
+  let base = state.catalogue;
+  if (state.playlist) {
+    const songs = await ensurePlaylist(state.playlist);
+    base = songs || [];
+  }
+
+  state.pool = base.filter((song) => {
     if (state.filters.genres.length && !state.filters.genres.includes(song.genre || 'other')) return false;
     if (state.filters.eras.length) {
       const hit = state.filters.eras.some((label) => {
@@ -386,6 +472,8 @@ function refreshPool() {
   });
 
   const parts = [];
+  const list = state.playlists.find((p) => p.slug === state.playlist);
+  if (list) parts.push(list.name);
   if (state.filters.genres.length) parts.push(state.filters.genres.map((g) => GENRE_LABELS[g] || g).join(', '));
   if (state.filters.eras.length) parts.push(state.filters.eras.join(', '));
   $('optSummary').textContent = parts.join(' · ') || 'everything';
@@ -393,14 +481,32 @@ function refreshPool() {
   const enough = state.pool.length >= CONFIG.songsPerRun;
   $('start').disabled = !enough;
   $('poolInfo').textContent = enough
-    ? fmt(state.pool.length) + ' songs in this pool'
+    ? fmt(state.pool.length) + ' songs in ' + (list ? list.name : 'this pool')
     : 'That pool has ' + state.pool.length + ' songs, pick a wider filter.';
 }
 
 // ---------- dealing ---------------------------------------------------------
+const shuffle = (list) => {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+};
+
 function dealRun() {
-  const pool = [...state.pool].sort((a, b) => b.popularity - a.popularity);
   const recent = new Set(loadJSON(STORE.recent, []));
+  const fresh = state.pool.filter((s) => !recent.has(s.id));
+  const source = fresh.length >= CONFIG.songsPerRun ? fresh : state.pool;
+  const spreads = new Set(source.map((s) => s.popularity ?? 50));
+
+  // A playlist has no meaningful difficulty order, so just shuffle it.
+  if (spreads.size < 3 || source.length < CONFIG.songsPerRun * 3) {
+    return shuffle(source).slice(0, CONFIG.songsPerRun);
+  }
+
+  const pool = [...source].sort((a, b) => (b.popularity ?? 50) - (a.popularity ?? 50));
   const bands = CONFIG.songsPerRun;
   const per = Math.ceil(pool.length / bands);
   const picked = [];
@@ -408,8 +514,8 @@ function dealRun() {
   for (let i = 0; i < bands; i++) {
     let band = pool.slice(i * per, (i + 1) * per);
     if (!band.length) band = pool;
-    const fresh = band.filter((s) => !recent.has(s.id));
-    const from = fresh.length ? fresh : band;
+    const bandFresh = band.filter((s) => !recent.has(s.id));
+    const from = bandFresh.length ? bandFresh : band;
     const choice = from[Math.floor(Math.random() * from.length)];
     if (choice && !picked.some((p) => p.id === choice.id)) picked.push(choice);
   }

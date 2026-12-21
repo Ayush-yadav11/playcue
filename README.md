@@ -11,7 +11,10 @@ index.html      markup
 styles.css      styles
 app.js          all the game logic, CONFIG at the top
 songs.json      the catalogue, edit freely
-scripts/add_songs.py   pull more songs in from the iTunes catalogue
+playlists/      imported playlists, one JSON each, plus index.json
+scripts/add_songs.py        pull more songs in from the iTunes catalogue
+scripts/import_playlist.py  import a Spotify or Apple Music playlist
+.github/workflows/          the phone-friendly import Action
 ```
 
 ## Run it
@@ -55,6 +58,27 @@ It looks each one up on iTunes, keeps the 30 second preview, artwork and year, a
 `preview` is the only required field that does real work: it has to be a direct audio URL the browser can fetch, and the browser needs CORS on it. Apple's preview URLs have it. `artwork` can be empty. `popularity` (0-100) only decides the running order: the game sorts the pool by it and takes one song from each of five equal bands, easiest first. Leave it out and the song sits in the middle.
 
 **3. Both.** The script is a plain Python file with no dependencies, so change the `to_entry` function if you want different fields.
+
+## Playlists
+
+Rounds can be built from a Spotify or Apple Music playlist instead of the whole catalogue. Imported playlists live in `playlists/`, one JSON file each, listed in `playlists/index.json`. They show up as a Playlist row in Round options.
+
+There is one in there to start with, `Today's Hits`, so the feature is visible before you import your own. Delete the file and its row in `index.json` if you do not want it.
+
+**From your phone, no laptop:** Actions tab, then "Import a playlist", then Run workflow, then paste the link. It imports the tracks, matches each one to its Apple preview, commits, and the site picks it up about a minute later.
+
+**Locally:**
+
+```
+python3 scripts/import_playlist.py "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+python3 scripts/import_playlist.py "https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb"
+python3 scripts/import_playlist.py --name "Road trip" --append "https://open.spotify.com/playlist/..."
+python3 scripts/import_playlist.py --file tracks.txt --name "My list"
+```
+
+No API keys and no developer apps. A public Spotify embed page carries the track list in its `__NEXT_DATA__` JSON, and a public Apple Music playlist page carries it in `serialized-server-data`. Both are read as ordinary pages. Each track is then matched to its preview through the iTunes Search API.
+
+Limits worth knowing: those public pages show the first 50 tracks, so longer playlists import their first 50. Tracks with no 30 second preview are skipped and listed at the end. Matching is by artist and title, so a very obscure or very new release can miss; add it by hand if it does.
 
 ## Tuning the game
 
