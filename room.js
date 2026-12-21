@@ -69,9 +69,21 @@ function scoreSong(song, q) {
   return 0;
 }
 
+const shuffle = (list) => {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+};
+
 // ---- state -----------------------------------------------------------------
 const S = {
   catalogue: [],
+  playlists: [],
+  playlist: null,
+  poolName: 'All songs',
   room: null,
   code: '',
   playerId: randomId(),
@@ -103,6 +115,9 @@ async function boot() {
     $('lobbyMsg').textContent = 'Could not load songs.json.';
     return;
   }
+  await loadPlaylists();
+  renderPoolChips();
+
   const saved = localStorage.getItem('songless:name');
   if (saved) $('nameInput').value = saved;
   // typing should replace the remembered name, not append to it
@@ -117,6 +132,7 @@ async function boot() {
     }
     startRoom(code, false);
   });
+  $('randomBtn').addEventListener('click', startRandom);
   $('againBtn').addEventListener('click', () => location.reload());
 
   const params = new URLSearchParams(location.search);
@@ -128,11 +144,126 @@ async function boot() {
   wire();
 }
 
+async function loadPlaylists() {
+  try {
+    const res = await fetch('playlists/index.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    S.playlists = (Array.isArray(data) ? data : data.playlists || []).filter((p) => p && p.slug);
+  } catch (_) {
+    S.playlists = [];
+  }
+}
+
+async function playlistSongs(slug) {
+  try {
+    const res = await fetch('playlists/' + slug + '.json', { cache: 'no-cache' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (Array.isArray(data) ? data : data.songs || []).filter((s) => s && s.title && s.preview);
+  } catch (_) {
+    return [];
+  }
+}
+
+function renderPoolChips() {
+  const box = $('poolChips');
+  box.innerHTML = '';
+  const add = (label, slug) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(S.playlist === slug));
+    btn.addEventListener('click', () => {
+      S.playlist = slug;
+      S.poolName = slug ? label : 'All songs';
+      renderPoolChips();
+    });
+    box.appendChild(btn);
+  };
+  add('All songs', null);
+  for (const list of S.playlists) add(list.name, list.slug);
+}
+
 function playerName() {
   const typed = ($('nameInput').value || '').trim().slice(0, 14);
   const name = typed || 'Player ' + S.playerId.slice(0, 3).toUpperCase();
   localStorage.setItem('songless:name', name);
   return name;
+}
+
+// ---- random match ----------------------------------------------------------
+// A shared lobby channel. Everyone looking broadcasts "looking"; the first
+// other id you hear is your partner. Both sides compute the same room code
+// from the two ids, so no one has to hand anything over, and the smaller id
+// hosts so exactly one side deals the songs.
+let lobby = null;
+let lobbyTimer = null;
+let matched = false;
+
+function pairCode(a, b) {
+  let h = 2166136261;
+  for (const ch of a + b) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  h >>>= 0;
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < 4; i++) {
+    out += alphabet[h % alphabet.length];
+    h = Math.floor(h / alphabet.length);
+  }
+  return 'M' + out;
+}
+
+function startRandom() {
+  S.name = playerName();
+  matched = false;
+  $('lobbyMsg').textContent = 'Looking for someone to play…';
+  $('createBtn').disabled = true;
+  $('joinBtn').disabled = true;
+  $('randomBtn').disabled = true;
+
+  lobby = new Room({
+    code: 'lobby',
+    playerId: S.playerId,
+    name: S.name,
+    onEvent: (type, payload) => {
+      if (type !== 'looking' || matched) return;
+      if (!payload.playerId || payload.playerId === S.playerId) return;
+      // Answer before pairing: the other side may have started looking before
+      // we joined and never heard our first broadcast. Without this only the
+      // later arrival pairs and the first one is left waiting.
+      if (lobby) lobby.broadcast('looking', { playerId: S.playerId, name: S.name });
+      matched = true;
+      const ids = [S.playerId, payload.playerId].sort();
+      const code = pairCode(ids[0], ids[1]);
+      clearInterval(lobbyTimer);
+      if (lobby) lobby.leave();
+      lobby = null;
+      $('lobbyMsg').textContent = '';
+      startRoom(code, ids[0] === S.playerId);
+    },
+    onStatus: (status) => {
+      if (status !== 'joined' || !lobby) return;
+      const say = () => lobby && lobby.broadcast('looking', { playerId: S.playerId, name: S.name });
+      say();
+      lobbyTimer = setInterval(say, 2500);
+    },
+  });
+  lobby.connect();
+
+  setTimeout(() => {
+    if (matched) return;
+    clearInterval(lobbyTimer);
+    if (lobby) lobby.leave();
+    lobby = null;
+    $('lobbyMsg').textContent = 'Nobody else is waiting right now. Try again, or share a room code.';
+    $('createBtn').disabled = false;
+    $('joinBtn').disabled = false;
+    $('randomBtn').disabled = false;
+  }, 30000);
 }
 
 // ---- joining ---------------------------------------------------------------
@@ -174,8 +305,20 @@ function startRoom(code, asHost = true) {
   }, 8000);
 }
 
-function hostStart() {
-  const pool = [...S.catalogue].sort((a, b) => (b.popularity ?? 50) - (a.popularity ?? 50));
+async function hostStart() {
+  let base = S.catalogue;
+  if (S.playlist) {
+    const list = await playlistSongs(S.playlist);
+    if (list.length >= CONFIG.songsPerRun) base = list;
+  }
+  if (S.playlist && base !== S.catalogue) {
+    // a playlist has no difficulty order, so deal at random
+    S.songs = shuffle([...base]).slice(0, CONFIG.songsPerRun);
+    S.startAt = Date.now() + CONFIG.lobbyMs;
+    publishState();
+    return;
+  }
+  const pool = [...base].sort((a, b) => (b.popularity ?? 50) - (a.popularity ?? 50));
   const bands = CONFIG.songsPerRun;
   const per = Math.ceil(pool.length / bands);
   const picked = [];
@@ -196,6 +339,7 @@ function publishState() {
     startAt: S.startAt,
     hostNow: Date.now(),
     hostId: S.playerId,
+    poolName: S.poolName,
   });
 }
 
@@ -239,9 +383,11 @@ function handleEvent(type, payload) {
   if (type === 'state') {
     const skew = (payload.hostNow || Date.now()) - Date.now();
     S.songs = payload.songs || [];
+    S.poolName = payload.poolName || 'All songs';
     S.startAt = (payload.startAt || 0) - skew;
     S.isHost = payload.hostId === S.playerId;
     AudioKit.prefetch(S.songs[0]);
+    S.room.broadcast('here', { playerId: S.playerId, name: S.name });
     return;
   }
 
