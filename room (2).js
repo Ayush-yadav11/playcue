@@ -1,0 +1,809 @@
+// Rooms: everyone streams the same public preview, the host owns the song
+// list and one start timestamp, and every client derives the round and the
+// phase from its own clock. No audio is relayed and no state is polled.
+
+import { AudioKit } from './audio.js';
+import { Room, randomCode, randomId } from './rooms.js';
+
+const CONFIG = {
+  songsPerRun: 5,
+  minClipMs: 100,
+  maxClipMs: 30000,
+  stepMs: 100,
+  presetsMs: [100, 500, 1000, 3000],
+  basePoints: 3500,
+  topPoints: 10000,
+  penaltyPerWrong: 500,
+  curve: 1.55,
+  waveformBars: 160,
+  roundMs: 30000,
+  countdownMs: 3000,
+  guessMs: 20000,
+  lobbyMs: 6000,
+};
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+const LOG_SPAN = Math.log(CONFIG.maxClipMs / CONFIG.minClipMs);
+const toSlider = (ms) => Math.log(clamp(ms, CONFIG.minClipMs, CONFIG.maxClipMs) / CONFIG.minClipMs) / LOG_SPAN;
+const fromSlider = (s) => CONFIG.minClipMs * Math.exp(clamp(s, 0, 1) * LOG_SPAN);
+const snap = (ms) => clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, CONFIG.minClipMs, CONFIG.maxClipMs);
+const worthOf = (ms) => {
+  const s = toSlider(ms);
+  return Math.max(CONFIG.basePoints, Math.round(CONFIG.basePoints + (CONFIG.topPoints - CONFIG.basePoints) * Math.pow(1 - s, CONFIG.curve)));
+};
+const label = (ms) => (ms < 1000 ? (ms / 1000).toFixed(2) + 's' : ms < 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms / 1000) + 's');
+
+// ---- matching, mirrors the matcher in app.js -------------------------------
+const normalize = (s) =>
+  (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const coreTitle = (t) =>
+  normalize((t || '').replace(/\s*[\(\[]\s*(?:feat|ft|with|from)[^)\]]*[\)\]]/gi, ' ').replace(/\s*[\(\[][^)\]]*[\)\]]/g, ' ').replace(/\s+-\s+.*$/, ' '));
+const leadArtist = (a) => normalize((a || '').split(/\s*(?:,|&|\bfeat\b|\bft\b|\bx\b|\bwith\b)\s*/i)[0]);
+const startsAtWord = (hay, needle) => {
+  if (!needle) return false;
+  if (hay.startsWith(needle)) return true;
+  let i = hay.indexOf(' ');
+  while (i !== -1) {
+    if (hay.startsWith(needle, i + 1)) return true;
+    i = hay.indexOf(' ', i + 1);
+  }
+  return false;
+};
+function scoreSong(song, q) {
+  if (!q) return 0;
+  const title = normalize(song.title);
+  const core = coreTitle(song.title);
+  const artist = normalize(song.artist);
+  const lead = leadArtist(song.artist);
+  if (title === q || core === q) return 1200;
+  if (title.startsWith(q) || core.startsWith(q)) return 1000;
+  if (startsAtWord(title, q) || startsAtWord(core, q)) return 820;
+  if (artist === q || lead === q) return 760;
+  if (artist.startsWith(q) || lead.startsWith(q)) return 700;
+  if (startsAtWord(artist, q) || startsAtWord(lead, q)) return 640;
+  if (title.includes(q) || core.includes(q)) return 520;
+  if (artist.includes(q)) return 460;
+  return 0;
+}
+
+const shuffle = (list) => {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+};
+
+// ---- state -----------------------------------------------------------------
+const S = {
+  catalogue: [],
+  playlists: [],
+  playlist: null,
+  poolName: 'All songs',
+  room: null,
+  code: '',
+  playerId: randomId(),
+  name: '',
+  isHost: false,
+  songs: [],
+  startAt: 0,
+  index: -1,
+  phase: '',
+  players: [],
+  seen: new Map(),
+  scores: new Map(),
+  roundPoints: new Map(),
+  current: null,
+  candidates: [],
+  activeCandidate: -1,
+  ticker: null,
+  heartbeat: null,
+  finished: false,
+};
+
+// ---- boot ------------------------------------------------------------------
+async function boot() {
+  try {
+    const res = await fetch('songs.json', { cache: 'no-cache' });
+    const data = await res.json();
+    S.catalogue = (Array.isArray(data) ? data : data.songs || []).filter((s) => s && s.title && s.preview);
+  } catch (_) {
+    $('lobbyMsg').textContent = 'Could not load songs.json.';
+    return;
+  }
+  await loadPlaylists();
+  renderPoolChips();
+
+  const saved = localStorage.getItem('songless:name');
+  if (saved) $('nameInput').value = saved;
+  // typing should replace the remembered name, not append to it
+  $('nameInput').addEventListener('focus', (e) => e.target.select());
+
+  $('createBtn').addEventListener('click', () => startRoom(randomCode()));
+  $('joinBtn').addEventListener('click', () => {
+    const code = $('codeInput').value.trim().toUpperCase();
+    if (code.length < 3) {
+      $('lobbyMsg').textContent = 'That code looks short.';
+      return;
+    }
+    startRoom(code, false);
+  });
+  $('randomBtn').addEventListener('click', startRandom);
+  $('againBtn').addEventListener('click', () => location.reload());
+
+  const params = new URLSearchParams(location.search);
+  const code = (params.get('room') || '').toUpperCase();
+  if (code) {
+    $('codeInput').value = code;
+    $('lobbyMsg').textContent = 'Tap "Join with a code" to enter room ' + code + '.';
+  }
+  wire();
+}
+
+async function loadPlaylists() {
+  try {
+    const res = await fetch('playlists/index.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const data = await res.json();
+    S.playlists = (Array.isArray(data) ? data : data.playlists || []).filter((p) => p && p.slug);
+  } catch (_) {
+    S.playlists = [];
+  }
+}
+
+async function playlistSongs(slug) {
+  try {
+    const res = await fetch('playlists/' + slug + '.json', { cache: 'no-cache' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (Array.isArray(data) ? data : data.songs || []).filter((s) => s && s.title && s.preview);
+  } catch (_) {
+    return [];
+  }
+}
+
+function renderPoolChips() {
+  const box = $('poolChips');
+  box.innerHTML = '';
+  const add = (label, slug) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(S.playlist === slug));
+    btn.addEventListener('click', () => {
+      S.playlist = slug;
+      S.poolName = slug ? label : 'All songs';
+      renderPoolChips();
+    });
+    box.appendChild(btn);
+  };
+  add('All songs', null);
+  for (const list of S.playlists) add(list.name, list.slug);
+}
+
+function playerName() {
+  const typed = ($('nameInput').value || '').trim().slice(0, 14);
+  const name = typed || 'Player ' + S.playerId.slice(0, 3).toUpperCase();
+  localStorage.setItem('songless:name', name);
+  return name;
+}
+
+// ---- random match ----------------------------------------------------------
+// A shared lobby channel. Everyone looking broadcasts "looking"; the first
+// other id you hear is your partner. Both sides compute the same room code
+// from the two ids, so no one has to hand anything over, and the smaller id
+// hosts so exactly one side deals the songs.
+let lobby = null;
+let lobbyTimer = null;
+let matched = false;
+
+function pairCode(a, b) {
+  let h = 2166136261;
+  for (const ch of a + b) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  h >>>= 0;
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = '';
+  for (let i = 0; i < 4; i++) {
+    out += alphabet[h % alphabet.length];
+    h = Math.floor(h / alphabet.length);
+  }
+  return 'M' + out;
+}
+
+function startRandom() {
+  S.name = playerName();
+  matched = false;
+  $('lobbyMsg').textContent = 'Looking for someone to play…';
+  $('createBtn').disabled = true;
+  $('joinBtn').disabled = true;
+  $('randomBtn').disabled = true;
+
+  lobby = new Room({
+    code: 'lobby',
+    playerId: S.playerId,
+    name: S.name,
+    onEvent: (type, payload) => {
+      if (type !== 'looking' || matched) return;
+      if (!payload.playerId || payload.playerId === S.playerId) return;
+      // Answer before pairing: the other side may have started looking before
+      // we joined and never heard our first broadcast. Without this only the
+      // later arrival pairs and the first one is left waiting.
+      if (lobby) lobby.broadcast('looking', { playerId: S.playerId, name: S.name });
+      matched = true;
+      const ids = [S.playerId, payload.playerId].sort();
+      const code = pairCode(ids[0], ids[1]);
+      clearInterval(lobbyTimer);
+      if (lobby) lobby.leave();
+      lobby = null;
+      $('lobbyMsg').textContent = '';
+      startRoom(code, ids[0] === S.playerId);
+    },
+    onStatus: (status) => {
+      if (status !== 'joined' || !lobby) return;
+      const say = () => lobby && lobby.broadcast('looking', { playerId: S.playerId, name: S.name });
+      say();
+      lobbyTimer = setInterval(say, 2500);
+    },
+  });
+  lobby.connect();
+
+  setTimeout(() => {
+    if (matched) return;
+    clearInterval(lobbyTimer);
+    if (lobby) lobby.leave();
+    lobby = null;
+    $('lobbyMsg').textContent = 'Nobody else is waiting right now. Try again, or share a room code.';
+    $('createBtn').disabled = false;
+    $('joinBtn').disabled = false;
+    $('randomBtn').disabled = false;
+  }, 30000);
+}
+
+// ---- joining ---------------------------------------------------------------
+function startRoom(code, asHost = true) {
+  S.code = code;
+  S.name = playerName();
+  S.isHost = asHost;
+  $('screen-lobby').classList.add('hidden');
+  $('screen-room').classList.remove('hidden');
+  $('roomCode').textContent = code;
+  $('players').innerHTML = '';
+  $('board').innerHTML = '';
+  $('phaseLabel').textContent = 'connecting';
+
+  S.room = new Room({
+    code,
+    playerId: S.playerId,
+    name: S.name,
+    onEvent: handleEvent,
+    onPlayers: () => {},
+    onStatus: (status) => {
+      $('statusPill').textContent = status;
+      if (status !== 'joined') return;
+      touch(S.playerId, S.name);
+      if (S.isHost) {
+        hostStart();
+        S.room.broadcast('here', { playerId: S.playerId, name: S.name });
+      } else {
+        S.room.broadcast('hello', { playerId: S.playerId, name: S.name });
+        S.room.broadcast('here', { playerId: S.playerId, name: S.name });
+      }
+    },
+  });
+  S.room.connect();
+  S.ticker = setInterval(tick, 200);
+  S.heartbeat = setInterval(() => {
+    if (S.room) S.room.broadcast('here', { playerId: S.playerId, name: S.name });
+    prune();
+  }, 8000);
+}
+
+async function hostStart() {
+  let base = S.catalogue;
+  if (S.playlist) {
+    const list = await playlistSongs(S.playlist);
+    if (list.length >= CONFIG.songsPerRun) base = list;
+  }
+  if (S.playlist && base !== S.catalogue) {
+    // a playlist has no difficulty order, so deal at random
+    S.songs = shuffle([...base]).slice(0, CONFIG.songsPerRun);
+    S.startAt = Date.now() + CONFIG.lobbyMs;
+    publishState();
+    return;
+  }
+  const pool = [...base].sort((a, b) => (b.popularity ?? 50) - (a.popularity ?? 50));
+  const bands = CONFIG.songsPerRun;
+  const per = Math.ceil(pool.length / bands);
+  const picked = [];
+  for (let i = 0; i < bands; i++) {
+    const band = pool.slice(i * per, (i + 1) * per);
+    const from = band.length ? band : pool;
+    const choice = from[Math.floor(Math.random() * from.length)];
+    if (choice && !picked.some((p) => p.id === choice.id)) picked.push(choice);
+  }
+  S.songs = picked.slice(0, bands);
+  S.startAt = Date.now() + CONFIG.lobbyMs;
+  publishState();
+}
+
+function publishState() {
+  S.room.broadcast('state', {
+    songs: S.songs.map((s) => ({ id: s.id, title: s.title, artist: s.artist, year: s.year, genre: s.genre, artwork: s.artwork, preview: s.preview })),
+    startAt: S.startAt,
+    hostNow: Date.now(),
+    hostId: S.playerId,
+    poolName: S.poolName,
+  });
+}
+
+function touch(id, name) {
+  if (!id) return;
+  S.seen.set(id, { name: name || 'Player', at: Date.now() });
+  S.players = [...S.seen.entries()].map(([pid, v]) => ({ id: pid, name: v.name }));
+  renderPlayers();
+  renderBoard();
+}
+
+function prune() {
+  const now = Date.now();
+  let changed = false;
+  for (const [id, v] of S.seen) {
+    if (id !== S.playerId && now - v.at > 40000) {
+      S.seen.delete(id);
+      changed = true;
+    }
+  }
+  if (changed) {
+    S.players = [...S.seen.entries()].map(([pid, v]) => ({ id: pid, name: v.name }));
+    renderPlayers();
+    renderBoard();
+  }
+}
+
+function handleEvent(type, payload) {
+  if (type === 'hello') {
+    touch(payload.playerId, payload.name);
+    S.room.broadcast('here', { playerId: S.playerId, name: S.name });
+    if (S.isHost && S.songs.length) publishState();
+    return;
+  }
+
+  if (type === 'here') {
+    touch(payload.playerId, payload.name);
+    return;
+  }
+
+  if (type === 'state') {
+    const skew = (payload.hostNow || Date.now()) - Date.now();
+    S.songs = payload.songs || [];
+    S.poolName = payload.poolName || 'All songs';
+    S.startAt = (payload.startAt || 0) - skew;
+    S.isHost = payload.hostId === S.playerId;
+    AudioKit.prefetch(S.songs[0]);
+    S.room.broadcast('here', { playerId: S.playerId, name: S.name });
+    return;
+  }
+
+  if (type === 'guess') {
+    const key = payload.playerId + ':' + payload.round;
+    if (S.roundPoints.has(key)) return;
+    S.roundPoints.set(key, payload.points || 0);
+    S.scores.set(payload.playerId, (S.scores.get(payload.playerId) || 0) + (payload.points || 0));
+    if (payload.name) touch(payload.playerId, payload.name);
+    renderBoard();
+    return;
+  }
+}
+
+// ---- clock -----------------------------------------------------------------
+const phaseOf = (inRound) =>
+  inRound < CONFIG.countdownMs ? 'countdown' : inRound < CONFIG.countdownMs + CONFIG.guessMs ? 'guess' : 'reveal';
+
+function tick() {
+  if (!S.songs.length) return;
+  const elapsed = Date.now() - S.startAt;
+
+  if (elapsed < 0) {
+    $('phaseLabel').textContent = 'starting in ' + Math.ceil(-elapsed / 1000) + 's';
+    $('roundLabel').textContent = '';
+    $('timerBar').style.width = '0%';
+    return;
+  }
+
+  const index = Math.floor(elapsed / CONFIG.roundMs);
+  if (index >= S.songs.length) {
+    finish();
+    return;
+  }
+
+  const inRound = elapsed - index * CONFIG.roundMs;
+  const phase = phaseOf(inRound);
+
+  if (index !== S.index) loadRound(index);
+
+  if (phase !== S.phase) {
+    S.phase = phase;
+    if (phase === 'reveal') showReveal();
+    if (phase === 'guess') $('phaseLabel').textContent = 'guess';
+    if (phase === 'countdown') $('phaseLabel').textContent = 'ready';
+  }
+
+  const total = phase === 'reveal' ? CONFIG.roundMs - CONFIG.countdownMs - CONFIG.guessMs : phase === 'guess' ? CONFIG.guessMs : CONFIG.countdownMs;
+  const used = phase === 'reveal' ? inRound - CONFIG.countdownMs - CONFIG.guessMs : phase === 'guess' ? inRound - CONFIG.countdownMs : inRound;
+  const left = Math.max(0, total - used);
+  $('timerBar').style.width = Math.min(100, (left / total) * 100) + '%';
+  $('roundLabel').textContent = 'song ' + (index + 1) + ' of ' + S.songs.length + ' · ' + Math.ceil(left / 1000) + 's';
+}
+
+function loadRound(index) {
+  const song = S.songs[index];
+  if (!song) return;
+  S.index = index;
+  S.current = { song, unlockedMs: CONFIG.minClipMs, playheadMs: 0, wrong: [], revealed: false, points: 0 };
+  S.candidates = [];
+  S.activeCandidate = -1;
+  AudioKit.stop();
+  $('stage-play').classList.remove('hidden');
+  $('stage-reveal').classList.add('hidden');
+  $('guess').value = '';
+  $('results').hidden = true;
+  $('results').innerHTML = '';
+  $('feedback').textContent = '';
+  $('feedback').className = 'feedback';
+  $('wrongs').innerHTML = '';
+  $('playIcon').textContent = '▶';
+  renderClip();
+  AudioKit.prefetch(song);
+  AudioKit.prefetch(S.songs[index + 1]);
+}
+
+// ---- card ------------------------------------------------------------------
+function buildPresets() {
+  const box = $('presets');
+  box.innerHTML = '';
+  for (const ms of CONFIG.presetsMs) {
+    const btn = document.createElement('button');
+    btn.textContent = label(ms);
+    btn.dataset.ms = String(ms);
+    btn.addEventListener('click', () => setUnlock(Math.max(S.current.unlockedMs, ms)));
+    box.appendChild(btn);
+  }
+}
+
+function renderClip() {
+  const cur = S.current;
+  if (!cur) return;
+  $('clipLabel').textContent = label(cur.unlockedMs);
+  $('worth').textContent = fmt(Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length)) + ' pts';
+  for (const btn of $('presets').children) btn.classList.toggle('on', Number(btn.dataset.ms) === cur.unlockedMs);
+  drawWave();
+}
+
+function setUnlock(ms) {
+  if (!S.current || S.current.revealed) return;
+  AudioKit.stop();
+  S.current.unlockedMs = snap(ms);
+  S.current.playheadMs = Math.min(S.current.playheadMs, S.current.unlockedMs);
+  renderClip();
+}
+
+const seededPeaks = (id, count = CONFIG.waveformBars) => {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) {
+    h ^= id.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const out = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    h ^= h << 13;
+    h ^= h >>> 17;
+    h ^= h << 5;
+    h >>>= 0;
+    out[i] = 0.16 + ((h % 1000) / 1000) * 0.18;
+  }
+  return out;
+};
+
+let rafId = 0;
+
+function drawWave() {
+  const canvas = $('wave');
+  const cur = S.current;
+  if (!cur) return;
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+  }
+  const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = rect.width;
+  const h = rect.height;
+  g.clearRect(0, 0, w, h);
+
+  const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
+  const n = peaks.length;
+  const slot = w / n;
+  const unlockX = (cur.unlockedMs / CONFIG.maxClipMs) * w;
+  const barW = Math.max(1.5, slot * 0.52);
+
+  for (let i = 0; i < n; i++) {
+    const x = i * slot + (slot - barW) / 2;
+    const ph = Math.max(3, peaks[i] * (h - 14));
+    const lit = i * slot + slot / 2 <= unlockX;
+    g.fillStyle = lit ? 'rgba(200,255,77,0.92)' : 'rgba(255,255,255,0.14)';
+    g.fillRect(x, (h - ph) / 2, barW, ph);
+  }
+  g.fillStyle = 'rgba(200,255,77,0.35)';
+  g.fillRect(unlockX - 0.5, 0, 1, h);
+
+  const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
+  if (posMs != null && posMs > 0) {
+    g.fillStyle = '#ffffff';
+    g.fillRect(clamp((posMs / CONFIG.maxClipMs) * w, 0, w) - 1, 0, 2, h);
+  }
+}
+
+function animateWave() {
+  cancelAnimationFrame(rafId);
+  const step = () => {
+    drawWave();
+    if (AudioKit.playing) rafId = requestAnimationFrame(step);
+    else {
+      $('playIcon').textContent = '▶';
+      drawWave();
+    }
+  };
+  rafId = requestAnimationFrame(step);
+}
+
+async function togglePlay() {
+  const cur = S.current;
+  if (!cur || cur.revealed) return;
+  if (AudioKit.playing) {
+    AudioKit.stop();
+    drawWave();
+    return;
+  }
+  if (!AudioKit.buffers.has(cur.song.id)) {
+    $('playIcon').textContent = '···';
+    try {
+      await AudioKit.load(cur.song);
+    } catch (_) {
+      $('playIcon').textContent = '▶';
+      $('feedback').className = 'feedback bad';
+      $('feedback').textContent = 'That preview would not load.';
+      return;
+    }
+  }
+  const from = cur.playheadMs;
+  const to = cur.unlockedMs > from ? cur.unlockedMs : from + CONFIG.stepMs;
+  if (AudioKit.play(cur.song, from, to, () => {
+    $('playIcon').textContent = '▶';
+    drawWave();
+  })) {
+    $('playIcon').textContent = '■';
+    animateWave();
+  }
+}
+
+// ---- guessing ---------------------------------------------------------------
+function onQuery() {
+  const value = $('guess').value;
+  const q = normalize(value);
+  S.candidates = q.length < 2 ? [] : S.catalogue
+    .map((song) => ({ song, score: scoreSong(song, q) }))
+    .filter((row) => row.score > 0)
+    .sort((a, b) => b.score - a.score || (b.song.popularity ?? 50) - (a.song.popularity ?? 50))
+    .slice(0, 6);
+  S.activeCandidate = S.candidates.length ? 0 : -1;
+  $('feedback').textContent = value.trim() && !S.candidates.length ? 'Nothing in the catalogue matches that.' : '';
+  $('feedback').className = 'feedback';
+  renderCandidates();
+}
+
+function renderCandidates() {
+  const list = $('results');
+  list.innerHTML = '';
+  if (!S.candidates.length) {
+    list.hidden = true;
+    return;
+  }
+  S.candidates.forEach((row, i) => {
+    const li = document.createElement('li');
+    li.className = i === S.activeCandidate ? 'active' : '';
+    const t = document.createElement('span');
+    t.className = 't';
+    t.textContent = row.song.title;
+    const a = document.createElement('span');
+    a.className = 'a';
+    a.textContent = row.song.artist + ' · ' + row.song.year;
+    li.append(t, a);
+    li.addEventListener('click', () => submitGuess(row.song));
+    list.appendChild(li);
+  });
+  list.hidden = false;
+}
+
+function submitGuess(song) {
+  const cur = S.current;
+  if (!cur || cur.revealed) return;
+  if (song.id !== cur.song.id) {
+    cur.wrong.push(song);
+    const chip = document.createElement('span');
+    chip.className = 'wrong-chip';
+    chip.textContent = song.title + ' · ' + song.artist;
+    $('wrongs').appendChild(chip);
+    $('guess').value = '';
+    S.candidates = [];
+    renderCandidates();
+    $('feedback').className = 'feedback bad';
+    $('feedback').textContent = 'Not it. −' + CONFIG.penaltyPerWrong + ' points, keep going.';
+    renderClip();
+    return;
+  }
+
+  const points = Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length);
+  cur.revealed = true;
+  cur.points = points;
+  S.scores.set(S.playerId, (S.scores.get(S.playerId) || 0) + points);
+  S.roundPoints.set(S.playerId + ':' + S.index, points);
+  S.room.broadcast('guess', { playerId: S.playerId, name: S.name, round: S.index, points });
+  $('myScore').textContent = fmt(S.scores.get(S.playerId) || 0);
+  renderBoard();
+  showReveal();
+}
+
+function showReveal() {
+  const cur = S.current;
+  if (!cur) return;
+  AudioKit.stop();
+  $('stage-play').classList.add('hidden');
+  $('stage-reveal').classList.remove('hidden');
+  $('art').src = cur.song.artwork || '';
+  $('art').alt = cur.song.title;
+  $('revealTitle').textContent = cur.song.title;
+  $('revealArtist').textContent = cur.song.artist;
+  $('revealYear').textContent = [cur.song.year, cur.song.genre].filter(Boolean).join(' · ');
+  $('revealPoints').innerHTML = cur.revealed
+    ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(cur.points) + '</b>'
+    : 'Missed it. <b>+0</b>';
+  $('revealPlay').textContent = 'Play the clip';
+}
+
+// ---- players and scores ------------------------------------------------------
+function renderPlayers() {
+  const box = $('players');
+  box.innerHTML = '';
+  for (const p of S.players) {
+    const chip = document.createElement('span');
+    chip.className = 'player' + (p.id === S.playerId ? ' me' : '');
+    chip.textContent = p.name + (p.id === S.playerId ? ' (you)' : '');
+    box.appendChild(chip);
+  }
+}
+
+function renderBoard() {
+  const rows = [...S.scores.entries()]
+    .map(([id, pts]) => ({ name: (S.players.find((p) => p.id === id) || {}).name || (id === S.playerId ? S.name : 'Player'), pts }))
+    .sort((a, b) => b.pts - a.pts);
+  const box = $('board');
+  box.innerHTML = '';
+  for (const row of rows) {
+    const li = document.createElement('li');
+    const left = document.createElement('span');
+    left.textContent = row.name;
+    const right = document.createElement('span');
+    right.className = 'pts';
+    right.textContent = fmt(row.pts);
+    li.append(left, right);
+    box.appendChild(li);
+  }
+}
+
+function finish() {
+  if (S.finished) return;
+  S.finished = true;
+  clearInterval(S.ticker);
+  AudioKit.stop();
+  $('screen-room').classList.add('hidden');
+  $('screen-final').classList.remove('hidden');
+  const mine = S.scores.get(S.playerId) || 0;
+  $('finalScore').textContent = fmt(mine);
+  const rows = [...S.scores.entries()].sort((a, b) => b[1] - a[1]);
+  const box = $('finalBoard');
+  box.innerHTML = '';
+  rows.forEach(([id, pts], i) => {
+    const li = document.createElement('li');
+    const left = document.createElement('span');
+    left.textContent = (i + 1) + '. ' + ((S.players.find((p) => p.id === id) || {}).name || (id === S.playerId ? S.name : 'Player'));
+    const right = document.createElement('span');
+    right.className = 'pts';
+    right.textContent = fmt(pts);
+    li.append(left, right);
+    box.appendChild(li);
+  });
+  $('finalHeadline').textContent = rows.length && rows[0][0] === S.playerId ? 'You won the room.' : 'Room over';
+  if (S.room) S.room.leave();
+}
+
+// ---- events ------------------------------------------------------------------
+function wire() {
+  buildPresets();
+  $('play').addEventListener('click', togglePlay);
+  $('extend').addEventListener('click', () => {
+    if (!S.current) return;
+    setUnlock(S.current.unlockedMs + 1000);
+  });
+  $('guess').addEventListener('input', onQuery);
+  $('guess').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const pick = S.candidates[S.activeCandidate] || S.candidates[0];
+      if (pick) {
+        e.preventDefault();
+        submitGuess(pick.song);
+      }
+    }
+  });
+  $('revealPlay').addEventListener('click', async () => {
+    const cur = S.current;
+    if (!cur) return;
+    if (AudioKit.playing) {
+      AudioKit.stop();
+      $('revealPlay').textContent = 'Play the clip';
+      return;
+    }
+    try {
+      await AudioKit.load(cur.song);
+    } catch (_) {
+      return;
+    }
+    $('revealPlay').textContent = 'Stop';
+    AudioKit.play(cur.song, 0, CONFIG.maxClipMs, () => {
+      $('revealPlay').textContent = 'Play the clip';
+    });
+  });
+
+  const canvas = $('wave');
+  let dragging = false;
+  const pointerMs = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = clamp(e.clientX - rect.left, 0, rect.width);
+    return snap(fromSlider(x / rect.width));
+  };
+  const applyDrag = (ms) => {
+    const cur = S.current;
+    if (!cur) return;
+    if (ms > cur.unlockedMs) {
+      cur.unlockedMs = ms;
+      cur.playheadMs = Math.min(cur.playheadMs, cur.unlockedMs);
+    } else {
+      cur.playheadMs = ms;
+    }
+    renderClip();
+  };
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!S.current || S.current.revealed) return;
+    dragging = true;
+    canvas.setPointerCapture(e.pointerId);
+    AudioKit.stop();
+    applyDrag(pointerMs(e));
+  });
+  canvas.addEventListener('pointermove', (e) => dragging && applyDrag(pointerMs(e)));
+  canvas.addEventListener('pointerup', () => (dragging = false));
+  canvas.addEventListener('pointercancel', () => (dragging = false));
+  window.addEventListener('resize', drawWave);
+}
+
+// handy in the console: SonglessRoom.code, .songs, .scores, .current
+window.SonglessRoom = S;
+
+boot();
