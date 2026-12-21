@@ -1,0 +1,61 @@
+name: Import a playlist
+
+# Run this from the Actions tab: paste a Spotify or Apple Music playlist link,
+# optionally name it, and the workflow imports the tracks, matches each one to
+# its 30 second preview, and commits the result. The site picks it up on the
+# next Pages build, about a minute later.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Spotify or Apple Music playlist URL"
+        required: true
+      name:
+        description: "Name for the playlist (optional, defaults to its own name)"
+        required: false
+      append:
+        description: "Also add these songs to the main catalogue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import the playlist
+        env:
+          PLAYLIST_URL: ${{ inputs.url }}
+          PLAYLIST_NAME: ${{ inputs.name }}
+          APPEND: ${{ inputs.append }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${PLAYLIST_NAME}" ]; then args+=(--name "${PLAYLIST_NAME}"); fi
+          if [ "${APPEND}" = "true" ]; then args+=(--append); fi
+          python3 scripts/import_playlist.py "${args[@]}" "${PLAYLIST_URL}"
+
+      - name: Commit
+        env:
+          PLAYLIST_NAME: ${{ inputs.name }}
+          PLAYLIST_URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          git config user.name "songless importer"
+          git config user.email "actions@users.noreply.github.com"
+          git add playlists songs.json
+          if git diff --staged --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "Import playlist: ${PLAYLIST_NAME:-$PLAYLIST_URL}"
+          git push
