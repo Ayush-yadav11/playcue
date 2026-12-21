@@ -1,0 +1,510 @@
+{
+ "version": 1,
+ "name": "Today's Hits",
+ "slug": "today-s-hits",
+ "source": "apple",
+ "source_url": "https://music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb",
+ "updated": "2026-12-22",
+ "songs": [
+  {
+   "id": "it6822497774",
+   "title": "Housewife",
+   "artist": "Tate McRae",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/64/e4/6964e483-c02c-e389-14f4-c426e8c65f2c/196874840146.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/27/d4/0527d4f3-f6af-1ef8-6a32-25477b7b00ba/mzaf_18270786579537755861.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6807192825",
+   "title": "Nicole Kidman",
+   "artist": "ADÉLA",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/c6/9a/53c69a6a-d1c4-0983-a20c-a67dceae554f/26UMGIM82372.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/5d/ba115d19-8dea-ad88-2a55-4b541693d50d/mzaf_6631461584091838072.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6795697687",
+   "title": "Stop The Wedding!",
+   "artist": "Ashe",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b7/55/7a/b7557aef-bb0a-cc57-25bf-979eee194f16/075679571403.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/5b/f7/f25bf72b-3eaa-4f4e-76bd-00d5fd9ea2b9/mzaf_15368875546218592546.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1852536738",
+   "title": "White Keys",
+   "artist": "Dominic Fike",
+   "year": 2025,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/5a/ef/0c5aef1c-6929-76c8-d9cb-9c8e9c5537fa/196873758947.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/15/22/ad1522fa-5ba1-45c4-acb3-5e20ef714438/mzaf_17770726328188897726.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6818059593",
+   "title": "Solar Eclipse",
+   "artist": "Drake & Don Toliver",
+   "year": 2026,
+   "genre": "rnb",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/62/58/98/62589807-decc-d418-eb07-5060de9a2d3e/26UMGIM63617.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9f/d3/6f/9fd36f93-027f-aef8-67cc-e9701f8cf4f5/mzaf_4702287322687146814.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6766751167",
+   "title": "Minibar",
+   "artist": "Gracie Abrams",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/13/47/4f1347cf-9564-e8b6-523a-386202f4d265/26UMGIM54147.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/42/1b/8d421b59-9cd5-e009-e8f4-be99f3632c09/mzaf_2259461711837993980.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6812477290",
+   "title": "Last Thing You Need",
+   "artist": "Morgan Wallen",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d3/1c/5dd31c9c-1e1c-0bbc-104f-4a42e2bb4c59/075679556424.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/60/58/1760580d-0628-04e9-53d3-28d4ae5d9920/mzaf_12125293753992336654.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6822390426",
+   "title": "expectations",
+   "artist": "Olivia Rodrigo & Chappell Roan",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/3c/b2/d23cb283-5f3e-7433-bc41-86c7d77c4503/26UM1IM29619.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/c7/d9/dac7d988-f12e-1d34-d4c4-7dd4f4845609/mzaf_17539801478792412522.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6844289988",
+   "title": "VOGUE (feat. Tame Impala & FKA Twigs)",
+   "artist": "Don Toliver",
+   "year": 2026,
+   "genre": "hiphop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6a/72/ff/6a72ffb8-10dc-4bea-5c33-31364776a3e2/075679547286.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/5b/56/265b567e-9913-a9ab-779d-500cc37ef82f/mzaf_54686034254126712.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1884403093",
+   "title": "Boston",
+   "artist": "STELLA LEFTY",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7c/de/5e/7cde5e7a-612d-9714-d34c-1eb234c85ebb/810129961546.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/0f/c5/440fc55c-cd76-7620-e6f8-b261df255ac0/mzaf_16427196732428704455.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1738257931",
+   "title": "Earrings",
+   "artist": "Malcolm Todd",
+   "year": 2024,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d0/06/1f/d0061f04-bcae-f9a1-8126-830c04fa32db/196871971188.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/97/06/d4970622-b87b-9af3-b375-21af92396852/mzaf_1443470814230920096.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1870984036",
+   "title": "American Girls",
+   "artist": "Harry Styles",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/41/6a/07416a78-38b9-2d47-7ce8-8a52a44c510f/196874010112.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/41/ca/2541ca67-332b-8491-2110-a8d1f6645640/mzaf_3738225504365022653.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6792676860",
+   "title": "Been By Now",
+   "artist": "Morgan Wallen",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9f/8d/52/9f8d52a0-b6d9-d038-327b-4fe58bedce67/26UMGIM94572.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d4/8e/e7/d48ee7e8-0c76-ca27-7222-aa4d2b048dc2/mzaf_11704984347411785772.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6796864754",
+   "title": "BbY WOW",
+   "artist": "KAROL G, Judeline & rusowsky",
+   "year": 2026,
+   "genre": "other",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/66/b2/2b66b26c-ab23-faa1-c4ee-06fa2cce8f76/26UM1IM00558.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/08/da/f308da3d-00cc-7682-7be9-87cb882f4ea5/mzaf_129115212197250565.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6794168373",
+   "title": "Babydoll",
+   "artist": "Jamie Miller",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e6/15/d2/e615d28f-70b5-e43a-b3c8-460dca39c9e5/26UMGIM97516.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/0f/a6/4c0fa6ea-c3d4-cfe3-8ceb-11dfffb2f53b/mzaf_131464960054833274.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6769552411",
+   "title": "Great Expectation",
+   "artist": "SIENNA SPIRO",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/e5/61/f4e561f5-3e73-68c7-7ca4-295ac5a063ed/26UMGIM51351.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/c1/d9/40c1d9be-697c-b5ee-e8ae-73fef69df41b/mzaf_7009964384917073301.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6823728583",
+   "title": "brand new chanel$ (Instrumental)",
+   "artist": "Piano Tribute Players",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/07/bc/06/07bc060a-4367-df6f-e175-356639e589d4/34138.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/be/7f/a7/be7fa749-b184-dbf6-bfc9-e570c0e31408/mzaf_5175102814633665119.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1889992115",
+   "title": "stupid song",
+   "artist": "Olivia Rodrigo",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ab/d6/78/abd678a1-bf4e-7ee9-d0b2-ba8afee10914/mzaf_3280183609788906841.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1754238414",
+   "title": "Angel Of My Dreams",
+   "artist": "JADE",
+   "year": 2024,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/44/fe/26/44fe26c1-0e3e-2c48-3898-d22eddc8e054/196872245967.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cd/ca/0d/cdca0d06-87cf-accc-9c92-6a5b319a3e0f/mzaf_10227241597042689372.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6814997425",
+   "title": "Patient Zero",
+   "artist": "Taylor Swift",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a0/dd/fd/a0ddfd72-ee9e-f046-6466-a5dbefc696fa/26UM1IM21436.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/e7/50/dbe750f6-2ca3-d653-06cc-d610343c8ccf/mzaf_2287096821380446766.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1874718520",
+   "title": "wonder wander",
+   "artist": "Bella Kay",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3d/ca/eb/3dcaeb76-b026-378d-ad50-c18e2964d444/075679590961.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/f1/82/c9f18217-840f-9b63-940a-4033e308237a/mzaf_6416710407661883676.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1869436845",
+   "title": "Be Her",
+   "artist": "Ella Langley",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a1/ba/64/a1ba6484-f462-1b88-ddff-d4c014d5f265/196874018361.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/7c/d4/c87cd4df-1197-1d1d-a07c-c5139d59a58f/mzaf_8671653320488087674.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6836975962",
+   "title": "My Moon My Man",
+   "artist": "FINNEAS",
+   "year": 2026,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/2a/7b/522a7b49-5d4d-0e06-e307-43868674d455/26UM1IM49793.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/25/00/6025008f-e7b9-de72-09a4-1e45f0c4a8fc/mzaf_15549421160088319971.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1817609514",
+   "title": "A Couple Minutes",
+   "artist": "Olivia Dean",
+   "year": 2025,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/86/aa/c386aa57-9cd9-42d5-8406-7e805c33119e/mzaf_15443155590438636047.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1844932150",
+   "title": "Choosin' Texas",
+   "artist": "Ella Langley",
+   "year": 2025,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e2/91/4d/e2914d0a-7f1d-f04c-fbf4-c50b38548838/196873638690.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/49/4c/38494cb4-f9e0-1db4-0b84-8c478cb55390/mzaf_4251933786704889664.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6779097756",
+   "title": "the cure",
+   "artist": "Olivia Rodrigo",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b9/92/51/b9925128-dac6-2cef-5674-d5ebbe1a4e83/26UMGIM75556.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/10/4b/fe104b51-350e-0d09-1293-e8b1bb35c4a0/mzaf_12526264002329817464.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1872241093",
+   "title": "Doors",
+   "artist": "Noah Kahan",
+   "year": 2026,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/53/5b/e0535bb5-a269-8cc4-e12f-589e26809569/26UMGIM02802.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/53/1d/a4/531da47b-0e02-56a8-ad40-4691e97a3ed0/mzaf_16534712744544842456.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1866733083",
+   "title": "Dance With Me",
+   "artist": "Bruno Mars",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/46/bf/ed46bf4e-7cb9-965a-54f3-03059977fe6c/075679589293.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/59/fe/16/59fe1631-83ab-35a9-a5ad-e02a9191e3cb/mzaf_17098503520903913423.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1817609507",
+   "title": "So Easy (To Fall In Love)",
+   "artist": "Olivia Dean",
+   "year": 2025,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/0a/c0/b30ac06f-1b78-f579-8e72-e2fc9eb3a2c8/mzaf_7319723033619206839.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1820918844",
+   "title": "Rein Me In",
+   "artist": "Sam Fender & Olivia Dean",
+   "year": 2025,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/81/1d/ec811d0e-64d9-224c-25df-9d26456874f9/25UMGIM75096.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/ed/fb/40edfb1b-5292-9ebc-a724-fc14e9a65502/mzaf_11469346113225952343.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6791695695",
+   "title": "Dead Fresh",
+   "artist": "Lil Baby",
+   "year": 2026,
+   "genre": "hiphop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f4/00/dd/f400ddda-01b6-52ee-1888-477ffee6ed67/26UMGIM86003.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/88/12/35881205-766b-56f9-166a-e1e63f9a1b97/mzaf_2578337495798852482.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6822944296",
+   "title": "Lies (feat. Lana Del Rey)",
+   "artist": "Zach Bryan & Lana Del Rey",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ea/98/f2/ea98f2b8-5131-29ae-2064-997234ef13bc/093624812647.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/91/e2/a4/91e2a43b-9724-fd7f-94ed-52ec2c3897a2/mzaf_12439316399550841263.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6763656725",
+   "title": "hate that i made you love me",
+   "artist": "Ariana Grande",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/56/f4/96/56f49612-02dd-83f4-44fe-d2118cc70707/26UMGIM51129.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/fb/65/cdfb65fe-7d80-abde-0153-d698d1e7bde1/mzaf_14991009929085569283.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6773775304",
+   "title": "nothing",
+   "artist": "Steve Lacy",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1c/b2/46/1cb246db-afae-a599-d377-44a7ea7267fa/196874346976.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/06/97/43/06974392-0342-a5f0-f8ba-0c7a7e62bd0c/mzaf_6247541630954684284.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6783576167",
+   "title": "bloodstream",
+   "artist": "Alyssa Grace",
+   "year": 2026,
+   "genre": "other",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7f/a7/ef/7fa7ef61-6e22-f30f-441c-e89e7ff4a79a/093624817147.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/69/5d/df695db5-f5c3-5197-2bff-5585a3496082/mzaf_3209381326302749040.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6796149323",
+   "title": "Ain't In LA",
+   "artist": "ADÉLA",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/54/19/e8/5419e883-3cc4-5d8b-a10d-c1fee1f5c969/26UMGIM82372.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/19/98/af1998ee-ed0e-4655-ec27-610c78dcb4fc/mzaf_18150537039377466708.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6812894907",
+   "title": "new trick",
+   "artist": "ROSÉ",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/48/06/3f/48063f55-8c24-92e6-2bbe-ffb3a638420b/075679555984.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/9d/e1/8d9de148-da69-7d45-16a4-17e75b6b8499/mzaf_3622309126687450676.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6810782057",
+   "title": "So Good (feat. Kendrick Lamar)",
+   "artist": "Jhené Aiko",
+   "year": 2026,
+   "genre": "rnb",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/5a/90/715a9057-5ed3-26e0-a706-0fc39b1a1a64/26UM1IM17018.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/ec/4a/4eec4a1d-a773-9aed-144d-edbe11f918f1/mzaf_10323226544810118877.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1842444457",
+   "title": "Dracula",
+   "artist": "Tame Impala",
+   "year": 2025,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/36/be/b4/36beb41f-c644-55cb-9fbb-bf0622a66653/196873644783.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/71/5d/31/715d3169-5fba-a0b7-da24-2aefc83796cf/mzaf_8089500935177582820.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6793277028",
+   "title": "Less than a Lover",
+   "artist": "JENNIE",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/ac/90/8dac9090-2a14-20d9-ed97-6a35ad299beb/196874620281.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/53/b8/e953b8de-e72a-d2f9-b416-c4c4d1281134/mzaf_14344586424514115122.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1842957386",
+   "title": "Loser",
+   "artist": "Tame Impala",
+   "year": 2025,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/57/6f/a2/576fa272-91c5-658d-9d05-88d9787c0f1d/196873662978.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/fd/bc/4cfdbc05-8385-dcca-13d7-c15b0b81d644/mzaf_343675252092765252.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1866732797",
+   "title": "Risk It All",
+   "artist": "Bruno Mars",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ed/46/bf/ed46bf4e-7cb9-965a-54f3-03059977fe6c/075679589293.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/fc/d7/61fcd7e8-ea20-2f90-3672-09516cd050e6/mzaf_12696195794831485731.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6762757958",
+   "title": "Orbiter",
+   "artist": "Noah Kahan",
+   "year": 2026,
+   "genre": "alt",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f9/aa/69/f9aa6992-40ca-a756-85ca-b27c48f7c720/26UMGIM02802.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/62/a9/34/62a93491-136b-4396-cacc-390f5e24f0a0/mzaf_16199650500860119333.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6791068158",
+   "title": "ICONIC BY MISTAKE (Originally Performed by ILLIT, KATSEYE & LE SSERAFIM) [Karaoke Version]",
+   "artist": "karaoke SESH",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/f3/5a/05f35a77-9b71-59f8-6e92-3477f7dc89f3/67878865-d8ba-444e-9b5a-41443f9ad264.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/c0/04/a4c00414-564d-71bd-27d9-19ec5a433caf/mzaf_3975034209403560692.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6769649576",
+   "title": "Janice STFU",
+   "artist": "Drake",
+   "year": 2026,
+   "genre": "hiphop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7f/39/61/7f396123-be56-bc11-eaab-976441808e58/26UMGIM63622.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/d7/d1/c6d7d1ec-84e6-ef8a-e02a-70d0ebb556be/mzaf_12941739828801829931.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6763091996",
+   "title": "I Can't Love You Anymore",
+   "artist": "Ella Langley & Morgan Wallen",
+   "year": 2026,
+   "genre": "country",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d9/7a/6e/d97a6e25-ef5c-0c26-64e9-266c18641a57/196874324103.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/33/a4/5733a427-883b-586d-d90e-281c91d9ef4e/mzaf_201398670995826930.plus.aac.p.m4a"
+  },
+  {
+   "id": "it6793209964",
+   "title": "Animal",
+   "artist": "KATSEYE",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/0e/32/350e32e1-7bfc-6d96-174a-0d11309365ef/26UMGIM84288.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/b9/4c/41b94cc9-bda4-bfb3-ab2c-40cea74bfc1b/mzaf_14893580160728665561.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1889992116",
+   "title": "honeybee",
+   "artist": "Olivia Rodrigo",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/07/7f/68/077f68ac-3720-0963-8185-347458b4a3c8/mzaf_826887783104606101.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1870984045",
+   "title": "Coming Up Roses",
+   "artist": "Harry Styles",
+   "year": 2026,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/07/41/6a/07416a78-38b9-2d47-7ce8-8a52a44c510f/196874010112.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/f1/8a/44f18a73-1e7b-90c1-8f0d-55e9f257463e/mzaf_12931732484760057017.plus.aac.p.m4a"
+  },
+  {
+   "id": "it1841769602",
+   "title": "Die On This Hill",
+   "artist": "SIENNA SPIRO",
+   "year": 2025,
+   "genre": "pop",
+   "popularity": 50,
+   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f0/53/d1/f053d15c-e4b0-7577-dc4d-2ab7d192e1b9/25UM1IM42518.rgb.jpg/300x300bb.jpg",
+   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/52/cf/2352cf4b-ba6b-093d-4e93-87e0c93fa85f/mzaf_8444733662699596132.plus.aac.p.m4a"
+  }
+ ]
+}
