@@ -751,19 +751,6 @@
    "artist_key": "Journey"
   },
   {
-   "id": "it169003415",
-   "title": "Don't Stop Believin' (2024 Remaster)",
-   "artist": "Journey",
-   "year": 1981,
-   "genre": "rock",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/71/2d/61/712d617d-f4a4-5904-1b11-d4b4b45c47c5/828768588925.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/e9/54/0fe95410-dc38-8696-0259-f61d869e9fca/mzaf_13616088119456591905.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 96,
-   "artist_key": "Journey"
-  },
-  {
    "id": "dz1030221",
    "title": "Down Under",
    "artist": "Men At Work",
@@ -1309,20 +1296,6 @@
    "artist_key": "ZZ Top"
   },
   {
-   "id": "dz654742472",
-   "title": "Sharp Dressed Man (2019 Remaster)",
-   "artist": "ZZ Top",
-   "year": 1983,
-   "genre": "pop",
-   "popularity": 70,
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/2d/8c/ed/2d8ceda7-7fe8-f041-3b5a-3ec86921fe5c/0603497851591.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/c0/f1/25/c0f1250f-23a5-1e3f-e8df-10e94b2be921/mzaf_14935793491261822572.plus.aac.p.m4a",
-   "explicit": false,
-   "streams": 694258094,
-   "artist_key": "ZZ Top",
-   "explicit_source": "itunes"
-  },
-  {
    "id": "dz2651754",
    "title": "Stuck On You",
    "artist": "Lionel Richie",
@@ -1775,19 +1748,6 @@
    "explicit": false,
    "streams": 1794436027,
    "explicit_source": "itunes",
-   "artist_key": "Kate Bush"
-  },
-  {
-   "id": "it1675560578",
-   "title": "Running Up That Hill (A Deal With God) [2018 Remaster]",
-   "artist": "Kate Bush",
-   "year": 1985,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/62/97/32/62973286-5bb3-0de7-c051-8b2de8d95472/cover.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/21/c0/a8/21c0a8a9-dadf-55e5-aeba-50dcc704a736/mzaf_5583157979505295580.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 94,
    "artist_key": "Kate Bush"
   },
   {
@@ -2307,19 +2267,6 @@
    "streams": 1169021108,
    "artist_key": "Rick Astley",
    "explicit_source": "itunes"
-  },
-  {
-   "id": "it1624945512",
-   "title": "Never Gonna Give You Up (2022 Remaster)",
-   "artist": "Rick Astley",
-   "year": 1987,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/de/eb/63/deeb63c1-7bc0-9153-cfa3-fd9e4929aacf/4050538826562.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/df/d0/f4dfd0bf-357f-558c-07b3-7b59400fff62/mzaf_11202855818963280395.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 84,
-   "artist_key": "Rick Astley"
   },
   {
    "id": "dz518458142",
@@ -4190,19 +4137,6 @@
    "artist_key": "Oasis"
   },
   {
-   "id": "it1525933490",
-   "title": "Wonderwall (Remastered)",
-   "artist": "Oasis",
-   "year": 1995,
-   "genre": "alt",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/34/2e/cb/342ecb17-ef19-816a-4ce5-e60b9ceec161/5051961073164.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/3c/97/863c9741-2dbd-7ca2-3c88-67e87d504343/mzaf_13259566290948941960.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 85,
-   "artist_key": "Oasis"
-  },
-  {
    "id": "it1440856305",
    "title": "Ahead By a Century",
    "artist": "The Tragically Hip",
@@ -4384,19 +4318,6 @@
    "explicit": false,
    "explicit_source": "itunes",
    "popularity": 88,
-   "artist_key": "Mark Morrison"
-  },
-  {
-   "id": "it1539138894",
-   "title": "Return of the Mack (C & J Street Mix)",
-   "artist": "Mark Morrison",
-   "year": 1996,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d3/0a/6e/d30a6ebc-e0e4-945f-b07a-1d7db76e9d9d/5059460057098.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/8b/a0/948ba068-3655-7cdf-3480-f73736ea1849/mzaf_9691369325733932877.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 68,
    "artist_key": "Mark Morrison"
   },
   {
@@ -4665,19 +4586,6 @@
    "explicit": false,
    "explicit_source": "itunes",
    "popularity": 76,
-   "artist_key": "Third Eye Blind"
-  },
-  {
-   "id": "it1223063395",
-   "title": "Semi-Charmed Life (Remastered 2006)",
-   "artist": "Third Eye Blind",
-   "year": 1997,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6f/e1/28/6fe1288d-67be-1790-a502-890d66a59096/084247966435.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/dd/99/6cdd99e2-0c31-a190-17e0-ba88c44d51b0/mzaf_9196289136476901137.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 98,
    "artist_key": "Third Eye Blind"
   },
   {
@@ -5832,19 +5740,6 @@
    "artist_key": "*NSYNC"
   },
   {
-   "id": "it303095655",
-   "title": "Pop (Radio Version)",
-   "artist": "*NSYNC",
-   "year": 2001,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/95/e8/65/95e86597-6095-0f6c-f6b8-ba53c7b744a2/828767330723.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/c4/0c/15c40cc9-3fac-0732-4cdc-18499fed7a09/mzaf_9968754685640271737.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 100,
-   "artist_key": "*NSYNC"
-  },
-  {
    "id": "dz15026096",
    "title": "River Flows In You",
    "artist": "Yiruma",
@@ -6675,19 +6570,6 @@
    "explicit_source": "itunes"
   },
   {
-   "id": "it386153641",
-   "title": "Burn (Confessions Special Edition Version)",
-   "artist": "USHER",
-   "year": 2004,
-   "genre": "rnb",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/02/c6/e1/02c6e1cd-8d57-97b4-6ef1-77d2be004509/mzi.sjrqsmrq.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/9c/a8/689ca8a7-3925-0ee4-e259-ed869f945063/mzaf_17109772183640198729.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 80,
-   "artist_key": "USHER"
-  },
-  {
    "id": "it386153613",
    "title": "Confessions, Pt. II (Confessions Special Edition Version)",
    "artist": "USHER",
@@ -7413,19 +7295,6 @@
    "explicit_source": "itunes",
    "popularity": 68,
    "artist_key": "Sean Paul"
-  },
-  {
-   "id": "it1539138336",
-   "title": "The Boy Is Mine (Radio Edit)",
-   "artist": "Brandy & Monica",
-   "year": 2005,
-   "genre": "rnb",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/d3/0a/6e/d30a6ebc-e0e4-945f-b07a-1d7db76e9d9d/5059460057098.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/b9/d6/78b9d68f-6f0a-34fa-930f-33f519913fa1/mzaf_12947327971020202318.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 72,
-   "artist_key": "Brandy"
   },
   {
    "id": "it78197660",
@@ -13478,19 +13347,6 @@
    "artist_key": "Khalid"
   },
   {
-   "id": "it1245744937",
-   "title": "Your Song (Acoustic)",
-   "artist": "Rita Ora",
-   "year": 2017,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/03/c4/68/03c4685b-02d0-ffaf-8f16-25f04b2179b8/190295783518.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6e/f6/71/6ef671a3-0e62-f929-562b-ccd57f30ba47/mzaf_2618573087083843190.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 83,
-   "artist_key": "Rita Ora"
-  },
-  {
    "id": "it1438243871",
    "title": "3 Nights",
    "artist": "Dominic Fike",
@@ -14667,19 +14523,6 @@
    "explicit_source": "itunes",
    "popularity": 89,
    "artist_key": "Daryl Braithwaite"
-  },
-  {
-   "id": "it1496511615",
-   "title": "Love Songs (Remix)",
-   "artist": "Kaash Paige & 6LACK",
-   "year": 2020,
-   "genre": "rnb",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/0d/73/4f/0d734f88-f301-aa4a-5d80-4b0da35385ed/20UMGIM04920.rgb.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/da/3c/e8/da3ce842-2f98-1890-c515-7550940fb063/mzaf_12397520697730223864.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 99,
-   "artist_key": "Kaash Paige"
   },
   {
    "id": "dz872345372",
@@ -16262,19 +16105,6 @@
    "artist_key": "Zach Top"
   },
   {
-   "id": "it1742200253",
-   "title": "Stereo Love (feat. Vika Jigulina) [Deluxe Version]",
-   "artist": "Edward Maya",
-   "year": 2024,
-   "genre": "pop",
-   "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/48/f9/8248f94a-2be3-38e1-6034-1efce8db11d5/6420565479501.jpg/300x300bb.jpg",
-   "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/fe/a6/56fea62a-22df-d80e-23ed-8eec9e268f15/mzaf_1954004709053162334.plus.aac.p.m4a",
-   "explicit": false,
-   "explicit_source": "itunes",
-   "popularity": 99,
-   "artist_key": "Edward Maya"
-  },
-  {
    "id": "dz2845944302",
    "title": "TORE UP",
    "artist": "Don Toliver",
@@ -16801,7 +16631,7 @@
   },
   {
    "id": "dz5105781",
-   "title": "Narcotic (Remix) [Mixed]",
+   "title": "Narcotic",
    "artist": "Liquido",
    "year": 2025,
    "genre": "pop",
