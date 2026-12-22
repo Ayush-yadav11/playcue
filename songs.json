@@ -3876,7 +3876,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/a4/87/b0a487e0-9a13-442a-d3a8-d1a3ccd8560d/mzaf_10918661770905463606.plus.aac.p.m4a",
    "explicit": false,
    "streams": 295502045,
-   "artist_key": "Weezer"
+   "artist_key": "Weezer",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3788265862",
@@ -4067,7 +4068,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b8/2e/3d/b82e3d2f-5e21-f218-732f-3a1f0181b816/mzaf_2496502593429451462.plus.aac.p.m4a",
    "explicit": false,
    "streams": 303488392,
-   "artist_key": "Skee-Lo"
+   "artist_key": "Skee-Lo",
+   "explicit_source": "itunes"
   },
   {
    "id": "it40454935",
@@ -4547,7 +4549,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/32/06/50320673-848c-66d1-08d7-b4540bdf96ac/mzaf_10391451860660327799.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305068151,
-   "artist_key": "Mariah Carey"
+   "artist_key": "Mariah Carey",
+   "explicit_source": "itunes"
   },
   {
    "id": "it265407868",
@@ -4721,7 +4724,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/b1/4d/4ab14d71-f15b-db05-4419-a83e2762bc8d/mzaf_9017806609491706778.plus.aac.p.m4a",
    "explicit": false,
    "streams": 426628995,
-   "artist_key": "Lauryn Hill"
+   "artist_key": "Lauryn Hill",
+   "explicit_source": "itunes"
   },
   {
    "id": "it723338326",
@@ -4745,9 +4749,10 @@
    "popularity": 16,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/4e/b9/77/4eb9779b-073e-5e77-29de-ef98514bec6b/00731455890525.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/94/57/55/94575585-b96a-ce3e-711e-edf82d8d0b8a/mzaf_6871215524717019213.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 295860070,
-   "artist_key": "JAŸ-Z"
+   "artist_key": "JAŸ-Z",
+   "explicit_source": "itunes"
   },
   {
    "id": "it265407848",
@@ -4800,7 +4805,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e7/d4/c9/e7d4c9c9-ba22-b8aa-578e-43cf3792e359/mzaf_9641800740088817897.plus.aac.p.m4a",
    "explicit": false,
    "streams": 306274447,
-   "artist_key": "Beastie Boys"
+   "artist_key": "Beastie Boys",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz4290138",
@@ -4827,7 +4833,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/0d/18/5c0d182b-e1a2-43e5-4918-b6bd78d0dbef/mzaf_5831786395662972319.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305282438,
-   "artist_key": "The Cardigans"
+   "artist_key": "The Cardigans",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1223063387",
@@ -4853,7 +4860,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2b/32/c1/2b32c1a4-5a6d-373d-d924-18eee4d60256/mzaf_18005603868268012448.plus.aac.p.m4a",
    "explicit": false,
    "streams": 419757546,
-   "artist_key": "Massive Attack"
+   "artist_key": "Massive Attack",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1223062689",
@@ -5002,7 +5010,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bf/7b/a2/bf7ba21a-ed60-5595-c6f9-b233839d43b6/mzaf_13216787118164448779.plus.aac.p.m4a",
    "explicit": false,
    "streams": 415529681,
-   "artist_key": "Destiny's Child"
+   "artist_key": "Destiny's Child",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz2511224",
@@ -5234,7 +5243,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bd/05/e4/bd05e458-59dc-d46d-ea33-ea9c44523f57/mzaf_3986687910331329159.plus.aac.p.m4a",
    "explicit": false,
    "streams": 307197232,
-   "artist_key": "Radiohead"
+   "artist_key": "Radiohead",
+   "explicit_source": "itunes"
   },
   {
    "id": "it3540896",
@@ -5762,9 +5772,10 @@
    "popularity": 44,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c0/7b/d2/c07bd2cf-74b1-82ab-5de7-83e0685240c6/06UMGIM08204.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/f6/dd/b1f6dd10-afc3-7114-36a6-d2ef98f679ea/mzaf_2168106310858009347.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 423167087,
-   "artist_key": "Puddle of Mudd"
+   "artist_key": "Puddle of Mudd",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3849304721",
@@ -6017,7 +6028,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ed/43/bf/ed43bf3c-be2f-9f16-e6ca-4efea5813142/mzaf_9402447974980693460.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305437106,
-   "artist_key": "Céline Dion"
+   "artist_key": "Céline Dion",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz7675610",
@@ -6030,7 +6042,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a3/fe/8b/a3fe8b60-9e4f-ac9c-363c-d0bb01a53d4b/mzaf_6087050242180742805.plus.aac.p.m4a",
    "explicit": false,
    "streams": 299125234,
-   "artist_key": "Good Charlotte"
+   "artist_key": "Good Charlotte",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz1109731",
@@ -6107,9 +6120,10 @@
    "popularity": 17,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a1/3f/da/a13fdadc-55fb-823f-5147-e4e8d8c2b906/00602498076798.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2a/ad/2e/2aad2e7c-3e51-8024-8d37-29a83a68dbb3/mzaf_15135432504113897266.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 298732327,
-   "artist_key": "Sum 41"
+   "artist_key": "Sum 41",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3098840",
@@ -6297,7 +6311,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fa/6d/b6/fa6db6f5-328d-418d-d65f-e91477b40160/mzaf_13143394283385603955.plus.aac.p.m4a",
    "explicit": false,
    "streams": 303851750,
-   "artist_key": "Yeah Yeah Yeahs"
+   "artist_key": "Yeah Yeah Yeahs",
+   "explicit_source": "itunes"
   },
   {
    "id": "it275018555",
@@ -6416,9 +6431,10 @@
    "popularity": 19,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/8c/40/16/8c40167d-8908-371c-18bc-ac764df46ded/13ULAIM54435.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/c8/50/0bc850ef-4dfe-63b3-3410-aa69580319a9/mzaf_3001917973887380660.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 305658092,
-   "artist_key": "Chingy"
+   "artist_key": "Chingy",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz795239",
@@ -6593,7 +6609,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/84/fb/3a/84fb3a50-2b6e-9c9e-96c1-c3f7410f0b1b/mzaf_982804505229788807.plus.aac.p.m4a",
    "explicit": false,
    "streams": 424827768,
-   "artist_key": "O-Zone"
+   "artist_key": "O-Zone",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3819908",
@@ -6805,7 +6822,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/88/00/ca880035-cd04-5c90-0eea-448056c0782e/mzaf_11900756744301493010.plus.aac.p.m4a",
    "explicit": false,
    "streams": 415029007,
-   "artist_key": "Papa Roach"
+   "artist_key": "Papa Roach",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440946414",
@@ -7176,7 +7194,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/df/15/95/df159550-18ce-2284-1374-d51d100d9a29/mzaf_15199011770069015950.plus.aac.p.m4a",
    "explicit": false,
    "streams": 423147603,
-   "artist_key": "Nickelback"
+   "artist_key": "Nickelback",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440867324",
@@ -8328,9 +8347,10 @@
    "popularity": 19,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/99/4b/8a/994b8abc-e82b-0d23-3ec6-61a42c0b73ea/13ULAIM49601.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f8/cc/00/f8cc0052-3cd0-3635-eb5a-c2cd182a7491/mzaf_3849050441186930412.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 306386932,
-   "artist_key": "Saving Abel"
+   "artist_key": "Saving Abel",
+   "explicit_source": "itunes"
   },
   {
    "id": "it586783843",
@@ -8727,7 +8747,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/91/a4/69/91a46971-565c-a5a1-9474-16ff08182be1/mzaf_938455618821068243.plus.aac.p.m4a",
    "explicit": false,
    "streams": 429573777,
-   "artist_key": "Beyoncé"
+   "artist_key": "Beyoncé",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440755144",
@@ -8808,7 +8829,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8b/9e/ca/8b9eca1f-325c-2381-ca7d-e259205dfdfa/mzaf_3269601716562245104.plus.aac.p.m4a",
    "explicit": false,
    "streams": 421218450,
-   "artist_key": "The Pussycat Dolls"
+   "artist_key": "The Pussycat Dolls",
+   "explicit_source": "itunes"
   },
   {
    "id": "it990422390",
@@ -8834,7 +8856,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/48/e4/d3/48e4d351-3b8c-4813-c43a-8d77f0820982/mzaf_18286551496735258036.plus.aac.p.m4a",
    "explicit": false,
    "streams": 298691574,
-   "artist_key": "Ray LaMontagne"
+   "artist_key": "Ray LaMontagne",
+   "explicit_source": "itunes"
   },
   {
    "id": "it301537185",
@@ -8886,7 +8909,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/9f/8a/5a9f8a2e-f410-92a7-6421-3a1dd15c9f7a/mzaf_14267870888475563820.plus.aac.p.m4a",
    "explicit": false,
    "streams": 421500151,
-   "artist_key": "Skillet"
+   "artist_key": "Skillet",
+   "explicit_source": "itunes"
   },
   {
    "id": "it586783585",
@@ -8910,9 +8934,10 @@
    "popularity": 44,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/09/16/d3/0916d3d3-0a05-54ed-97fb-7e176e227098/5059460022379.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/75/ee/bb/75eebbbd-680c-578a-a6ea-01e3bca7b127/mzaf_16453556894905081683.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 425449375,
-   "artist_key": "3OH!3"
+   "artist_key": "3OH!3",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1443147095",
@@ -8964,7 +8989,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/90/59/c7905979-366c-f4e2-8e28-3756d34456f5/mzaf_6306504708359198979.plus.aac.p.m4a",
    "explicit": false,
    "streams": 427034921,
-   "artist_key": "Michael Bublé"
+   "artist_key": "Michael Bublé",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz563683852",
@@ -9071,7 +9097,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d5/d3/5d/d5d35d88-4ad0-fdc2-4fbe-564481ffeb62/mzaf_2789341400711811896.plus.aac.p.m4a",
    "explicit": false,
    "streams": 429939184,
-   "artist_key": "Justin Bieber"
+   "artist_key": "Justin Bieber",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz1730821707",
@@ -9203,7 +9230,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/86/85/028685cd-4ce8-47e3-6a70-bcc2852b9741/mzaf_9019084204197289885.plus.aac.p.m4a",
    "explicit": false,
    "streams": 302819068,
-   "artist_key": "Phantogram"
+   "artist_key": "Phantogram",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz57630641",
@@ -9216,7 +9244,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/02/da/5802da84-d91d-2529-2af8-0b74a0c265bc/mzaf_11991617488830965153.plus.aac.p.m4a",
    "explicit": false,
    "streams": 428446023,
-   "artist_key": "Breakbot"
+   "artist_key": "Breakbot",
+   "explicit_source": "itunes"
   },
   {
    "id": "it457503087",
@@ -9242,7 +9271,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/9f/1d/769f1d9d-721f-ea9b-01e6-16f5bdf5c0e5/mzaf_10982444985465091259.plus.aac.p.m4a",
    "explicit": false,
    "streams": 423138985,
-   "artist_key": "Kesha"
+   "artist_key": "Kesha",
+   "explicit_source": "itunes"
   },
   {
    "id": "it594894189",
@@ -9334,7 +9364,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c8/91/86/c8918633-3e58-ddac-4760-11f453dd188c/mzaf_14713750170678324821.plus.aac.p.m4a",
    "explicit": false,
    "streams": 423874725,
-   "artist_key": "The Band Perry"
+   "artist_key": "The Band Perry",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3567616781",
@@ -10178,7 +10209,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/63/46/47/63464763-97b9-cd9b-b63f-3bc8f90d51ae/mzaf_6941117973593260306.plus.aac.p.m4a",
    "explicit": false,
    "streams": 304833442,
-   "artist_key": "Otto Knows"
+   "artist_key": "Otto Knows",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440826065",
@@ -10243,7 +10275,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/59/f7/6c/59f76ca6-dd40-3d6c-252b-069a34483597/mzaf_8460700891186174835.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305423215,
-   "artist_key": "Deftones"
+   "artist_key": "Deftones",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz757244952",
@@ -10615,7 +10648,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3b/d8/0f/3bd80fb5-af0c-cd9e-27ae-b1c24e404899/mzaf_12748960949122762998.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305444600,
-   "artist_key": "Milky Chance"
+   "artist_key": "Milky Chance",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1718318647",
@@ -10735,7 +10769,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/46/c1/6146c138-5db3-e3d4-9490-9db9e65858c7/mzaf_13505639547866793078.plus.aac.p.m4a",
    "explicit": false,
    "streams": 425363949,
-   "artist_key": "Trey Songz"
+   "artist_key": "Trey Songz",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3782994352",
@@ -10775,7 +10810,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/e4/23/9ce423c1-0b22-7868-8a6c-23b1e8ff85ff/mzaf_9407687518410258278.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305491997,
-   "artist_key": "Arctic Monkeys"
+   "artist_key": "Arctic Monkeys",
+   "explicit_source": "itunes"
   },
   {
    "id": "it601405365",
@@ -10947,7 +10983,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/24/e6/4e24e6da-4e6d-e2fb-3ba8-f30e846ea76f/mzaf_11096674676894144118.plus.aac.p.m4a",
    "explicit": false,
    "streams": 308439835,
-   "artist_key": "Katy Perry"
+   "artist_key": "Katy Perry",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz65735114",
@@ -10960,7 +10997,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/8a/89/c28a89a6-01ca-3177-5652-265bbbb8fc6a/mzaf_3575570325984240196.plus.aac.p.m4a",
    "explicit": false,
    "streams": 306105189,
-   "artist_key": "Rudimental"
+   "artist_key": "Rudimental",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440872929",
@@ -11158,7 +11196,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/74/bf/78/74bf78f5-3dbe-2cc5-787d-61f9c9de5e47/mzaf_15020374966280999363.plus.aac.p.m4a",
    "explicit": false,
    "streams": 429666455,
-   "artist_key": "Glass Animals"
+   "artist_key": "Glass Animals",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440858336",
@@ -11195,9 +11234,10 @@
    "popularity": 44,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/b6/6f/41/b66f41ca-c3d5-3b5f-34ac-0e1711f47ba7/886444892773.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/05/ca/fa05ca28-ea23-1e71-6161-50dfba6b6143/mzaf_3147744856928438452.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 424611850,
-   "artist_key": "USHER"
+   "artist_key": "USHER",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz90269801",
@@ -11210,7 +11250,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/65/d9/ff65d92f-09d0-e91f-7708-bc97a3d0b559/mzaf_1223329790723093542.plus.aac.p.m4a",
    "explicit": false,
    "streams": 305771894,
-   "artist_key": "Meghan Trainor"
+   "artist_key": "Meghan Trainor",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1623929730",
@@ -11289,9 +11330,10 @@
    "popularity": 44,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/9a/9c/51/9a9c517c-a528-118b-fe89-39afb8c93c84/27278.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/61/a7/f1/61a7f125-0cb5-b961-381c-92f611ae9d69/mzaf_17905438165659239937.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 424496154,
-   "artist_key": "PARTYNEXTDOOR"
+   "artist_key": "PARTYNEXTDOOR",
+   "explicit_source": "itunes"
   },
   {
    "id": "it984746629",
@@ -11341,9 +11383,10 @@
    "popularity": 20,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music1/v4/c3/96/15/c3961550-93a8-26a8-b6e8-36e53a24bb39/075679936288.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/38/e0/f038e046-4bfc-28bd-167b-6cc85b4e141e/mzaf_17077834841001445692.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 307660873,
-   "artist_key": "Wiz Khalifa"
+   "artist_key": "Wiz Khalifa",
+   "explicit_source": "itunes"
   },
   {
    "id": "it922876189",
@@ -11503,7 +11546,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9c/d5/31/9cd531dd-383b-876d-b55c-b3885b0134ea/mzaf_3804587650680988096.plus.aac.p.m4a",
    "explicit": false,
    "streams": 427219538,
-   "artist_key": "Leon Bridges"
+   "artist_key": "Leon Bridges",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440934778",
@@ -12240,7 +12284,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/0d/a8/960da83e-5578-a043-cc6a-220357acbf48/mzaf_16878568754548792291.plus.aac.p.m4a",
    "explicit": false,
    "streams": 308283265,
-   "artist_key": "Bad Gyal"
+   "artist_key": "Bad Gyal",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1107743951",
@@ -12528,7 +12573,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/46/ce/4b/46ce4be3-57a7-5bc1-0aaa-e8e36c42d719/mzaf_5837504444020269309.plus.aac.p.m4a",
    "explicit": false,
    "streams": 426366669,
-   "artist_key": "Vancouver Sleep Clinic"
+   "artist_key": "Vancouver Sleep Clinic",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz136889400",
@@ -12555,7 +12601,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e3/21/eb/e321eb89-97bb-4ac7-5a12-785a6321d1c9/mzaf_670058635856939503.plus.aac.p.m4a",
    "explicit": false,
    "streams": 308514291,
-   "artist_key": "Nevada"
+   "artist_key": "Nevada",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440894921",
@@ -13170,9 +13217,10 @@
    "popularity": 20,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/b1/e3/27/b1e3271b-b8cb-7d80-99e5-0ddd9d6e632e/00602577303210.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d0/1b/54/d01b5451-58d0-bdcc-ce11-164b637c7c35/mzaf_1943453866270936552.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 307382013,
-   "artist_key": "Metro Boomin"
+   "artist_key": "Metro Boomin",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1440880492",
@@ -13579,9 +13627,10 @@
    "popularity": 20,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/57/39/2b/57392b3a-9252-8a64-cb68-a6e0bcf44ea0/18UMGIM66998.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/8c/45/ac8c45be-7d48-7ce8-d5b2-0268d2909384/mzaf_10685089151700144951.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 307405639,
-   "artist_key": "Lil Mosey"
+   "artist_key": "Lil Mosey",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz456965102",
@@ -13698,9 +13747,10 @@
    "popularity": 20,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/49/8f/e7498f65-df8f-bead-d6e3-2a8d4d642a79/886447235317.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e4/6d/25/e46d25a0-2e48-f5e2-466f-a353375d98ac/mzaf_15221615867594075295.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 307919958,
-   "artist_key": "Travis Scott"
+   "artist_key": "Travis Scott",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1361152138",
@@ -13726,7 +13776,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ae/38/54/ae385405-9acc-f9d5-664d-1a98c247925b/mzaf_2585972692012500302.plus.aac.p.m4a",
    "explicit": false,
    "streams": 426141819,
-   "artist_key": "NOTD, felix jaehn"
+   "artist_key": "NOTD, felix jaehn",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz582143242",
@@ -13807,7 +13858,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1a/b9/2f/1ab92f4a-9fe2-8d78-3c8e-406dcb822227/mzaf_2958142108103175514.plus.aac.p.m4a",
    "explicit": false,
    "streams": 427845823,
-   "artist_key": "SHAUN"
+   "artist_key": "SHAUN",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz637121372",
@@ -13929,7 +13981,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/38/3a/4d/383a4da2-6532-ff04-3bb3-e480ea7b94db/mzaf_10418172481474599121.plus.aac.p.m4a",
    "explicit": false,
    "streams": 426405534,
-   "artist_key": "Black Pumas"
+   "artist_key": "Black Pumas",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1818449590",
@@ -14006,9 +14059,10 @@
    "popularity": 45,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b3/76/4d/b3764dba-9a8a-4701-0769-3664367cdb6c/193483892917.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1f/72/77/1f727768-0f0d-08d6-d3f9-5eaa259a7592/mzaf_1313537888206788274.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 429750728,
-   "artist_key": "Joyner Lucas"
+   "artist_key": "Joyner Lucas",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz694298872",
@@ -14363,7 +14417,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/f6/00/34f60067-d3da-5a86-4f37-8df8ada1df59/mzaf_16051696444444888549.plus.aac.p.m4a",
    "explicit": false,
    "streams": 428272484,
-   "artist_key": "Thundercat"
+   "artist_key": "Thundercat",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1512304640",
@@ -14617,7 +14672,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/75/07/74750726-2aa3-7b25-7f31-b34e5ff26849/mzaf_16861196912621356.plus.aac.p.m4a",
    "explicit": false,
    "streams": 427575126,
-   "artist_key": "Lady Gaga"
+   "artist_key": "Lady Gaga",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1517904096",
@@ -14681,9 +14737,10 @@
    "popularity": 45,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e0/ea/ee/e0eaeedd-e765-d1a7-fe1d-9772cacd4995/20UMGIM72129.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/4b/87/574b87f0-a717-5546-35cd-673f4b427229/mzaf_13649011944734117140.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 427820517,
-   "artist_key": "Big Sean"
+   "artist_key": "Big Sean",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1524801580",
@@ -14813,7 +14870,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b0/ba/7f/b0ba7f67-0a0c-9559-b921-d1d8b6f61189/mzaf_14690450010948312920.plus.aac.p.m4a",
    "explicit": false,
    "streams": 428041148,
-   "artist_key": "Walker Hayes"
+   "artist_key": "Walker Hayes",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1590368455",
@@ -15053,7 +15111,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/19/ed/dd/19edddbe-f1c9-799d-6df1-b1a4c93c70a1/mzaf_8384168574629635195.plus.aac.p.m4a",
    "explicit": false,
    "streams": 307802005,
-   "artist_key": "Tyler Hubbard"
+   "artist_key": "Tyler Hubbard",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1660435144",
@@ -15347,7 +15406,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/48/32/e548320a-cba5-dfc4-8a91-e405b9ad7df4/mzaf_2548953163542763298.plus.aac.p.m4a",
    "explicit": false,
    "streams": 428929876,
-   "artist_key": "Dave"
+   "artist_key": "Dave",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz1863905587",
@@ -15625,7 +15685,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/b2/21/6a/b2216ac3-9079-99cc-566f-6012660dc348/mzaf_4426154844166873101.plus.aac.p.m4a",
    "explicit": false,
    "streams": 427168480,
-   "artist_key": "Tory Lanez"
+   "artist_key": "Tory Lanez",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1735619124",
@@ -15704,7 +15765,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/b5/94/c7b59496-107c-b23d-5c1e-316c36aa5f35/mzaf_7531602410747714237.plus.aac.p.m4a",
    "explicit": false,
    "streams": 429062419,
-   "artist_key": "DENNIS"
+   "artist_key": "DENNIS",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz1738347617",
@@ -15757,7 +15819,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/33/0b/ec/330bec81-d714-3a18-4745-cdea4052e048/mzaf_2174277189970735802.plus.aac.p.m4a",
    "explicit": false,
    "streams": 307324862,
-   "artist_key": "beabadoobee"
+   "artist_key": "beabadoobee",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1682500319",
@@ -15919,7 +15982,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/90/ce/0e90ce0f-037b-ad6a-d7df-d6f2ae0787d3/mzaf_3528693775705008200.plus.aac.p.m4a",
    "explicit": false,
    "streams": 307426226,
-   "artist_key": "Nilo, Mc Paiva ZS"
+   "artist_key": "Nilo, Mc Paiva ZS",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1766543481",
@@ -16113,9 +16177,10 @@
    "popularity": 45,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/22/3c/5d/223c5d96-501e-040e-a34d-0608e6e5c4ff/075679638434.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/d1/69/0ed16941-76d9-1300-3da1-e0492f3991a8/mzaf_771535588021638781.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 429940922,
-   "artist_key": "Don Toliver"
+   "artist_key": "Don Toliver",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz13132422",
@@ -16272,9 +16337,10 @@
    "popularity": 64,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/cc/d6/ecccd6d4-2250-5caf-a98d-1ba10baf67f5/24UMGIM88644.rgb.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/19/3c/8d193c71-0a1f-da6f-d3d5-e9c5ed06d879/mzaf_7712750723994058429.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 604325243,
-   "artist_key": "Doechii"
+   "artist_key": "Doechii",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz2816017052",
@@ -16425,7 +16491,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/52/cf/2352cf4b-ba6b-093d-4e93-87e0c93fa85f/mzaf_8444733662699596132.plus.aac.p.m4a",
    "explicit": false,
    "streams": 583318906,
-   "artist_key": "SIENNA SPIRO"
+   "artist_key": "SIENNA SPIRO",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1854170849",
@@ -16464,7 +16531,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0e/04/12/0e041222-09a2-1e8a-a0d5-513721bf8e71/mzaf_13958734421753567020.plus.aac.p.m4a",
    "explicit": false,
    "streams": 562550152,
-   "artist_key": "Kehlani"
+   "artist_key": "Kehlani",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3412611901",
@@ -16599,7 +16667,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/bb/60/59bb60aa-1a0b-ff4c-3343-d7cb9e7d375a/mzaf_16759827430963483039.plus.aac.p.m4a",
    "explicit": false,
    "streams": 426008283,
-   "artist_key": "Zara Larsson"
+   "artist_key": "Zara Larsson",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3333720471",
@@ -16640,7 +16709,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/87/80/91878016-0d4c-9039-d1fe-f66008a8f17f/mzaf_207098129431597414.plus.aac.p.m4a",
    "explicit": false,
    "streams": 304800754,
-   "artist_key": "Liquido"
+   "artist_key": "Liquido",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz477095002",
@@ -16651,9 +16721,10 @@
    "popularity": 43,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/61/2c/57/612c57ff-2a2d-f821-32ab-d5d19e866db7/196873116631.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/8f/52/ea8f528d-49ff-620d-efac-fa1a5bd95417/mzaf_11076927521026538088.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 413878202,
-   "artist_key": "Tyler Childers"
+   "artist_key": "Tyler Childers",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3579685451",
@@ -16693,7 +16764,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6b/93/8f/6b938ff6-4d75-096e-e3bd-1addbb8044b6/mzaf_2745743099694576072.plus.aac.p.m4a",
    "explicit": false,
    "streams": 428710279,
-   "artist_key": "Sam Fender"
+   "artist_key": "Sam Fender",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1745359525",
@@ -16800,7 +16872,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/42/69/dc/4269dc1c-dff6-a757-d363-b2bf383c2124/mzaf_13412639627026164853.plus.aac.p.m4a",
    "explicit": false,
    "streams": 304062077,
-   "artist_key": "Boney M."
+   "artist_key": "Boney M.",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3579685431",
@@ -16855,7 +16928,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/1a/b3/041ab324-dc9a-dee0-e1c8-25f5aa34bb3b/mzaf_14946057263197833169.plus.aac.p.m4a",
    "explicit": false,
    "streams": 287779317,
-   "artist_key": "Sydney Rose"
+   "artist_key": "Sydney Rose",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz3412534631",
@@ -16935,9 +17009,10 @@
    "popularity": 16,
    "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/41/21/63/4121634b-1efc-95d4-7902-ff7b7a763e8f/075679606365.jpg/300x300bb.jpg",
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/4f/47/2c4f4776-4f9a-a28e-e9de-283be28b0a16/mzaf_16018993500624202823.plus.aac.p.m4a",
-   "explicit": true,
+   "explicit": false,
    "streams": 295573622,
-   "artist_key": "Gunna"
+   "artist_key": "Gunna",
+   "explicit_source": "itunes"
   },
   {
    "id": "it1882557647",
@@ -16976,7 +17051,8 @@
    "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/41/ca/2541ca67-332b-8491-2110-a8d1f6645640/mzaf_3738225504365022653.plus.aac.p.m4a",
    "explicit": false,
    "streams": 292128798,
-   "artist_key": "Harry Styles"
+   "artist_key": "Harry Styles",
+   "explicit_source": "itunes"
   },
   {
    "id": "dz15781392",
