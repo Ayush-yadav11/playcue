@@ -448,7 +448,7 @@ function buildPlaylistChips() {
   const every = document.createElement('button');
   every.className = 'chip';
   every.textContent = 'All songs';
-  every.setAttribute('aria-pressed', String(!state.playlist || state.playlist === ALL_POOL));
+  every.setAttribute('aria-pressed', String(state.playlist === ALL_POOL));
   every.addEventListener('click', () => selectPlaylist(ALL_POOL));
   box.appendChild(every);
 
@@ -1137,14 +1137,13 @@ function renderCandidates() {
     list.appendChild(li);
   });
   list.hidden = false;
-  // keep the panel inside the viewport: flip it above the field when the space
-  // below is short, and never let it run past either edge
-  const host = $('guess').getBoundingClientRect();
-  const below = Math.max(0, innerHeight - host.bottom - 12);
-  const above = Math.max(0, host.top - 12);
-  const up = below < 180 && above > below;
-  list.classList.toggle('up', up);
-  list.style.maxHeight = Math.round(Math.min(up ? above : below, innerHeight * 0.44)) + 'px';
+  // the panel hangs below the field it belongs to, always; it scrolls inside
+  // itself rather than covering the stage or running off the bottom
+  list.classList.remove('up');
+  list.style.maxHeight = '';
+  const top = list.getBoundingClientRect().top;
+  const room = Math.max(88, innerHeight - top - 8);
+  list.style.maxHeight = Math.round(Math.min(room, innerHeight * 0.44)) + 'px';
 }
 
 function onQuery() {

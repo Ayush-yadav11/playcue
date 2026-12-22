@@ -182,6 +182,8 @@ body[data-screen="game"] #scoreLine { display: inline; }
   color: var(--muted);
 }
 
+.steps-compact { display: none; margin: var(--s4) 0 0; font-size: 15px; color: var(--body); }
+
 .start-actions {
   margin-top: var(--s8);
   display: grid;
@@ -471,8 +473,6 @@ body[data-screen="game"] #scoreLine { display: inline; }
   color: var(--text);
 }
 
-.results.up { top: auto; bottom: calc(100% + 4px); }
-
 .results li:first-child { border-top: 0; }
 .results li .a { font-size: 12px; color: var(--muted); font-family: var(--mono); }
 .results li:hover, .results li.active { background: rgba(148, 163, 184, 0.1); }
@@ -624,14 +624,28 @@ body[data-screen="game"] #scoreLine { display: inline; }
 .sheet-body {
   margin-top: var(--s4);
   overflow-y: auto;
+  scrollbar-width: thin;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
 .sheet-foot {
+  position: relative;
   padding-top: var(--s4);
   border-top: 1px solid var(--line-soft);
   margin-top: var(--s4);
+}
+
+.sheet-foot::before {
+  /* content fades under the Apply bar instead of being cut in half */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -28px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(11, 18, 32, 0), var(--raised));
+  pointer-events: none;
 }
 
 .sheet-foot .primary { width: 100%; }
@@ -726,8 +740,6 @@ body[data-screen="game"] #scoreLine { display: inline; }
   list-style: none;
   margin: 0;
   padding: 0;
-  max-height: 220px;
-  overflow-y: auto;
   border-radius: var(--r-panel);
   border: 1px solid var(--line);
   background: var(--glass);
@@ -873,7 +885,10 @@ body[data-screen="game"] #scoreLine { display: inline; }
   .guess { margin-top: var(--s2); }
   .guess input { min-height: 46px; }
   #skip { margin-top: var(--s2); }
-  .hero .lede { display: none; }
+  /* short screens: the three rules collapse into one line so Start is above the fold */
+  .steps { display: none; }
+  .steps-compact { display: block; margin-top: var(--s3); }
+  .start-actions { margin-top: var(--s4); }
   .bar { margin-bottom: var(--s2); }
   /* the attribution lives on the start screen; in a run the round gets the space */
   body[data-screen="game"] .foot { display: none; }
@@ -894,7 +909,10 @@ body[data-screen="game"] #scoreLine { display: inline; }
   .presets-row, .guess, .wrongs, #skip { grid-column: 2; }
   /* in a short landscape viewport the field sits high: always drop the panel
      below it and let it scroll inside its own box */
-  .results, .results.up { top: calc(100% + 4px); bottom: auto; }
+  /* landscape start screen: headline, one line of rules, the two actions */
+  .hero .lede { display: none; }
+  .start-actions { margin-top: var(--s3); }
+  h1 { font-size: 26px; }
   #screen-game.hidden { display: none; }
   .stage { padding-top: 0; }
   .play { width: 96px; height: 96px; }
