@@ -669,6 +669,11 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   text-align: center;
 }
 
+/* the attribution sits with the round, which is the only place a preview plays */
+#screen-game .foot {
+  margin-top: var(--s6);
+}
+
 /* ---------- round options sheet ---------- */
 .sheet {
   position: fixed;
@@ -995,8 +1000,6 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   .steps-compact { display: block; margin-top: var(--s3); }
   .start-actions { margin-top: var(--s4); }
   .bar { margin-bottom: var(--s2); }
-  /* the attribution lives on the start screen; in a run the round gets the space */
-  body[data-screen="game"] .foot { display: none; }
 }
 
 /* landscape phones: the stage and the guess sit side by side */
