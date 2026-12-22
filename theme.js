@@ -41,3 +41,10 @@ export function fitResults(list, input) {
   }
   list.style.maxHeight = Math.round(Math.min(360, Math.max(88, space()))) + 'px';
 }
+
+// The row of lengths can be wider than the screen. Slide it sideways so the
+// current length comes first and the longer ones follow.
+export function showPreset(box) {
+  const next = box.querySelector('.on') || box.querySelector('button:not(.spent)') || box.lastElementChild;
+  if (next) box.scrollTo({ left: next.offsetLeft, behavior: 'smooth' });
+}

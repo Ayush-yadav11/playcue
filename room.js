@@ -3,15 +3,15 @@
 // phase from its own clock. No audio is relayed and no state is polled.
 
 import { AudioKit } from './audio.js';
-import { setGround, groundOf, setOpen, barCount, fitResults } from './theme.js';
+import { setGround, groundOf, setOpen, barCount, fitResults, showPreset } from './theme.js';
 import { Room, randomCode, randomId } from './rooms.js';
 
 const CONFIG = {
   songsPerRun: 5,
   minClipMs: 250,          // where every song starts: a quarter second
   maxClipMs: 30000,
-  stepMs: 100,
-  presetsMs: [250, 1000, 3000],
+  stepMs: 250,
+  presetsMs: [250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 5000, 10000],
   basePoints: 3500,
   topPoints: 11800,
   penaltyPerWrong: 500,
@@ -46,7 +46,7 @@ const worthOf = (ms) => {
   const s = toSlider(ms);
   return Math.max(CONFIG.basePoints, Math.round(CONFIG.basePoints + (CONFIG.topPoints - CONFIG.basePoints) * Math.pow(1 - s, CONFIG.curve)));
 };
-const label = (ms) => (ms < 1000 ? (ms / 1000).toFixed(2) + 's' : ms < 10000 ? (ms / 1000).toFixed(1) + 's' : Math.round(ms / 1000) + 's');
+const label = (ms) => (ms < 10000 ? ms / 1000 : Math.round(ms / 1000)) + 's';
 
 // ---- matching, mirrors the matcher in app.js -------------------------------
 const normalize = (s) =>
@@ -613,6 +613,8 @@ function renderClip() {
     btn.disabled = spent;
     btn.setAttribute('aria-disabled', String(spent));
   }
+  showPreset($('presets'));
+  $('extend').disabled = cur.unlockedMs >= CONFIG.maxClipMs;
   if (!AudioKit.playing && $('playIcon').dataset.icon !== 'load') $('playText').textContent = 'Play ' + label(cur.unlockedMs);
   // the clip only ever widens, so say where it is rather than leaving the row
   // looking broken once every preset is behind you

@@ -80,7 +80,7 @@ h2 { font-size: 30px; font-stretch: 85%; }
 .lede { font-size: 20px; line-height: 1.4; max-width: 34ch; }
 .meta, .pool-line, .opt-hint, .import-note { font-size: 15px; line-height: 1.45; color: var(--muted); }
 
-.pay, .bar, .clip-value, .payoff, .presets-row, .play, .final, .sum-points, .pts, .phase-sub, #eraText {
+.pay, .bar, .clip-value, .payoff, .presets, .extend, .play, .final, .sum-points, .pts, .phase-sub, #eraText {
   font-variant-numeric: tabular-nums;
 }
 
@@ -440,7 +440,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
   font-stretch: calc(50% + var(--open, 0) * 100%);
   transition: font-stretch 260ms var(--ease);
 }
-.payoff { text-align: right; }
+.payoff { flex: none; text-align: right; }
 .payoff b { display: block; font-size: clamp(24px, 4vw, 44px); font-stretch: 85%; white-space: nowrap; }
 .payoff .label { margin-top: 4px; }
 
@@ -453,7 +453,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
 }
 .hint { margin-top: 10px; font-size: 15px; color: var(--muted); }
 
-.deck { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 20px; }
+.deck { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
 
 .play {
   position: relative;
@@ -479,8 +479,36 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .play-icon[data-icon="load"] { height: 16px; border-radius: 50%; animation: pulse 700ms ease-in-out infinite alternate; }
 @keyframes pulse { to { transform: scale(0.45); } }
 
-.presets-row, .presets { display: flex; align-items: center; gap: 4px 20px; }
-.presets button, #extend {
+.extend {
+  min-height: 60px;
+  padding: 0 22px;
+  border: 2px solid var(--fg);
+  border-radius: 30px;
+  background: none;
+  color: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--ease);
+}
+.extend:active { transform: scale(0.96); background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .extend:hover { background: var(--fg); color: var(--bg); } }
+.extend:disabled { opacity: 0.45; pointer-events: none; }
+
+/* one line of lengths that slides sideways when it does not fit */
+.presets {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  gap: 18px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.presets::-webkit-scrollbar { display: none; }
+.presets button {
+  flex: none;
   min-height: 48px;
   min-width: 44px;
   padding: 0;
@@ -492,7 +520,8 @@ body[data-screen="setup"] { padding-bottom: 0; }
   font-weight: 600;
   cursor: pointer;
 }
-.presets button:hover:not(:disabled), #extend:hover { border-color: var(--rule); }
+.presets button:hover:not(:disabled) { border-color: var(--rule); }
+.presets button:focus-visible { outline-offset: -3px; }
 .presets button.on, .presets button.on:hover { border-color: var(--fg); }
 .presets button.spent { opacity: 0.45; text-decoration: line-through; cursor: default; }
 
@@ -684,15 +713,20 @@ body[data-screen="setup"] { padding-bottom: 0; }
   .bar { height: 60px; gap: 10px; }
   .bar-facts { gap: 14px; }
   body[data-screen="game"] .brand { display: none; }
-  .deck .play { width: 100%; justify-content: center; }
-  .presets-row { width: 100%; justify-content: space-between; }
+  /* a lighter stretch, so 9.75s still leaves room for the points */
+  .clip-value { font-size: min(76px, 18vw); font-stretch: calc(50% + var(--open, 0) * 45%); }
+  .deck { gap: 8px 12px; }
+  .deck .play { flex: 1; justify-content: center; }
+  /* runs to the screen edge, so a cut-off length shows there are more */
+  .presets { flex: 0 0 auto; width: calc(100% + 20px); margin-right: -20px; }
+  .presets::after { content: ""; flex: none; width: 2px; }
   .results li { display: block; }
   .results .a { display: block; text-align: left; }
 }
 
 @media (max-height: 700px) {
   #wave { height: 84px; margin-top: 16px; }
-  .clip-value { font-size: 72px; }
+  .clip-value { font-size: min(72px, 18vw); }
   .guess { margin-top: 12px; }
 }
 
