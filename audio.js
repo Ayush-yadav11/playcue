@@ -9,6 +9,7 @@ export const AudioKit = {
   window: null,
   startedAt: 0,
   playing: false,
+  shape: null,
 
   init() {
     if (!this.ctx) {
@@ -43,25 +44,31 @@ export const AudioKit = {
     this.load(song).catch(() => {});
   },
 
+  // Bar heights for the waveform, 0 to 1. Mastered songs peak near full volume
+  // almost everywhere, so peaks draw a solid block. Average loudness, stretched
+  // between the song's own quiet and loud parts, shows its shape.
   peaks(song, count = 160) {
     const buffer = this.buffers.get(song.id);
     if (!buffer) return null;
+    // asked for on every frame while a clip plays, so work it out once
+    const last = this.shape;
+    if (last && last.id === song.id && last.count === count) return last.bars;
     const data = buffer.getChannelData(0);
-    const out = new Float32Array(count);
+    const bars = new Float32Array(count);
     const stride = Math.max(1, Math.floor(data.length / count));
-    let max = 0;
     for (let i = 0; i < count; i++) {
-      let peak = 0;
-      const start = i * stride;
-      for (let j = 0; j < stride; j += 2) {
-        const v = Math.abs(data[start + j] || 0);
-        if (v > peak) peak = v;
-      }
-      out[i] = peak;
-      if (peak > max) max = peak;
+      let sum = 0;
+      for (let j = i * stride; j < (i + 1) * stride; j++) sum += (data[j] || 0) ** 2;
+      bars[i] = Math.sqrt(sum / stride);
     }
-    if (max > 0) for (let i = 0; i < count; i++) out[i] = Math.pow(out[i] / max, 0.72);
-    return out;
+    const sorted = Float32Array.from(bars).sort();
+    const quiet = sorted[Math.floor(count * 0.05)];
+    const range = sorted[count - 1] - quiet;
+    for (let i = 0; i < count; i++) {
+      bars[i] = range > 0 ? 0.12 + 0.88 * Math.max(0, (bars[i] - quiet) / range) : 0.12;
+    }
+    this.shape = { id: song.id, count, bars };
+    return bars;
   },
 
   play(song, fromMs, toMs, onEnd) {

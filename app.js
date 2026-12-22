@@ -169,6 +169,7 @@ let YEAR_MAX = 2026;
 const GENRE_LABELS = {
   pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
   dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
+  bollywood: 'Bollywood',
 };
 
 // ---------- boot ------------------------------------------------------------

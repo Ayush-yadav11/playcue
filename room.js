@@ -23,6 +23,13 @@ const CONFIG = {
   startLeadMs: 2000,       // lead-in once the host presses Start
 };
 
+// same names as the solo page
+const GENRE_LABELS = {
+  pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
+  dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
+  bollywood: 'Bollywood',
+};
+
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -851,7 +858,7 @@ function showReveal() {
   $('art').alt = cur.song.title;
   $('revealTitle').textContent = cur.song.title;
   $('revealArtist').textContent = cur.song.artist;
-  $('revealYear').textContent = [cur.song.year, cur.song.genre].filter(Boolean).join(' · ');
+  $('revealYear').textContent = [cur.song.year, GENRE_LABELS[cur.song.genre] || cur.song.genre].filter(Boolean).join(' · ');
   $('revealBadge').textContent = cur.revealed ? 'Named it' : 'Missed it';
   $('revealPoints').innerHTML = cur.revealed
     ? '<b>+' + fmt(cur.points) + '</b> with ' + label(cur.unlockedMs) + ' open'
