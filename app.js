@@ -226,6 +226,10 @@ async function boot() {
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
   wireOptions();
   await loadImported();
+  // a saved pool may be the union or a playlist that lives in Supabase, so it
+  // can only be re-applied once those are loaded
+  const wanted = state.filters.playlist;
+  if (wanted === ALL_POOL || state.playlists.some((p) => p.slug === wanted)) state.playlist = wanted;
   buildFilters();
   buildPlaylistChips();
   await ensurePlaylist(state.playlist);
@@ -252,6 +256,31 @@ const SUPA = {
   key: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
 };
 
+const ALL_POOL = '__all';
+const LANG_LABEL = { english: 'English', hindi: 'Hindi' };
+const HINDI_GENRES = new Set(['bollywood', 'hindi', 'indian', 'filmi', 'ghazal', 'sufi', 'devotional']);
+const DEVANAGARI = /[\u0900-\u097f]/;
+
+// Which language a pool is in. Genre is the reliable signal from iTunes, and a
+// Devanagari title or artist settles it on its own.
+function languageOf(songs) {
+  if (!songs || !songs.length) return 'english';
+  let hindi = 0;
+  for (const song of songs) {
+    const g = String(song.genre || '').toLowerCase();
+    if (HINDI_GENRES.has(g) || DEVANAGARI.test(song.title || '') || DEVANAGARI.test(song.artist || '')) hindi++;
+  }
+  return hindi / songs.length >= 0.5 ? 'hindi' : 'english';
+}
+
+// A whole-language pool is labelled by the language alone; a curated or
+// imported playlist keeps its name behind the language so two pools of the
+// same language stay tellable apart.
+function poolLabel(list) {
+  const lang = LANG_LABEL[list.language] || 'English';
+  return list.whole ? lang : lang + ' · ' + list.name;
+}
+
 const cleanName = (n) =>
   String(n || 'Playlist')
     .replace(/[\u200e\u200f\u202a-\u202e]/g, '')
@@ -271,7 +300,13 @@ async function loadImported() {
       if (!songs.length) continue;
       state.playlistSongs.set(row.slug, songs);
       if (!state.playlists.some((p) => p.slug === row.slug)) {
-        state.playlists.push({ slug: row.slug, name: cleanName(row.name), count: songs.length, imported: true });
+        state.playlists.push({
+          slug: row.slug,
+          name: cleanName(row.name),
+          count: songs.length,
+          imported: true,
+          language: languageOf(songs),
+        });
       }
     }
   } catch (_) {}
@@ -351,17 +386,28 @@ function buildPlaylistChips() {
   }
   block.classList.remove('hidden');
 
-  const all = document.createElement('button');
-  all.className = 'chip';
-  all.textContent = 'All songs';
-  all.setAttribute('aria-pressed', String(!state.playlist));
-  all.addEventListener('click', () => selectPlaylist(null));
-  box.appendChild(all);
+  // no count on this one: it is the union of every pool, and the exact number
+  // is only known once the pools are loaded, so the line under the panel says it
+  const every = document.createElement('button');
+  every.className = 'chip';
+  every.textContent = 'All songs';
+  every.setAttribute('aria-pressed', String(!state.playlist || state.playlist === ALL_POOL));
+  every.addEventListener('click', () => selectPlaylist(ALL_POOL));
+  box.appendChild(every);
 
-  for (const list of state.playlists) {
+  const pools = [
+    { slug: null, name: 'Catalogue', language: 'english', whole: true, count: state.catalogue.length },
+    ...state.playlists,
+  ];
+  const ordered = pools.sort((a, b) => {
+    const rank = (p) => (p.slug === null ? 0 : p.whole ? 1 : 2);
+    return rank(a) - rank(b) || (b.count || 0) - (a.count || 0);
+  });
+
+  for (const list of ordered) {
     const btn = document.createElement('button');
     btn.className = 'chip';
-    btn.textContent = list.name + (list.count ? ' (' + list.count + ')' : '');
+    btn.textContent = poolLabel(list) + (list.count ? ' (' + fmt(list.count) + ')' : '');
     btn.setAttribute('aria-pressed', String(state.playlist === list.slug));
     btn.addEventListener('click', () => selectPlaylist(list.slug));
     box.appendChild(btn);
@@ -614,7 +660,23 @@ const persistFilters = () =>
 
 async function refreshPool() {
   let base = state.catalogue;
-  if (state.playlist) {
+  if (state.playlist === ALL_POOL) {
+    const seen = new Set();
+    base = [];
+    for (const song of state.catalogue) {
+      if (seen.has(song.id)) continue;
+      seen.add(song.id);
+      base.push(song);
+    }
+    for (const list of state.playlists) {
+      const songs = (await ensurePlaylist(list.slug)) || [];
+      for (const song of songs) {
+        if (seen.has(song.id)) continue;
+        seen.add(song.id);
+        base.push(song);
+      }
+    }
+  } else if (state.playlist) {
     const songs = await ensurePlaylist(state.playlist);
     base = songs || [];
   }
@@ -664,7 +726,9 @@ async function refreshPool() {
 
   const parts = [];
   const list = state.playlists.find((p) => p.slug === state.playlist);
-  if (list) parts.push(list.name);
+  if (state.playlist === ALL_POOL) parts.push('All songs');
+  else if (list) parts.push(poolLabel(list));
+  else parts.push('English');
   if (state.filters.artist) parts.push(state.filters.artist);
   if (state.filters.yearFrom != null || state.filters.yearTo != null) parts.push(eraLabel());
   if (state.filters.hitsOnly) parts.push('Hits only');
@@ -682,7 +746,7 @@ async function refreshPool() {
   // a two song pool still makes a run, it is just a short one
   const enough = state.pool.length >= 2;
   $('start').disabled = !enough;
-  const where = list ? list.name : 'this pool';
+  const where = state.playlist === ALL_POOL ? 'every pool' : list ? poolLabel(list) : 'the English catalogue';
   $('poolInfo').textContent = enough
     ? fmt(state.pool.length) + ' songs in ' + where + (state.pool.length < CONFIG.songsPerRun ? ', a short run of ' + state.pool.length : '')
     : 'That pool has ' + state.pool.length + ' songs, pick a wider filter.';
