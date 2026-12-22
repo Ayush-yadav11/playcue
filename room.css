@@ -489,6 +489,9 @@ h1 em { color: var(--accent); font-style: normal; }
 .reveal-artist { font-size: 15px; color: var(--body); margin-top: 2px; }
 .reveal-year { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: var(--s1); }
 .reveal-points { font-family: var(--mono); font-size: 20px; color: var(--accent); margin-top: var(--s3); }
+.reveal-wave { margin: var(--s3) 0; }
+.reveal-wave:empty { display: none; }
+#revealWave #wave { height: 40px; }
 
 /* ---------- scoreboard ---------- */
 .board {

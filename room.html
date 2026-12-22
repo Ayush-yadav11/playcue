@@ -110,16 +110,15 @@
         <div class="clip-settings">
           <label>Start at
             <select id="clipStart">
-              <option value="500" selected>0.50s</option>
-              <option value="250">0.25s</option>
-              <option value="200">0.20s</option>
+              <option value="250" selected>0.25s</option>
+              <option value="500">0.50s</option>
               <option value="1000">1.0s</option>
             </select>
           </label>
           <label>Each press adds
             <select id="clipStep">
-              <option value="250">0.25s</option>
-              <option value="500" selected>0.5s</option>
+              <option value="250" selected>0.25s</option>
+              <option value="500">0.5s</option>
               <option value="1000">1.0s</option>
             </select>
           </label>
@@ -209,7 +208,8 @@
           </div>
         </div>
         <div class="reveal-points" id="revealPoints"></div>
-        <button id="revealPlay" class="ghost wide-ghost">Play the clip</button>
+        <div class="reveal-wave" id="revealWave"></div>
+        <button id="revealPlay" class="ghost wide-ghost">Play</button>
       </div>
     </div>
 

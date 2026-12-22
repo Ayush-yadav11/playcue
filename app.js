@@ -7,12 +7,12 @@
 
 const CONFIG = {
   songsPerRun: 5,
-  minClipMs: 500,          // where every song starts: half a second
+  minClipMs: 250,          // where every song starts: a quarter second
   maxClipMs: 30000,        // full preview
   stepMs: 100,             // unlock granularity
-  presetsMs: [500, 1000, 3000],
+  presetsMs: [250, 1000, 3000],
   basePoints: 3500,        // what a song is worth with the whole clip open
-  topPoints: 10000,        // what it is worth at the starting clip
+  topPoints: 11800,        // what it is worth at the starting clip
   penaltyPerWrong: 500,    // a wrong guess, the song continues
   curve: 1.55,             // how fast the value falls as the clip grows
   waveformBars: 96,
@@ -1024,14 +1024,18 @@ function drawWave() {
   const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
   const n = peaks.length;
   const slot = w / n;
-  const unlockX = (cur.unlockedMs / CONFIG.maxClipMs) * w;
+  // after the reveal the waveform is the whole track, not the clip window
+  const buffer = AudioKit.buffers.get(cur.song.id);
+  const revealed = cur.revealed && buffer;
+  const spanMs = revealed ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
+  const unlockX = (cur.unlockedMs / spanMs) * w;
   const barW = Math.max(1.5, slot * 0.52);
 
   for (let i = 0; i < n; i++) {
     const x = i * slot + (slot - barW) / 2;
     const ph = Math.max(3, peaks[i] * (h - 14));
     const y = (h - ph) / 2;
-    const lit = i * slot + slot / 2 <= unlockX;
+    const lit = revealed || i * slot + slot / 2 <= unlockX;
     g.fillStyle = lit ? 'rgba(200,255,77,0.92)' : 'rgba(255,255,255,0.14)';
     g.fillRect(x, y, barW, ph);
   }
@@ -1042,7 +1046,7 @@ function drawWave() {
 
   const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
   if (posMs != null && posMs > 0) {
-    const px = (posMs / CONFIG.maxClipMs) * w;
+    const px = (posMs / spanMs) * w;
     g.fillStyle = '#ffffff';
     g.fillRect(clamp(px, 0, w) - 1, 0, 2, h);
   }
@@ -1212,9 +1216,9 @@ async function playRevealSong(song) {
   const buffer = AudioKit.buffers.get(song.id);
   const fullMs = buffer ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
   const started = AudioKit.play(song, 0, fullMs, () => {
-    $('revealPlay').textContent = 'Play the song';
+    $('revealPlay').textContent = 'Play';
   });
-  $('revealPlay').textContent = started ? 'Pause' : 'Play the song';
+  $('revealPlay').textContent = started ? 'Stop' : 'Play';
   return started;
 }
 
@@ -1233,6 +1237,9 @@ function reveal(points, correct) {
 
   $('stage-play').classList.add('hidden');
   $('stage-reveal').classList.remove('hidden');
+  // the answer keeps the waveform, so the playhead can run through the track
+  const wave = $('wave');
+  if (wave && wave.parentElement !== $('revealWave')) $('revealWave').appendChild(wave);
   $('revealBadge').textContent = correct ? 'Named it' : 'Skipped';
   $('art').src = song.artwork || '';
   $('art').alt = song.title;
@@ -1243,13 +1250,18 @@ function reveal(points, correct) {
     ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(points) + '</b>'
     : 'Skipped. <b>+0</b>';
   $('next').textContent = state.run.index + 1 >= state.run.songs.length ? 'See the score' : 'Next song';
-  $('revealPlay').textContent = 'Play the song';
+  $('revealPlay').textContent = 'Stop';
   playRevealSong(song);
 
   AudioKit.prefetch(state.run.songs[state.run.index + 1]);
 }
 
 function nextRound() {
+  const wave = $('wave');
+  const stage = $('stage-play');
+  if (wave && stage && wave.parentElement !== stage) {
+    stage.insertBefore(wave, $('waveHint'));
+  }
   state.run.index += 1;
   if (state.run.index >= state.run.songs.length) {
     endRun();
@@ -1326,7 +1338,7 @@ function wire() {
     if (!cur) return;
     if (AudioKit.playing) {
       AudioKit.stop();
-      $('revealPlay').textContent = 'Play the song';
+      $('revealPlay').textContent = 'Play';
       return;
     }
     await playRevealSong(cur.song);

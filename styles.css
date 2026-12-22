@@ -524,7 +524,10 @@ body[data-screen="game"] #scoreLine { display: inline; }
 .reveal-artist { font-size: 15px; color: var(--body); margin-top: 2px; }
 .reveal-year { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: var(--s1); }
 .reveal-points { font-size: 20px; color: var(--accent); }
-.reveal-actions { display: grid; gap: var(--s3); margin-top: var(--s3); }
+.reveal-wave { margin-top: var(--s3); }
+.reveal-wave:empty { display: none; }
+.reveal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3); }
+.reveal-actions .primary, .reveal-actions .ghost-btn { width: 100%; }
 
 /* ---------- end ---------- */
 .final {

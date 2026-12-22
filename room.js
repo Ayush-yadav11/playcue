@@ -7,12 +7,12 @@ import { Room, randomCode, randomId } from './rooms.js';
 
 const CONFIG = {
   songsPerRun: 5,
-  minClipMs: 500,          // where every song starts: half a second
+  minClipMs: 250,          // where every song starts: a quarter second
   maxClipMs: 30000,
   stepMs: 100,
-  presetsMs: [500, 1000, 3000],
+  presetsMs: [250, 1000, 3000],
   basePoints: 3500,
-  topPoints: 10000,
+  topPoints: 11800,
   penaltyPerWrong: 500,
   curve: 1.55,
   waveformBars: 96,
@@ -30,7 +30,7 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 // The value curve anchors on that start, so a shorter start is not worth more,
 // it is just harder to name.
 const clipStart = () => S.clipStart || CONFIG.minClipMs;
-const clipStep = () => S.clipStep || 1000;
+const clipStep = () => S.clipStep || 250;
 const spanOf = (min) => Math.log(CONFIG.maxClipMs / min);
 const toSlider = (ms) => Math.log(clamp(ms, clipStart(), CONFIG.maxClipMs) / clipStart()) / spanOf(clipStart());
 const fromSlider = (s) => clipStart() * Math.exp(clamp(s, 0, 1) * spanOf(clipStart()));
@@ -89,8 +89,8 @@ const S = {
   playlists: [],
   playlist: null,
   poolName: 'All songs',
-  clipStart: 500,
-  clipStep: 500,
+  clipStart: 250,
+  clipStep: 250,
   room: null,
   code: '',
   playerId: randomId(),
@@ -508,6 +508,8 @@ function loadRound(index) {
   S.activeCandidate = -1;
   AudioKit.stop();
   $('stage-play').classList.remove('hidden');
+  const waveBack = $('wave');
+  if (waveBack && waveBack.parentElement !== $('stage-play')) $('stage-play').insertBefore(waveBack, $('waveHint'));
   $('stage-reveal').classList.add('hidden');
   $('guess').value = '';
   $('results').hidden = true;
@@ -607,13 +609,16 @@ function drawWave() {
   const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
   const n = peaks.length;
   const slot = w / n;
-  const unlockX = (cur.unlockedMs / CONFIG.maxClipMs) * w;
+  const buffer = AudioKit.buffers.get(cur.song.id);
+  const revealed = cur.revealed && buffer;
+  const spanMs = revealed ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
+  const unlockX = (cur.unlockedMs / spanMs) * w;
   const barW = Math.max(1.5, slot * 0.52);
 
   for (let i = 0; i < n; i++) {
     const x = i * slot + (slot - barW) / 2;
     const ph = Math.max(3, peaks[i] * (h - 14));
-    const lit = i * slot + slot / 2 <= unlockX;
+    const lit = revealed || i * slot + slot / 2 <= unlockX;
     g.fillStyle = lit ? 'rgba(200,255,77,0.92)' : 'rgba(255,255,255,0.14)';
     g.fillRect(x, (h - ph) / 2, barW, ph);
   }
@@ -754,9 +759,9 @@ async function playRevealSong(song) {
   const buffer = AudioKit.buffers.get(song.id);
   const fullMs = buffer ? Math.round(buffer.duration * 1000) : 30000;
   const started = AudioKit.play(song, 0, fullMs, () => {
-    $('revealPlay').textContent = 'Play the song';
+    $('revealPlay').textContent = 'Play';
   });
-  $('revealPlay').textContent = started ? 'Pause' : 'Play the song';
+  $('revealPlay').textContent = started ? 'Stop' : 'Play';
   return started;
 }
 
@@ -775,7 +780,9 @@ function showReveal() {
   $('revealPoints').innerHTML = cur.revealed
     ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(cur.points) + '</b>'
     : 'Missed it. <b>+0</b>';
-  $('revealPlay').textContent = 'Play the song';
+  const wave = $('wave');
+  if (wave && $('revealWave') && wave.parentElement !== $('revealWave')) $('revealWave').appendChild(wave);
+  $('revealPlay').textContent = 'Stop';
   playRevealSong(cur.song);
 }
 
@@ -1007,7 +1014,7 @@ function wire() {
     if (!cur) return;
     if (AudioKit.playing) {
       AudioKit.stop();
-      $('revealPlay').textContent = 'Play the song';
+      $('revealPlay').textContent = 'Play';
       return;
     }
     await playRevealSong(cur.song);
