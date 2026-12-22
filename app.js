@@ -124,6 +124,7 @@ const state = {
   pool: [],
   base: [],
   artistPool: [],
+  artistsShown: 6,
   run: null,
   current: null,
   candidates: [],
@@ -573,7 +574,6 @@ function renderGenres() {
 function renderArtists() {
   const box = $('artistList');
   if (!box) return;
-  const scroll = box.scrollTop;
   const q = ($('artistSearch').value || '').trim().toLowerCase();
   const pool = state.artistPool || state.base || state.catalogue;
 
@@ -631,13 +631,12 @@ function renderArtists() {
     li.textContent = 'No artist matches "' + ($('artistSearch').value || '').trim() + '".';
     box.appendChild(li);
   } else {
-    for (const [name, count] of rows) {
-      if (picked.includes(name)) continue;
-      row(name, count, name);
-    }
+    // a short list that grows on request, not a scroller inside the page
+    const rest = rows.filter(([name]) => !picked.includes(name));
+    for (const [name, count] of rest.slice(0, state.artistsShown)) row(name, count, name);
+    $('artistMore').hidden = rest.length <= state.artistsShown;
   }
-  box.scrollTop = q ? 0 : scroll;
-
+  if (!rows.length) $('artistMore').hidden = true;
   const note = $('artistNote');
   if (note) {
     const total = counts.size;
@@ -697,7 +696,14 @@ const queuePool = () => {
 
 function wireOptions() {
   const search = $('artistSearch');
-  if (search) search.addEventListener('input', renderArtists);
+  if (search) search.addEventListener('input', () => {
+    state.artistsShown = 6;
+    renderArtists();
+  });
+  $('artistMore').addEventListener('click', () => {
+    state.artistsShown += 20;
+    renderArtists();
+  });
 
   const fromEl = $('eraFrom');
   const toEl = $('eraTo');
