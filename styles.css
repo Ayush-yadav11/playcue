@@ -110,6 +110,11 @@ h2 { font-size: 26px; letter-spacing: -0.02em; margin: 4px 0 8px; }
   background: var(--accent-dim); border-color: var(--accent-line);
   color: var(--accent); font-weight: 600;
 }
+.chip-count {
+  font-size: 11px; margin-left: 6px; color: var(--muted-2);
+  font-variant-numeric: tabular-nums; font-weight: 500;
+}
+.chip[aria-pressed="true"] .chip-count { color: var(--accent); opacity: 0.8; }
 
 /* ---------- round options: artists, era, content ---------- */
 .opt-hint {

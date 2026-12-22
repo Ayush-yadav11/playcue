@@ -48,14 +48,14 @@
         </div>
         <div class="range-row"><span id="eraText">1980 – 2026</span><span class="opt-hint" id="eraCount"></span></div>
       </div>
-      <div class="opt-block">
+      <div class="opt-block" id="contentBlock">
         <div class="opt-label">Content</div>
         <div class="toggles">
           <button class="toggle" id="hitsOnly" aria-pressed="false"><span class="tog-dot"></span>Hits only <small>700M+ streams</small></button>
           <button class="toggle" id="explicitOk" aria-pressed="true"><span class="tog-dot"></span>Explicit allowed <small id="explicitNote"></small></button>
         </div>
       </div>
-      <div class="opt-block">
+      <div class="opt-block" id="genreBlock">
         <div class="opt-label">Genres</div>
         <div class="chips" id="genres"></div>
       </div>
@@ -71,7 +71,7 @@
     <div class="hud">
       <div class="hud-left">
         <div class="hud-label">Song</div>
-        <div class="hud-value"><b id="roundNow">1</b><span> / 5</span></div>
+        <div class="hud-value"><b id="roundNow">1</b><span id="roundTotal"> / 5</span></div>
       </div>
       <div class="dots" id="dots"></div>
       <div class="hud-right">
@@ -140,7 +140,7 @@
   <!-- END -->
   <section id="screen-end" class="screen hidden">
     <h2 id="endHeadline">Run over</h2>
-    <div class="final"><span id="finalScore">0</span><small> / 50,000</small></div>
+    <div class="final"><span id="finalScore">0</span><small id="maxScore"> / 50,000</small></div>
     <p class="meta" id="endNote"></p>
     <ol class="summary" id="summary"></ol>
     <button id="again" class="primary wide">Play another run</button>

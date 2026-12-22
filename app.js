@@ -121,6 +121,8 @@ const state = {
   playlist: null,
   playlistSongs: new Map(),
   pool: [],
+  base: [],
+  artistPool: [],
   run: null,
   current: null,
   candidates: [],
@@ -292,8 +294,11 @@ async function selectPlaylist(slug) {
 }
 
 // ---------- filters ---------------------------------------------------------
-const eraFromValue = () => (state.filters.yearFrom == null ? YEAR_MIN : state.filters.yearFrom);
-const eraToValue = () => (state.filters.yearTo == null ? YEAR_MAX : state.filters.yearTo);
+const artistKeyOf = (song) => song.artist_key || song.artist;
+const eraFromValue = () =>
+  state.filters.yearFrom == null ? YEAR_MIN : Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearFrom));
+const eraToValue = () =>
+  state.filters.yearTo == null ? YEAR_MAX : Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearTo));
 const eraLabel = () => {
   const a = eraFromValue();
   const b = eraToValue();
@@ -301,8 +306,17 @@ const eraLabel = () => {
 };
 
 function buildFilters() {
+  renderGenres();
+  renderArtists();
+  syncOptions();
+}
+
+// Genre chips follow whatever pool is loaded, and disappear when the pool has
+// only one genre to offer (a Bollywood or single-playlist pool).
+function renderGenres() {
+  const base = state.base || state.catalogue;
   const counts = new Map();
-  for (const song of state.catalogue) {
+  for (const song of base) {
     const g = song.genre || 'other';
     counts.set(g, (counts.get(g) || 0) + 1);
   }
@@ -310,26 +324,36 @@ function buildFilters() {
     .filter((g) => counts.get(g) >= 5)
     .sort((a, b) => counts.get(b) - counts.get(a));
 
-  const genreBox = $('genres');
-  genreBox.innerHTML = '';
-  const allBtn = document.createElement('button');
-  allBtn.className = 'chip';
-  allBtn.textContent = 'All';
-  allBtn.setAttribute('aria-pressed', String(state.filters.genres.length === 0));
-  allBtn.addEventListener('click', () => {
+  const block = $('genreBlock');
+  const box = $('genres');
+  const show = genres.length > 1;
+  block.classList.toggle('hidden', !show);
+  box.innerHTML = '';
+  if (!show) return;
+
+  const chip = (label, count, pressed, onClick) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.setAttribute('aria-pressed', String(pressed));
+    const name = document.createElement('span');
+    name.textContent = label;
+    const n = document.createElement('span');
+    n.className = 'chip-count';
+    n.textContent = count;
+    btn.append(name, n);
+    btn.addEventListener('click', onClick);
+    box.appendChild(btn);
+  };
+
+  chip('All', base.length, state.filters.genres.length === 0, () => {
     state.filters.genres = [];
     persistFilters();
     buildFilters();
     refreshPool();
   });
-  genreBox.appendChild(allBtn);
 
   for (const g of genres) {
-    const btn = document.createElement('button');
-    btn.className = 'chip';
-    btn.textContent = GENRE_LABELS[g] || g;
-    btn.setAttribute('aria-pressed', String(state.filters.genres.includes(g)));
-    btn.addEventListener('click', () => {
+    chip(GENRE_LABELS[g] || g, counts.get(g), state.filters.genres.includes(g), () => {
       const on = state.filters.genres.includes(g);
       state.filters.genres = on
         ? state.filters.genres.filter((x) => x !== g)
@@ -338,39 +362,42 @@ function buildFilters() {
       buildFilters();
       refreshPool();
     });
-    genreBox.appendChild(btn);
   }
-
-  renderArtists();
-  syncOptions();
 }
 
+// Counts are for the pool with every filter applied except the artist itself,
+// so selecting an artist never turns everyone else into "1".
 function renderArtists() {
   const box = $('artistList');
   if (!box) return;
   const scroll = box.scrollTop;
   const q = ($('artistSearch').value || '').trim().toLowerCase();
+  const pool = state.artistPool || state.base || state.catalogue;
+
   const counts = new Map();
-  for (const song of state.catalogue) {
-    counts.set(song.artist, (counts.get(song.artist) || 0) + 1);
+  for (const song of pool) {
+    const key = artistKeyOf(song);
+    counts.set(key, (counts.get(key) || 0) + 1);
   }
+
+  const selected = state.filters.artist;
   const rows = [...counts.entries()]
     .filter(([name]) => !q || name.toLowerCase().includes(q))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
   box.innerHTML = '';
 
-  const row = (label, count, value) => {
+  const row = (label, count, value, note) => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', String((state.filters.artist || null) === value));
+    btn.setAttribute('aria-selected', String((selected || null) === value));
     const name = document.createElement('span');
     name.textContent = label;
     const n = document.createElement('span');
     n.className = 'n';
-    n.textContent = count;
+    n.textContent = note || count;
     btn.append(name, n);
     btn.addEventListener('click', () => {
       state.filters.artist = state.filters.artist === value ? null : value;
@@ -382,7 +409,10 @@ function renderArtists() {
     box.appendChild(li);
   };
 
-  if (!q) row('All artists', state.catalogue.length, null);
+  row('All artists', pool.length, null, pool.length);
+
+  // the picked artist stays visible at the top, with its real count
+  if (selected && counts.has(selected)) row(selected, counts.get(selected), selected);
 
   if (!rows.length) {
     const li = document.createElement('li');
@@ -390,9 +420,20 @@ function renderArtists() {
     li.textContent = 'No artist matches "' + ($('artistSearch').value || '').trim() + '".';
     box.appendChild(li);
   } else {
-    for (const [name, count] of rows) row(name, count, name);
+    for (const [name, count] of rows) {
+      if (name === selected) continue;
+      row(name, count, name);
+    }
   }
   box.scrollTop = q ? 0 : scroll;
+
+  const note = $('artistNote');
+  if (note) {
+    const total = counts.size;
+    note.textContent = q
+      ? rows.length + ' of ' + total + ' artists'
+      : total + ' artists';
+  }
 }
 
 function syncOptions() {
@@ -425,10 +466,11 @@ function syncOptions() {
     toEl.style.zIndex = '4';
   }
 
-  $('hitsOnly').setAttribute('aria-pressed', String(!!state.filters.hitsOnly));
+  const base = state.base || state.catalogue;
+  const hasStreams = base.some((song) => (song.streams || 0) > 0);
+  $('hitsOnly').parentElement.classList.toggle('hidden', !hasStreams);
+  $('hitsOnly').setAttribute('aria-pressed', String(!!state.filters.hitsOnly && hasStreams));
   $('explicitOk').setAttribute('aria-pressed', String(state.filters.explicitOk !== false));
-  const artistNote = $('artistNote');
-  if (artistNote) artistNote.textContent = state.filters.artist || '';
 }
 
 let poolTimer = 0;
@@ -439,9 +481,7 @@ const queuePool = () => {
 
 function wireOptions() {
   const search = $('artistSearch');
-  if (search) {
-    search.addEventListener('input', renderArtists);
-  }
+  if (search) search.addEventListener('input', renderArtists);
 
   const fromEl = $('eraFrom');
   const toEl = $('eraTo');
@@ -495,18 +535,49 @@ async function refreshPool() {
     const songs = await ensurePlaylist(state.playlist);
     base = songs || [];
   }
+  state.base = base;
+
+  // a filter that the loaded pool cannot satisfy is dropped, not left to
+  // silently empty the pool
+  const present = new Set(base.map((song) => song.genre || 'other'));
+  const kept = state.filters.genres.filter((g) => present.has(g));
+  if (kept.length !== state.filters.genres.length) {
+    state.filters.genres = kept;
+    persistFilters();
+  }
+  if (state.filters.artist && !base.some((song) => artistKeyOf(song) === state.filters.artist)) {
+    state.filters.artist = null;
+    persistFilters();
+  }
+  if (state.filters.hitsOnly && !base.some((song) => (song.streams || 0) > 0)) {
+    state.filters.hitsOnly = false;
+    persistFilters();
+  }
+
+  const years = base.map((song) => song.year).filter((y) => y > 0);
+  if (years.length) {
+    YEAR_MIN = Math.min(...years);
+    YEAR_MAX = Math.max(...years);
+  }
 
   const from = eraFromValue();
   const to = eraToValue();
   const inEra = base.filter((song) => song.year >= from && song.year <= to);
 
-  state.pool = inEra.filter((song) => {
-    if (state.filters.artist && song.artist !== state.filters.artist) return false;
+  state.artistPool = inEra.filter((song) => {
     if (state.filters.hitsOnly && (song.streams || 0) < HITS_STREAMS) return false;
     if (state.filters.explicitOk === false && song.explicit) return false;
     if (state.filters.genres.length && !state.filters.genres.includes(song.genre || 'other')) return false;
     return true;
   });
+
+  state.pool = state.filters.artist
+    ? state.artistPool.filter((song) => artistKeyOf(song) === state.filters.artist)
+    : state.artistPool;
+
+  renderGenres();
+  renderArtists();
+  syncOptions();
 
   const parts = [];
   const list = state.playlists.find((p) => p.slug === state.playlist);
@@ -525,10 +596,12 @@ async function refreshPool() {
     explicitNote.textContent = base.filter((song) => song.explicit).length + ' explicit';
   }
 
-  const enough = state.pool.length >= CONFIG.songsPerRun;
+  // a two song pool still makes a run, it is just a short one
+  const enough = state.pool.length >= 2;
   $('start').disabled = !enough;
+  const where = list ? list.name : 'this pool';
   $('poolInfo').textContent = enough
-    ? fmt(state.pool.length) + ' songs in ' + (list ? list.name : 'this pool')
+    ? fmt(state.pool.length) + ' songs in ' + where + (state.pool.length < CONFIG.songsPerRun ? ', a short run of ' + state.pool.length : '')
     : 'That pool has ' + state.pool.length + ' songs, pick a wider filter.';
 }
 
@@ -581,6 +654,10 @@ function startRun() {
   AudioKit.init(); // must happen inside the tap
   const songs = dealRun();
   state.run = { songs, index: 0, total: 0, results: [] };
+  // a narrow filter (one artist, a small playlist) can leave fewer than five
+  // songs; the run is as long as the pool allows and the ceiling follows it
+  $('roundTotal').textContent = ' / ' + songs.length;
+  $('maxScore').textContent = ' / ' + fmt(songs.length * CONFIG.topPoints);
   $('screen-start').classList.add('hidden');
   $('screen-end').classList.add('hidden');
   $('screen-game').classList.remove('hidden');
@@ -899,7 +976,7 @@ function endRun() {
   $('screen-end').classList.remove('hidden');
   $('finalScore').textContent = fmt(total);
 
-  const max = CONFIG.songsPerRun * CONFIG.topPoints;
+  const max = (state.run.songs.length || CONFIG.songsPerRun) * CONFIG.topPoints;
   const pct = total / max;
   $('endHeadline').textContent =
     pct > 0.75 ? 'That was sharp.' : pct > 0.45 ? 'Solid run.' : pct > 0.15 ? 'Some of those landed.' : 'Rough one.';
