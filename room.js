@@ -196,16 +196,24 @@ function renderPoolChips() {
     btn.setAttribute('aria-pressed', String(S.playlist === slug));
     btn.addEventListener('click', () => {
       S.playlist = slug;
-      S.poolName = slug ? label : 'All songs';
+      S.poolName = slug ? label.replace(/\s*\(\d+\)$/, '') : 'English';
       renderPoolChips();
     });
     box.appendChild(btn);
   };
-  add('All songs', null);
-  for (const list of S.playlists) add(list.name, list.slug);
+  // Same labelling as the solo panel: a whole-language pool is named by its
+  // language, anything else keeps its name behind the language.
+  const lang = { english: 'English', hindi: 'Hindi' };
+  add((lang.english) + ' (' + S.catalogue.length + ')', null);
+  for (const list of S.playlists) {
+    const label = list.whole
+      ? (lang[list.language] || 'English')
+      : (lang[list.language] || 'English') + ' · ' + list.name;
+    add(label + (list.count ? ' (' + list.count + ')' : ''), list.slug);
+  }
   // playlists this device imported, so a host can deal a room from one. The
   // songs travel inside the room state, so guests need nothing stored locally.
-  for (const row of localImports()) add(row.name + ' (this device)', row.slug);
+  for (const row of localImports()) add('This device · ' + row.name + ' (' + row.songs.length + ')', row.slug);
 }
 
 function playerName() {
