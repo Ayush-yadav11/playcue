@@ -498,9 +498,22 @@ function renderClip() {
   if (!cur) return;
   $('clipLabel').textContent = label(cur.unlockedMs);
   $('worth').textContent = fmt(Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length)) + ' pts';
-  for (const btn of $('presets').children) btn.classList.toggle('on', Number(btn.dataset.ms) === cur.unlockedMs);
+  for (const btn of $('presets').children) {
+    const ms = Number(btn.dataset.ms);
+    const spent = ms < cur.unlockedMs;
+    btn.classList.toggle('on', ms === cur.unlockedMs);
+    btn.classList.toggle('spent', spent);
+    btn.disabled = spent;
+    btn.setAttribute('aria-disabled', String(spent));
+  }
   if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
-  $('waveHint').classList.toggle('hidden', cur.unlockedMs > CONFIG.minClipMs || cur.revealed);
+  // the clip only ever widens, so say where it is rather than leaving the row
+  // looking broken once every preset is behind you
+  const hint = $('waveHint');
+  hint.classList.toggle('hidden', cur.revealed);
+  hint.textContent = cur.unlockedMs > CONFIG.minClipMs
+    ? 'The clip only widens. You are at ' + label(cur.unlockedMs) + '.'
+    : 'Drag the waveform to widen the clip';
   drawWave();
 }
 
