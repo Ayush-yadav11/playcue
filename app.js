@@ -1219,6 +1219,8 @@ async function playRevealSong(song) {
     $('revealPlay').textContent = 'Play';
   });
   $('revealPlay').textContent = started ? 'Stop' : 'Play';
+  // keep redrawing while the track runs, so the playhead actually travels
+  if (started) animateWave();
   return started;
 }
 
