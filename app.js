@@ -1139,11 +1139,19 @@ function renderCandidates() {
   list.hidden = false;
   // the panel hangs below the field it belongs to, always; it scrolls inside
   // itself rather than covering the stage or running off the bottom
+  // the panel hangs under the whole field block, so its room is measured from
+  // there, not from the panel's own height (which would feed back into itself)
   list.classList.remove('up');
-  list.style.maxHeight = '';
-  const top = list.getBoundingClientRect().top;
-  const room = Math.max(88, innerHeight - top - 8);
-  list.style.maxHeight = Math.round(Math.min(room, innerHeight * 0.44)) + 'px';
+  const host = $('guess').getBoundingClientRect();
+  let cap = Math.min(Math.max(88, innerHeight - host.bottom - 12), innerHeight * 0.44);
+  list.style.maxHeight = Math.round(cap) + 'px';
+  // one correction pass: whatever the browser's own layout did, the panel's
+  // bottom edge stays inside the viewport and the rest scrolls
+  const spill = list.getBoundingClientRect().bottom - (innerHeight - 8);
+  if (spill > 0) {
+    cap = Math.max(66, cap - spill);
+    list.style.maxHeight = Math.round(cap) + 'px';
+  }
 }
 
 function onQuery() {
