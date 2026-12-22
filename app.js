@@ -225,7 +225,7 @@ async function boot() {
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
   wireOptions();
-  await loadImported();
+  loadImported();
   // a saved pool may be the union or a playlist that lives in Supabase, so it
   // can only be re-applied once those are loaded
   const wanted = state.filters.playlist;
@@ -249,8 +249,13 @@ async function loadPlaylists() {
   }
 }
 
-// Imported playlists live in Supabase so everyone sees them, not just the
-// browser that added one. Reading them needs no login: the table is public.
+// Imported playlists stay on the device that imported them, in localStorage.
+// They used to go into a shared table; that filled up and, worse, a playlist
+// someone added on a phone turned up on their desktop. Only the parse runs on
+// a server, because a browser cannot read Spotify or Apple cross-origin.
+const IMPORTS_KEY = 'songless:imports';
+const MAX_IMPORTS = 8;
+
 const SUPA = {
   url: 'https://nxufimenvkraxjwaxxdx.supabase.co',
   key: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
@@ -287,29 +292,46 @@ const cleanName = (n) =>
     .replace(/\s*-\s*playlist\s*$/i, '')
     .trim() || 'Playlist';
 
-async function loadImported() {
+function readImports() {
   try {
-    const res = await fetch(
-      SUPA.url + '/rest/v1/playlists?select=slug,name,songs&order=created_at.desc&limit=60',
-      { headers: { apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key } }
-    );
-    if (!res.ok) return;
-    const rows = await res.json();
-    for (const row of rows) {
-      const songs = (row.songs || []).filter((s) => s && s.title && s.preview);
-      if (!songs.length) continue;
-      state.playlistSongs.set(row.slug, songs);
-      if (!state.playlists.some((p) => p.slug === row.slug)) {
-        state.playlists.push({
-          slug: row.slug,
-          name: cleanName(row.name),
-          count: songs.length,
-          imported: true,
-          language: languageOf(songs),
-        });
-      }
-    }
+    const rows = JSON.parse(localStorage.getItem(IMPORTS_KEY) || '[]');
+    return Array.isArray(rows) ? rows.filter((r) => r && r.slug && Array.isArray(r.songs)) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeImports(rows) {
+  try {
+    localStorage.setItem(IMPORTS_KEY, JSON.stringify(rows.slice(0, MAX_IMPORTS)));
   } catch (_) {}
+}
+
+function loadImported() {
+  for (const row of readImports()) {
+    const songs = (row.songs || []).filter((s) => s && s.title && s.preview);
+    if (!songs.length) continue;
+    state.playlistSongs.set(row.slug, songs);
+    if (!state.playlists.some((p) => p.slug === row.slug)) {
+      state.playlists.push({
+        slug: row.slug,
+        name: cleanName(row.name),
+        count: songs.length,
+        imported: true,
+        language: row.language || languageOf(songs),
+      });
+    }
+  }
+}
+
+function forgetImport(slug) {
+  writeImports(readImports().filter((r) => r.slug !== slug));
+  state.playlistSongs.delete(slug);
+  state.playlists = state.playlists.filter((p) => p.slug !== slug);
+  if (state.playlist === slug) state.playlist = null;
+  persistFilters();
+  buildPlaylistChips();
+  refreshPool();
 }
 
 async function importPlaylist() {
@@ -339,13 +361,22 @@ async function importPlaylist() {
       note.textContent = data.error || 'That import did not work.';
       return;
     }
-    await loadImported();
+    const rows = readImports().filter((r) => r.slug !== data.slug);
+    rows.unshift({
+      slug: data.slug,
+      name: cleanName(data.name),
+      language: languageOf(data.songs || []),
+      added: Date.now(),
+      songs: data.songs || [],
+    });
+    writeImports(rows);
+    loadImported();
     buildPlaylistChips();
     const name = cleanName(data.name);
     const skipped = Math.max(0, (data.found || 0) - (data.kept || 0));
     note.className = 'import-note good';
     note.textContent =
-      'Added "' + name + '": ' + data.kept + ' of ' + data.found + ' tracks had a preview' +
+      'Added "' + name + '" to this device: ' + data.kept + ' of ' + data.found + ' tracks had a preview' +
       (skipped ? ', ' + skipped + ' skipped.' : '.');
     input.value = '';
     await selectPlaylist(data.slug);
@@ -597,6 +628,11 @@ function syncOptions() {
 
   const base = state.base || state.catalogue;
   const hasStreams = base.some((song) => (song.streams || 0) > 0);
+  const forget = $('forgetBtn');
+  if (forget) {
+    const picked = state.playlists.find((p) => p.slug === state.playlist);
+    forget.classList.toggle('hidden', !(picked && picked.imported));
+  }
   $('hitsOnly').parentElement.classList.toggle('hidden', !hasStreams);
   $('hitsOnly').setAttribute('aria-pressed', String(!!state.filters.hitsOnly && hasStreams));
   $('explicitOk').setAttribute('aria-pressed', String(state.filters.explicitOk !== false));
@@ -1163,6 +1199,9 @@ function wire() {
     $('screen-start').classList.remove('hidden');
     refreshPool();
   });
+
+  const forgetBtn = $('forgetBtn');
+  if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
   const importBtn = $('importBtn');
   if (importBtn) importBtn.addEventListener('click', importPlaylist);

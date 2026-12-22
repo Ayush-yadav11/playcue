@@ -130,6 +130,12 @@ h2 { font-size: 26px; letter-spacing: -0.02em; margin: 4px 0 8px; }
 .import-note { margin: 7px 0 0; font-size: 11.5px; color: var(--muted-2); line-height: 1.4; }
 .import-note.bad { color: #ff9b8a; }
 .import-note.good { color: var(--accent); }
+.forget {
+  margin-top: 8px; background: none; border: 0; padding: 0;
+  color: var(--muted-2); font-size: 11.5px; font-family: inherit;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.forget:hover { color: #ff9b8a; }
 
 .opt-hint {
   font-size: 11px; text-transform: none; letter-spacing: 0;

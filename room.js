@@ -155,7 +155,20 @@ async function loadPlaylists() {
   }
 }
 
+const IMPORTS_KEY = 'songless:imports';
+
+function localImports() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(IMPORTS_KEY) || '[]');
+    return Array.isArray(rows) ? rows.filter((r) => r && r.slug && Array.isArray(r.songs)) : [];
+  } catch (_) {
+    return [];
+  }
+}
+
 async function playlistSongs(slug) {
+  const mine = localImports().find((r) => r.slug === slug);
+  if (mine) return mine.songs.filter((s) => s && s.title && s.preview);
   try {
     const res = await fetch('playlists/' + slug + '.json', { cache: 'no-cache' });
     if (!res.ok) return [];
@@ -183,6 +196,9 @@ function renderPoolChips() {
   };
   add('All songs', null);
   for (const list of S.playlists) add(list.name, list.slug);
+  // playlists this device imported, so a host can deal a room from one. The
+  // songs travel inside the room state, so guests need nothing stored locally.
+  for (const row of localImports()) add(row.name + ' (this device)', row.slug);
 }
 
 function playerName() {
