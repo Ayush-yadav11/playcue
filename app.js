@@ -1024,6 +1024,14 @@ function drawWave() {
   const h = rect.height;
   g.clearRect(0, 0, w, h);
 
+  // waveform colours come from the theme tokens, not a filter over the canvas
+  const css = getComputedStyle(document.documentElement);
+  const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
+  const litCol = tok('--wave-lit', '#702b39');
+  const dimCol = tok('--wave-dim', '#d8cfc3');
+  const edgeCol = tok('--wave-edge', 'rgba(112,43,57,.32)');
+  const headCol = tok('--wave-head', '#282321');
+
   const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
   const n = peaks.length;
   const slot = w / n;
@@ -1039,18 +1047,18 @@ function drawWave() {
     const ph = Math.max(3, peaks[i] * (h - 14));
     const y = (h - ph) / 2;
     const lit = revealed || i * slot + slot / 2 <= unlockX;
-    g.fillStyle = lit ? 'rgba(200,255,77,0.92)' : 'rgba(255,255,255,0.14)';
+    g.fillStyle = lit ? litCol : dimCol;
     g.fillRect(x, y, barW, ph);
   }
 
   // unlock boundary
-  g.fillStyle = 'rgba(200,255,77,0.35)';
+  g.fillStyle = edgeCol;
   g.fillRect(unlockX - 0.5, 0, 1, h);
 
   const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
   if (posMs != null && posMs > 0) {
     const px = (posMs / spanMs) * w;
-    g.fillStyle = '#ffffff';
+    g.fillStyle = headCol;
     g.fillRect(clamp(px, 0, w) - 1, 0, 2, h);
   }
 }

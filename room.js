@@ -606,11 +606,21 @@ function drawWave() {
   const h = rect.height;
   g.clearRect(0, 0, w, h);
 
+  // waveform colours come from the theme tokens, not a filter over the canvas
+  const css = getComputedStyle(document.documentElement);
+  const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
+  const litCol = tok('--wave-lit', '#702b39');
+  const dimCol = tok('--wave-dim', '#d8cfc3');
+  const edgeCol = tok('--wave-edge', 'rgba(112,43,57,.32)');
+  const headCol = tok('--wave-head', '#282321');
+
   const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
   const n = peaks.length;
   const slot = w / n;
   const buffer = AudioKit.buffers.get(cur.song.id);
-  const revealed = cur.revealed && buffer;
+  // the answer is out for the whole room in the reveal phase, not just for
+  // whoever guessed it
+  const revealed = (cur.revealed || S.phase === 'reveal') && buffer;
   const spanMs = revealed ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
   const unlockX = (cur.unlockedMs / spanMs) * w;
   const barW = Math.max(1.5, slot * 0.52);
@@ -619,15 +629,15 @@ function drawWave() {
     const x = i * slot + (slot - barW) / 2;
     const ph = Math.max(3, peaks[i] * (h - 14));
     const lit = revealed || i * slot + slot / 2 <= unlockX;
-    g.fillStyle = lit ? 'rgba(200,255,77,0.92)' : 'rgba(255,255,255,0.14)';
+    g.fillStyle = lit ? litCol : dimCol;
     g.fillRect(x, (h - ph) / 2, barW, ph);
   }
-  g.fillStyle = 'rgba(200,255,77,0.35)';
+  g.fillStyle = edgeCol;
   g.fillRect(unlockX - 0.5, 0, 1, h);
 
   const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
   if (posMs != null && posMs > 0) {
-    g.fillStyle = '#ffffff';
+    g.fillStyle = headCol;
     g.fillRect(clamp((posMs / CONFIG.maxClipMs) * w, 0, w) - 1, 0, 2, h);
   }
 }
