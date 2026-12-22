@@ -29,7 +29,7 @@
   <!-- START -->
   <section id="screen-start" class="screen">
     <div class="hero">
-      <h1>Name the song from <span class="accent">0.5s</span></h1>
+      <h1>Name the song from <span class="accent" id="heroClip">0.25s</span></h1>
       <p class="lede">You hear a sliver of a song. Name it. Every extra bit you unlock lowers what it pays.</p>
     </div>
 
@@ -79,7 +79,10 @@
 
       <div class="guess">
         <label class="label" for="guess">Your guess</label>
-        <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <div class="field-wrap">
+          <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button class="clear" id="guessClear" type="button" aria-label="Clear guess" hidden>✕</button>
+        </div>
         <ul id="results" class="results" hidden></ul>
         <p id="feedback" class="feedback mono" aria-live="polite"></p>
       </div>

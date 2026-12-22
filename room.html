@@ -74,7 +74,7 @@
 <body>
 <main id="app">
   <header class="top">
-    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">Songless</a></div>
+    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">songless.</a></div>
     <div class="best" id="statusPill">connecting</div>
   </header>
 
@@ -187,13 +187,16 @@
             <span class="play-icon" id="playIcon">▶</span>
             <span class="play-text" id="playText">Play 0.50s</span>
           </button>
-          <button id="extend" class="ghost">+1s</button>
+          <button id="extend" class="ghost">+0.25s</button>
         </div>
         <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
 
         <div class="answer">
           <label class="field-label" for="guess">Your guess</label>
-          <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <div class="field-wrap">
+            <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button class="clear" id="guessClear" type="button" aria-label="Clear guess" hidden>✕</button>
+          </div>
           <ul id="results" class="results" hidden></ul>
           <p id="feedback" class="feedback" aria-live="polite"></p>
         </div>

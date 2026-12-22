@@ -177,6 +177,10 @@ const GENRE_LABELS = {
 
 // ---------- boot ------------------------------------------------------------
 async function boot() {
+  // the headline states the real floor, never a hardcoded number
+  const heroClip = $('heroClip');
+  if (heroClip) heroClip.textContent = label(CONFIG.minClipMs);
+
   try {
     const res = await fetch('songs.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
@@ -1359,6 +1363,18 @@ function wire() {
   });
 
   $('guess').addEventListener('input', onQuery);
+  const clearBtn = $('guessClear');
+  if (clearBtn) {
+    const syncClear = () => { clearBtn.hidden = !$('guess').value; };
+    $('guess').addEventListener('input', syncClear);
+    clearBtn.addEventListener('click', () => {
+      $('guess').value = '';
+      $('guess').dispatchEvent(new Event('input', { bubbles: true }));
+      $('guess').focus();
+    });
+    syncClear();
+  }
+
   $('guess').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       const pick = state.candidates[state.activeCandidate] || state.candidates[0];

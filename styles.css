@@ -382,6 +382,7 @@ body[data-screen="game"] #scoreLine { display: inline; }
   align-items: flex-start;
   gap: var(--s2);
   flex-wrap: wrap;
+  margin-top: var(--s3);
 }
 
 .presets {
@@ -456,6 +457,35 @@ body[data-screen="game"] #scoreLine { display: inline; }
 }
 
 .guess input { margin-top: var(--s2); }
+
+/* ---------- the guess field's clear control, in palette ---------- */
+.field-wrap { position: relative; margin-top: var(--s2); }
+.guess .field-wrap input { margin-top: 0; padding-right: 48px; }
+.answer .field-wrap input { padding-right: 48px; }
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--state) var(--ease-out), color var(--state) var(--ease-out);
+}
+.clear:hover { background: var(--glass-strong); color: var(--text); }
+.clear[hidden] { display: none; }
 
 .shake { animation: shake 320ms var(--ease-out); }
 

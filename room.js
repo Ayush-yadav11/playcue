@@ -530,7 +530,8 @@ function buildPresets() {
   const box = $('presets');
   box.innerHTML = '';
   const start = clipStart();
-  const values = [...new Set([start, 1000, 3000, 10000])].filter((ms) => ms >= start).sort((a, b) => a - b).slice(0, 4);
+  // same preset row as solo, plus the host's start if they set it higher
+  const values = [...new Set([start, ...CONFIG.presetsMs])].filter((ms) => ms >= start).sort((a, b) => a - b);
   for (const ms of values) {
     const btn = document.createElement('button');
     btn.textContent = label(ms);
@@ -962,7 +963,7 @@ function wire() {
   $('play').addEventListener('click', togglePlay);
   const syncStep = () => {
     const btn = $('extend');
-    if (btn) btn.textContent = '+' + label(clipStep()).replace('0.', '.');
+    if (btn) btn.textContent = '+' + label(clipStep());
   };
   const startSel = $('clipStart');
   const stepSel = $('clipStep');
@@ -1001,6 +1002,18 @@ function wire() {
     setUnlock(S.current.unlockedMs + clipStep());
   });
   $('guess').addEventListener('input', onQuery);
+  const clearBtn = $('guessClear');
+  if (clearBtn) {
+    const syncClear = () => { clearBtn.hidden = !$('guess').value; };
+    $('guess').addEventListener('input', syncClear);
+    clearBtn.addEventListener('click', () => {
+      $('guess').value = '';
+      $('guess').dispatchEvent(new Event('input', { bubbles: true }));
+      $('guess').focus();
+    });
+    syncClear();
+  }
+
   $('guess').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       const pick = S.candidates[S.activeCandidate] || S.candidates[0];
