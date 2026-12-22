@@ -883,8 +883,18 @@ body[data-screen="game"] #scoreLine { display: inline; }
 @media (orientation: landscape) and (max-height: 520px) {
   body { padding-top: calc(var(--s2) + env(safe-area-inset-top)); }
   .bar { margin-bottom: var(--s3); }
-  #screen-game { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: start; }
-  .stage { align-content: start; }
+  /* stage on the left, everything you press on the right */
+  #stage-play {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s4);
+    align-items: start;
+  }
+  .stage { grid-column: 1; grid-row: 1 / span 9; align-content: start; }
+  .presets-row, .guess, .wrongs, #skip { grid-column: 2; }
+  /* in a short landscape viewport the field sits high: always drop the panel
+     below it and let it scroll inside its own box */
+  .results, .results.up { top: calc(100% + 4px); bottom: auto; }
   #screen-game.hidden { display: none; }
   .stage { padding-top: 0; }
   .play { width: 96px; height: 96px; }

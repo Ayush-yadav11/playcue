@@ -1137,11 +1137,14 @@ function renderCandidates() {
     list.appendChild(li);
   });
   list.hidden = false;
-  // keep the panel inside the viewport: flip it above the field when the
-  // space below is too small for the rows it has
-  const box = list.getBoundingClientRect();
-  const field = $('guess').getBoundingClientRect();
-  list.classList.toggle('up', box.bottom > innerHeight - 8 && field.top > box.height + 12);
+  // keep the panel inside the viewport: flip it above the field when the space
+  // below is short, and never let it run past either edge
+  const host = $('guess').getBoundingClientRect();
+  const below = Math.max(0, innerHeight - host.bottom - 12);
+  const above = Math.max(0, host.top - 12);
+  const up = below < 180 && above > below;
+  list.classList.toggle('up', up);
+  list.style.maxHeight = Math.round(Math.min(up ? above : below, innerHeight * 0.44)) + 'px';
 }
 
 function onQuery() {
