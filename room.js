@@ -19,7 +19,8 @@ const CONFIG = {
   roundMs: 30000,
   countdownMs: 3000,
   guessMs: 20000,
-  lobbyMs: 6000,
+  lobbyMs: 6000,           // lead-in for a random match, which starts by itself
+  startLeadMs: 2000,       // lead-in once the host presses Start
 };
 
 const $ = (id) => document.getElementById(id);
@@ -33,7 +34,6 @@ const clipStart = () => S.clipStart || CONFIG.minClipMs;
 const clipStep = () => S.clipStep || 250;
 const spanOf = (min) => Math.log(CONFIG.maxClipMs / min);
 const toSlider = (ms) => Math.log(clamp(ms, clipStart(), CONFIG.maxClipMs) / clipStart()) / spanOf(clipStart());
-const fromSlider = (s) => clipStart() * Math.exp(clamp(s, 0, 1) * spanOf(clipStart()));
 const snap = (ms) => clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, clipStart(), CONFIG.maxClipMs);
 const worthOf = (ms) => {
   const s = toSlider(ms);
@@ -97,6 +97,10 @@ const S = {
   name: '',
   isHost: false,
   songs: [],
+  pool: null,              // what the answer box searches; null is the catalogue
+  poolSlug: null,
+  poolSongs: null,
+  autoStart: false,
   startAt: 0,
   index: -1,
   phase: '',
@@ -274,7 +278,7 @@ function startRandom() {
       if (lobby) lobby.leave();
       lobby = null;
       $('lobbyMsg').textContent = '';
-      startRoom(code, ids[0] === S.playerId);
+      startRoom(code, ids[0] === S.playerId, true);
     },
     onStatus: (status) => {
       if (status !== 'joined' || !lobby) return;
@@ -298,16 +302,21 @@ function startRandom() {
 }
 
 // ---- joining ---------------------------------------------------------------
-function startRoom(code, asHost = true) {
+// A room someone made waits for them to press Start, so there is time to share
+// the code. A random match has nobody to wait for and starts by itself.
+function startRoom(code, asHost = true, autoStart = false) {
   S.code = code;
   S.name = playerName();
   S.isHost = asHost;
+  S.autoStart = autoStart;
   $('screen-lobby').classList.add('hidden');
   $('screen-room').classList.remove('hidden');
   $('roomCode').textContent = code;
   $('players').innerHTML = '';
   $('board').innerHTML = '';
-  $('phaseLabel').textContent = 'connecting';
+  $('phaseLabel').textContent = 'Connecting';
+  $('roundLabel').textContent = '';
+  $('gameCard').classList.add('hidden');
 
   S.room = new Room({
     code,
@@ -324,12 +333,13 @@ function startRoom(code, asHost = true) {
       if (status !== 'joined') return;
       touch(S.playerId, S.name);
       if (S.isHost) {
-        hostStart();
+        if (S.autoStart) hostStart(CONFIG.lobbyMs);
         S.room.broadcast('here', { playerId: S.playerId, name: S.name });
       } else {
         S.room.broadcast('hello', { playerId: S.playerId, name: S.name });
         S.room.broadcast('here', { playerId: S.playerId, name: S.name });
       }
+      renderWaiting();
     },
   });
   S.room.connect();
@@ -340,16 +350,33 @@ function startRoom(code, asHost = true) {
   }, 8000);
 }
 
-async function hostStart() {
+// what the room shows between joining and the first song being dealt
+function renderWaiting() {
+  if (S.songs.length) return;
+  const canStart = S.isHost && !S.autoStart;
+  $('startBtn').classList.toggle('hidden', !canStart);
+  $('phaseLabel').textContent = canStart ? 'Share the code' : 'Waiting';
+  $('roundLabel').textContent = canStart
+    ? 'Then press start'
+    : S.autoStart ? 'Starting in a moment' : 'The host starts the game';
+}
+
+async function hostStart(leadMs) {
   let base = S.catalogue;
   if (S.playlist) {
     const list = await playlistSongs(S.playlist);
-    if (list.length >= CONFIG.songsPerRun) base = list;
+    if (list.length >= CONFIG.songsPerRun) {
+      base = list;
+      // Guests can load a published playlist themselves. An imported one lives
+      // only on this device, so its titles have to travel with the room.
+      if (S.playlists.some((p) => p.slug === S.playlist)) S.poolSlug = S.playlist;
+      else S.poolSongs = list.map((s) => ({ id: s.id, title: s.title, artist: s.artist, year: s.year }));
+    }
   }
   if (S.playlist && base !== S.catalogue) {
     // a playlist has no difficulty order, so deal at random
     S.songs = shuffle([...base]).slice(0, CONFIG.songsPerRun);
-    S.startAt = Date.now() + CONFIG.lobbyMs;
+    S.startAt = Date.now() + leadMs;
     publishState();
     return;
   }
@@ -364,7 +391,7 @@ async function hostStart() {
     if (choice && !picked.some((p) => p.id === choice.id)) picked.push(choice);
   }
   S.songs = picked.slice(0, bands);
-  S.startAt = Date.now() + CONFIG.lobbyMs;
+  S.startAt = Date.now() + leadMs;
   publishState();
 }
 
@@ -375,9 +402,25 @@ function publishState() {
     hostNow: Date.now(),
     hostId: S.playerId,
     poolName: S.poolName,
+    poolSlug: S.poolSlug,
+    poolSongs: S.poolSongs,
     clipStart: clipStart(),
     clipStep: clipStep(),
   });
+}
+
+// The answer box has to search the pool the room is playing from, on every
+// device. The dealt songs are always in it, so no round is unwinnable even if
+// the playlist fails to load here.
+async function loadPool(slug, songs) {
+  if (!slug && !songs) {
+    S.pool = null;
+    return;
+  }
+  const list = songs || (await playlistSongs(slug));
+  const base = list.length ? list : S.catalogue;
+  const known = new Set(base.map((s) => s.id));
+  S.pool = [...base, ...S.songs.filter((s) => !known.has(s.id))];
 }
 
 function touch(id, name) {
@@ -421,6 +464,8 @@ function handleEvent(type, payload) {
     const skew = (payload.hostNow || Date.now()) - Date.now();
     S.songs = payload.songs || [];
     S.poolName = payload.poolName || 'All songs';
+    loadPool(payload.poolSlug, payload.poolSongs);
+    $('startBtn').classList.add('hidden');
     S.startAt = (payload.startAt || 0) - skew;
     S.isHost = payload.hostId === S.playerId;
     if (payload.clipStart) S.clipStart = payload.clipStart;
@@ -478,7 +523,8 @@ function tick() {
   if (phase !== S.phase) {
     if (S.phase === 'reveal') stopRevealAudio();
     S.phase = phase;
-    if (phase === 'reveal') showReveal();
+    // whoever named it is already on the reveal; do not restart their song
+    if (phase === 'reveal' && !S.current.revealed) showReveal();
   }
 
   const total = phase === 'reveal' ? CONFIG.roundMs - CONFIG.countdownMs - CONFIG.guessMs : phase === 'guess' ? CONFIG.guessMs : CONFIG.countdownMs;
@@ -508,6 +554,7 @@ function loadRound(index) {
   S.candidates = [];
   S.activeCandidate = -1;
   stopRevealAudio();
+  $('gameCard').classList.remove('hidden');
   $('stage-play').classList.remove('hidden');
   const waveBack = $('wave');
   const waveBox = document.querySelector('#stage-play .stage') || $('stage-play');
@@ -697,13 +744,13 @@ async function togglePlay() {
 function onQuery() {
   const value = $('guess').value;
   const q = normalize(value);
-  S.candidates = q.length < 2 ? [] : S.catalogue
+  S.candidates = q.length < 2 ? [] : (S.pool || S.catalogue)
     .map((song) => ({ song, score: scoreSong(song, q) }))
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score || (b.song.popularity ?? 50) - (a.song.popularity ?? 50))
     .slice(0, 6);
   S.activeCandidate = S.candidates.length ? 0 : -1;
-  $('feedback').textContent = value.trim() && !S.candidates.length ? 'Nothing in the catalogue matches that.' : '';
+  $('feedback').textContent = value.trim() && !S.candidates.length ? 'Nothing in this pool matches that.' : '';
   $('feedback').className = 'feedback';
   renderCandidates();
 }
@@ -755,7 +802,6 @@ function submitGuess(song) {
   S.scores.set(S.playerId, (S.scores.get(S.playerId) || 0) + points);
   S.roundPoints.set(S.playerId + ':' + S.index, points);
   S.room.broadcast('guess', { playerId: S.playerId, name: S.name, round: S.index, points });
-  $('myScore').textContent = fmt(S.scores.get(S.playerId) || 0);
   renderBoard();
   showReveal();
 }
@@ -970,6 +1016,11 @@ function wire() {
     }
   });
 
+  $('startBtn').addEventListener('click', () => {
+    $('startBtn').classList.add('hidden');
+    hostStart(CONFIG.startLeadMs);
+  });
+
   $('play').addEventListener('click', togglePlay);
   const syncStep = () => {
     const btn = $('extend');
@@ -1060,16 +1111,20 @@ function wire() {
   const pointerMs = (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = clamp(e.clientX - rect.left, 0, rect.width);
-    return snap(fromSlider(x / rect.width));
+    // linear, because the waveform is drawn in real time: what you touch is
+    // where the clip ends
+    return Math.round(((x / rect.width) * CONFIG.maxClipMs) / CONFIG.stepMs) * CONFIG.stepMs;
   };
   const applyDrag = (ms) => {
     const cur = S.current;
     if (!cur) return;
     if (ms > cur.unlockedMs) {
-      cur.unlockedMs = ms;
+      cur.unlockedMs = snap(ms);
       cur.playheadMs = Math.min(cur.playheadMs, cur.unlockedMs);
     } else {
-      cur.playheadMs = ms;
+      // a playhead on the edge has nothing left to play, so it starts over
+      // rather than running past the clip
+      cur.playheadMs = cur.unlockedMs - ms < CONFIG.stepMs ? 0 : ms;
     }
     renderClip();
   };

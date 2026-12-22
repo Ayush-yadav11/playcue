@@ -96,7 +96,7 @@ Everything lives in `CONFIG` at the top of `app.js`:
 
 ## How the scoring works
 
-The clip slider is logarithmic, the way hearing is: 0.1s to 1s takes up as much of the bar as 3s to 30s.
+The score is logarithmic, the way hearing is: going from 0.1s to 1s costs far more than going from 20s to 21s. The waveform is drawn in real time, so dragging it is linear.
 
 ```
 s(ms)   = ln(ms / 100) / ln(300)                  // 0 at 0.1s, 1 at 30s
