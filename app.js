@@ -125,7 +125,14 @@ const state = {
   current: null,
   candidates: [],
   activeCandidate: -1,
-  filters: { genres: [], eras: [] },
+  filters: {
+    genres: [],
+    artist: null,
+    yearFrom: null,
+    yearTo: null,
+    hitsOnly: false,
+    explicitOk: true,
+  },
 };
 
 const loadJSON = (key, fallback) => {
@@ -149,6 +156,13 @@ const ERA_BUCKETS = [
   { label: '20s', from: 2020, to: 2029 },
 ];
 
+// A "hit" is a song with real chart-level reach. 700M Spotify streams is the
+// floor the reference game uses; it keeps 200 of the 500 songs in the pool.
+const HITS_STREAMS = 700000000;
+
+let YEAR_MIN = 1980;
+let YEAR_MAX = 2026;
+
 const GENRE_LABELS = {
   pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
   dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
@@ -171,19 +185,40 @@ async function boot() {
 
   await loadPlaylists();
 
-  state.filters = loadJSON(STORE.settings, { genres: [], eras: [] });
+  const years = state.catalogue.map((s) => s.year).filter((y) => y > 0);
+  if (years.length) {
+    YEAR_MIN = Math.min(...years);
+    YEAR_MAX = Math.max(...years);
+  }
+
+  const stored = loadJSON(STORE.settings, {}) || {};
+  state.filters = Object.assign(
+    { genres: [], artist: null, yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
+    stored
+  );
   state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
     ? state.filters.playlist
     : null;
   state.filters.genres = (state.filters.genres || []).filter((g) =>
     state.catalogue.some((s) => s.genre === g)
   );
-  state.filters.eras = (state.filters.eras || []).filter((e) =>
-    ERA_BUCKETS.some((b) => b.label === e)
-  );
+  // an older build stored era chips; fold them into the year range
+  if (state.filters.yearFrom == null && state.filters.yearTo == null && Array.isArray(stored.eras) && stored.eras.length) {
+    const picked = stored.eras.map((l) => ERA_BUCKETS.find((b) => b.label === l)).filter(Boolean);
+    if (picked.length) {
+      state.filters.yearFrom = Math.min(...picked.map((b) => b.from));
+      state.filters.yearTo = Math.max(...picked.map((b) => b.to));
+    }
+  }
+  if (state.filters.yearFrom != null) state.filters.yearFrom = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearFrom));
+  if (state.filters.yearTo != null) state.filters.yearTo = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearTo));
+  if (state.filters.artist && !state.catalogue.some((s) => s.artist === state.filters.artist)) {
+    state.filters.artist = null;
+  }
 
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
+  wireOptions();
   buildFilters();
   buildPlaylistChips();
   await ensurePlaylist(state.playlist);
@@ -257,6 +292,14 @@ async function selectPlaylist(slug) {
 }
 
 // ---------- filters ---------------------------------------------------------
+const eraFromValue = () => (state.filters.yearFrom == null ? YEAR_MIN : state.filters.yearFrom);
+const eraToValue = () => (state.filters.yearTo == null ? YEAR_MAX : state.filters.yearTo);
+const eraLabel = () => {
+  const a = eraFromValue();
+  const b = eraToValue();
+  return a === b ? String(a) : a + ' – ' + b;
+};
+
 function buildFilters() {
   const counts = new Map();
   for (const song of state.catalogue) {
@@ -298,43 +341,151 @@ function buildFilters() {
     genreBox.appendChild(btn);
   }
 
-  const eraBox = $('eras');
-  eraBox.innerHTML = '';
-  const anyBtn = document.createElement('button');
-  anyBtn.className = 'chip';
-  anyBtn.textContent = 'Any';
-  anyBtn.setAttribute('aria-pressed', String(state.filters.eras.length === 0));
-  anyBtn.addEventListener('click', () => {
-    state.filters.eras = [];
-    persistFilters();
-    buildFilters();
-    refreshPool();
-  });
-  eraBox.appendChild(anyBtn);
+  renderArtists();
+  syncOptions();
+}
 
-  for (const bucket of ERA_BUCKETS) {
-    if (!state.catalogue.some((s) => s.year >= bucket.from && s.year <= bucket.to)) continue;
+function renderArtists() {
+  const box = $('artistList');
+  if (!box) return;
+  const scroll = box.scrollTop;
+  const q = ($('artistSearch').value || '').trim().toLowerCase();
+  const counts = new Map();
+  for (const song of state.catalogue) {
+    counts.set(song.artist, (counts.get(song.artist) || 0) + 1);
+  }
+  const rows = [...counts.entries()]
+    .filter(([name]) => !q || name.toLowerCase().includes(q))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+  box.innerHTML = '';
+
+  const row = (label, count, value) => {
+    const li = document.createElement('li');
     const btn = document.createElement('button');
-    btn.className = 'chip';
-    btn.textContent = bucket.label;
-    btn.setAttribute('aria-pressed', String(state.filters.eras.includes(bucket.label)));
+    btn.type = 'button';
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', String((state.filters.artist || null) === value));
+    const name = document.createElement('span');
+    name.textContent = label;
+    const n = document.createElement('span');
+    n.className = 'n';
+    n.textContent = count;
+    btn.append(name, n);
     btn.addEventListener('click', () => {
-      const on = state.filters.eras.includes(bucket.label);
-      state.filters.eras = on
-        ? state.filters.eras.filter((x) => x !== bucket.label)
-        : [...state.filters.eras, bucket.label];
+      state.filters.artist = state.filters.artist === value ? null : value;
       persistFilters();
       buildFilters();
       refreshPool();
     });
-    eraBox.appendChild(btn);
+    li.appendChild(btn);
+    box.appendChild(li);
+  };
+
+  if (!q) row('All artists', state.catalogue.length, null);
+
+  if (!rows.length) {
+    const li = document.createElement('li');
+    li.className = 'artist-empty';
+    li.textContent = 'No artist matches "' + ($('artistSearch').value || '').trim() + '".';
+    box.appendChild(li);
+  } else {
+    for (const [name, count] of rows) row(name, count, name);
   }
+  box.scrollTop = q ? 0 : scroll;
+}
+
+function syncOptions() {
+  const fromEl = $('eraFrom');
+  const toEl = $('eraTo');
+  if (!fromEl || !toEl) return;
+  for (const el of [fromEl, toEl]) {
+    el.min = String(YEAR_MIN);
+    el.max = String(YEAR_MAX);
+  }
+  const a = eraFromValue();
+  const b = eraToValue();
+  fromEl.value = String(a);
+  toEl.value = String(b);
+
+  const span = YEAR_MAX - YEAR_MIN || 1;
+  const fill = $('eraFill');
+  fill.style.left = ((a - YEAR_MIN) / span) * 100 + '%';
+  fill.style.width = ((b - a) / span) * 100 + '%';
+  $('eraText').textContent = eraLabel();
+
+  if (a === b && a === YEAR_MIN) {
+    fromEl.style.zIndex = '4';
+    toEl.style.zIndex = '5';
+  } else if (a === b) {
+    fromEl.style.zIndex = '5';
+    toEl.style.zIndex = '4';
+  } else {
+    fromEl.style.zIndex = '4';
+    toEl.style.zIndex = '4';
+  }
+
+  $('hitsOnly').setAttribute('aria-pressed', String(!!state.filters.hitsOnly));
+  $('explicitOk').setAttribute('aria-pressed', String(state.filters.explicitOk !== false));
+  const artistNote = $('artistNote');
+  if (artistNote) artistNote.textContent = state.filters.artist || '';
+}
+
+let poolTimer = 0;
+const queuePool = () => {
+  clearTimeout(poolTimer);
+  poolTimer = setTimeout(refreshPool, 90);
+};
+
+function wireOptions() {
+  const search = $('artistSearch');
+  if (search) {
+    search.addEventListener('input', renderArtists);
+  }
+
+  const fromEl = $('eraFrom');
+  const toEl = $('eraTo');
+  const onEra = (which) => {
+    let a = +fromEl.value;
+    let b = +toEl.value;
+    if (a > b) {
+      if (which === 'from') { a = b; fromEl.value = String(b); }
+      else { b = a; toEl.value = String(a); }
+    }
+    state.filters.yearFrom = a === YEAR_MIN ? null : a;
+    state.filters.yearTo = b === YEAR_MAX ? null : b;
+    syncOptions();
+    persistFilters();
+    queuePool();
+  };
+  if (fromEl) fromEl.addEventListener('input', () => onEra('from'));
+  if (toEl) toEl.addEventListener('input', () => onEra('to'));
+
+  const hits = $('hitsOnly');
+  if (hits) hits.addEventListener('click', () => {
+    state.filters.hitsOnly = !state.filters.hitsOnly;
+    syncOptions();
+    persistFilters();
+    refreshPool();
+  });
+
+  const expl = $('explicitOk');
+  if (expl) expl.addEventListener('click', () => {
+    state.filters.explicitOk = state.filters.explicitOk === false;
+    syncOptions();
+    persistFilters();
+    refreshPool();
+  });
 }
 
 const persistFilters = () =>
   saveJSON(STORE.settings, {
     genres: state.filters.genres,
-    eras: state.filters.eras,
+    artist: state.filters.artist,
+    yearFrom: state.filters.yearFrom,
+    yearTo: state.filters.yearTo,
+    hitsOnly: !!state.filters.hitsOnly,
+    explicitOk: state.filters.explicitOk !== false,
     playlist: state.playlist,
   });
 
@@ -345,24 +496,34 @@ async function refreshPool() {
     base = songs || [];
   }
 
-  state.pool = base.filter((song) => {
+  const from = eraFromValue();
+  const to = eraToValue();
+  const inEra = base.filter((song) => song.year >= from && song.year <= to);
+
+  state.pool = inEra.filter((song) => {
+    if (state.filters.artist && song.artist !== state.filters.artist) return false;
+    if (state.filters.hitsOnly && (song.streams || 0) < HITS_STREAMS) return false;
+    if (state.filters.explicitOk === false && song.explicit) return false;
     if (state.filters.genres.length && !state.filters.genres.includes(song.genre || 'other')) return false;
-    if (state.filters.eras.length) {
-      const hit = state.filters.eras.some((label) => {
-        const bucket = ERA_BUCKETS.find((b) => b.label === label);
-        return bucket && song.year >= bucket.from && song.year <= bucket.to;
-      });
-      if (!hit) return false;
-    }
     return true;
   });
 
   const parts = [];
   const list = state.playlists.find((p) => p.slug === state.playlist);
   if (list) parts.push(list.name);
+  if (state.filters.artist) parts.push(state.filters.artist);
+  if (state.filters.yearFrom != null || state.filters.yearTo != null) parts.push(eraLabel());
+  if (state.filters.hitsOnly) parts.push('Hits only');
+  if (state.filters.explicitOk === false) parts.push('Clean only');
   if (state.filters.genres.length) parts.push(state.filters.genres.map((g) => GENRE_LABELS[g] || g).join(', '));
-  if (state.filters.eras.length) parts.push(state.filters.eras.join(', '));
   $('optSummary').textContent = parts.join(' · ') || 'everything';
+
+  const eraCount = $('eraCount');
+  if (eraCount) eraCount.textContent = fmt(inEra.length) + ' songs';
+  const explicitNote = $('explicitNote');
+  if (explicitNote) {
+    explicitNote.textContent = base.filter((song) => song.explicit).length + ' explicit';
+  }
 
   const enough = state.pool.length >= CONFIG.songsPerRun;
   $('start').disabled = !enough;

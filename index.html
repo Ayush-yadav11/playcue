@@ -35,12 +35,29 @@
         <div class="chips" id="playlists"></div>
       </div>
       <div class="opt-block">
-        <div class="opt-label">Genres</div>
-        <div class="chips" id="genres"></div>
+        <div class="opt-label">Artists <span class="opt-hint" id="artistNote"></span></div>
+        <input id="artistSearch" class="artist-search" type="search" placeholder="Search artists" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search artists">
+        <ul class="artist-list" id="artistList" role="listbox" aria-label="Artists"></ul>
       </div>
       <div class="opt-block">
         <div class="opt-label">Era</div>
-        <div class="chips" id="eras"></div>
+        <div class="range" id="eraRange">
+          <div class="range-track"><span class="range-fill" id="eraFill"></span></div>
+          <input type="range" id="eraFrom" class="range-input" min="1980" max="2026" step="1" aria-label="Earliest year">
+          <input type="range" id="eraTo" class="range-input" min="1980" max="2026" step="1" aria-label="Latest year">
+        </div>
+        <div class="range-row"><span id="eraText">1980 – 2026</span><span class="opt-hint" id="eraCount"></span></div>
+      </div>
+      <div class="opt-block">
+        <div class="opt-label">Content</div>
+        <div class="toggles">
+          <button class="toggle" id="hitsOnly" aria-pressed="false"><span class="tog-dot"></span>Hits only <small>700M+ streams</small></button>
+          <button class="toggle" id="explicitOk" aria-pressed="true"><span class="tog-dot"></span>Explicit allowed <small id="explicitNote"></small></button>
+        </div>
+      </div>
+      <div class="opt-block">
+        <div class="opt-label">Genres</div>
+        <div class="chips" id="genres"></div>
       </div>
     </details>
 

@@ -111,6 +111,99 @@ h2 { font-size: 26px; letter-spacing: -0.02em; margin: 4px 0 8px; }
   color: var(--accent); font-weight: 600;
 }
 
+/* ---------- round options: artists, era, content ---------- */
+.opt-hint {
+  font-size: 11px; text-transform: none; letter-spacing: 0;
+  color: var(--muted-2); font-weight: 500;
+}
+
+.artist-search {
+  width: 100%; box-sizing: border-box; background: var(--panel-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px;
+  font-size: 13.5px; font-family: inherit; margin-bottom: 8px;
+}
+.artist-search:focus { outline: none; border-color: var(--accent-line); }
+.artist-search::placeholder { color: var(--muted-2); }
+
+.artist-list {
+  list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 11px; background: #0b0d12;
+  overscroll-behavior: contain;
+}
+.artist-list li { display: flex; }
+.artist-list button {
+  flex: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  background: none; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  color: var(--muted); font-size: 13px; font-family: inherit; padding: 8px 12px;
+  cursor: pointer; text-align: left;
+}
+.artist-list li:last-child button { border-bottom: 0; }
+.artist-list button:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+.artist-list button[aria-selected="true"] {
+  color: var(--accent); background: var(--accent-dim); font-weight: 600;
+}
+.artist-list .n {
+  font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--muted-2);
+}
+.artist-list button[aria-selected="true"] .n { color: var(--accent); }
+.artist-empty { padding: 11px 12px; color: var(--muted-2); font-size: 12.5px; }
+
+/* dual-handle era slider */
+.range { position: relative; height: 26px; margin: 2px 2px 6px; }
+.range-track {
+  position: absolute; left: 0; right: 0; top: 11px; height: 4px;
+  background: var(--panel-2); border-radius: 999px;
+}
+.range-fill {
+  position: absolute; top: 0; bottom: 0; background: var(--accent);
+  border-radius: 999px;
+}
+.range-input {
+  position: absolute; left: 0; top: 0; width: 100%; height: 26px; margin: 0;
+  background: none; pointer-events: none;
+  -webkit-appearance: none; appearance: none;
+}
+.range-input:focus { outline: none; }
+.range-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--accent-dim); }
+.range-input::-webkit-slider-runnable-track { height: 26px; background: none; }
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; pointer-events: auto;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+  border: 2px solid #0b0d12; cursor: grab;
+}
+.range-input::-moz-range-track { background: none; height: 4px; }
+.range-input::-moz-range-thumb {
+  pointer-events: auto; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); border: 2px solid #0b0d12; cursor: grab;
+}
+.range-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  font-size: 12.5px;
+}
+#eraText { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* content toggles */
+.toggles { display: grid; gap: 8px; }
+.toggle {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  border-radius: 12px; padding: 10px 12px; font-size: 13px; font-family: inherit;
+  cursor: pointer;
+}
+.toggle small { color: var(--muted-2); font-size: 11.5px; margin-left: auto; }
+.toggle .tog-dot {
+  width: 30px; height: 18px; border-radius: 999px; background: #262b36;
+  position: relative; flex: 0 0 auto; transition: background 0.15s ease;
+}
+.toggle .tog-dot::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #7b8290;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.toggle[aria-pressed="true"] { color: var(--text); border-color: var(--accent-line); }
+.toggle[aria-pressed="true"] .tog-dot { background: var(--accent-dim); }
+.toggle[aria-pressed="true"] .tog-dot::after { transform: translateX(12px); background: var(--accent); }
+
 button { font-family: inherit; }
 
 .primary {
@@ -240,6 +333,10 @@ canvas#wave {
 .feedback.bad { color: var(--bad); }
 
 .wrongs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+/* an empty list must not push the round past the fold */
+.wrongs:not(:has(*)) { display: none; }
+.board:not(:has(li)) { display: none; }
 .wrong-chip {
   font-size: 11.5px; color: var(--muted-2); border: 1px solid var(--line-soft);
   border-radius: 999px; padding: 4px 9px; text-decoration: line-through;
@@ -291,4 +388,77 @@ canvas#wave {
 @media (min-width: 520px) {
   canvas#wave { height: 148px; }
   .card { padding: 22px; }
+}
+
+/* ---------- short laptop viewports ----------
+   A 1280x720 screen is about 640px of page once browser chrome is taken out.
+   Compress the vertical rhythm so a whole round, including Skip, sits above
+   the fold without scrolling, and keep every label and the rule line. */
+@media (min-width: 640px) and (max-height: 800px) {
+  body { padding: 10px 16px 12px; }
+  .top { margin-bottom: 12px; }
+  .hud { margin-bottom: 9px; }
+  .hud-label { margin-bottom: 1px; }
+  .card { padding: 14px; border-radius: 18px; }
+  .stats { gap: 8px; margin-bottom: 10px; }
+  .stat { padding: 8px 10px; border-radius: 11px; }
+  .stat-label { margin-bottom: 3px; font-size: 9.5px; }
+  .stat-value { font-size: 17px; }
+  canvas#wave { height: 84px; border-radius: 11px; }
+  .wave-caption { margin-top: 5px; font-size: 11px; }
+  .rule { margin: 5px 2px 10px; font-size: 12px; }
+  .controls { margin-bottom: 7px; }
+  .play { padding: 11px 16px; font-size: 15px; border-radius: 12px; }
+  #extend { padding: 10px 14px; }
+  .presets { margin-bottom: 11px; gap: 6px; }
+  .presets button { padding: 7px 0; font-size: 12px; }
+  .field-label { margin-bottom: 5px; }
+  #guess { padding: 10px 13px; font-size: 15px; }
+  .feedback { min-height: 14px; margin-top: 5px; font-size: 12px; }
+  .card-actions { margin-top: 9px; }
+  .card-actions .ghost { padding: 9px 12px; font-size: 13px; }
+  .foot { display: none; }
+
+  /* the room carries three extra blocks above the card */
+  .invite { padding: 8px 12px; margin-bottom: 7px; border-radius: 13px; }
+  .code { font-size: 18px; }
+  .small { padding: 7px 10px; font-size: 12px; }
+  .phase-banner { padding: 8px 12px; margin-bottom: 7px; border-radius: 13px; }
+  .phase-title { font-size: 15px; }
+  .phase-sub { font-size: 11.5px; margin-top: 2px; }
+  .timer { margin-bottom: 9px; height: 5px; }
+  .players-row { margin-bottom: 9px; }
+  .players { margin-top: 4px; }
+  .player { padding: 3px 9px; font-size: 12px; }
+  .board { margin-top: 10px; }
+  .board li { padding: 7px 11px; font-size: 12.5px; }
+  /* keep wrong guesses on one line so the fold never moves */
+  .wrongs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .wrongs::-webkit-scrollbar { display: none; }
+}
+
+/* very short, e.g. 1280x640 */
+@media (min-width: 640px) and (max-height: 660px) {
+  .card { padding: 12px; }
+  #guess { padding: 9px 12px; }
+  .field-label { margin-bottom: 4px; }
+  .board { margin-top: 8px; }
+  .invite { padding: 6px 10px; margin-bottom: 6px; }
+  .phase-banner { padding: 6px 10px; margin-bottom: 6px; }
+  .timer { margin-bottom: 7px; }
+  .players-row { margin-bottom: 7px; }
+  .stats { margin-bottom: 6px; }
+  .rule { margin: 3px 2px 7px; }
+  .presets { margin-bottom: 8px; }
+  .feedback { min-height: 12px; }
+  body { padding-bottom: 6px; }
+  canvas#wave { height: 44px; }
+  .stats { margin-bottom: 8px; }
+  .stat { padding: 6px 9px; }
+  .stat-value { font-size: 16px; }
+  .rule { margin: 3px 2px 6px; }
+  .presets { margin-bottom: 6px; }
+  .timer { margin-bottom: 5px; }
+  .players-row { margin-bottom: 5px; }
+  .foot { display: none; }
 }
