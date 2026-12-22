@@ -386,25 +386,28 @@ body[data-screen="game"] #exitRun { display: inline-flex; margin-right: auto; }
 #screen-setup .group { margin-bottom: var(--s5, 20px); }
 #screen-setup .group:first-of-type { margin-top: var(--s5, 20px); }
 #screen-setup .artist-list { max-height: 232px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-#screen-setup .start-actions {
-  position: sticky;
-  bottom: 0;
-  margin-top: var(--s6);
-  padding: var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom));
-  background: var(--bg);
-  border-top: 1px solid var(--line-soft);
-  z-index: 5;
-}
+#setupActions { display: none; }
+body[data-screen="setup"] #setupActions { display: grid; margin-top: var(--s6); }
 #screen-setup #setupOptsHost .group { margin-bottom: var(--s5, 20px); }
 
-/* on a wide screen there is room, so the actions sit after the content
-   instead of covering it */
-@media (min-width: 720px) {
-  #screen-setup .start-actions {
-    position: static;
-    background: none;
-    border-top: 0;
-    backdrop-filter: none;
+/* On a phone the actions ride at the bottom of the viewport, fixed rather than
+   sticky so they cannot drift into the middle of the page, and the screen keeps
+   enough room at its foot that every section scrolls clear of the bar. On a wide
+   screen they sit after the content, where there is room for that. */
+@media (max-width: 719.98px) {
+  #screen-setup { padding-bottom: calc(184px + env(safe-area-inset-bottom)); }
+  /* the page foot clears the bar too, so nothing on this screen is ever hidden */
+  body[data-screen="setup"] { padding-bottom: calc(196px + env(safe-area-inset-bottom)); }
+  body[data-screen="setup"] #setupActions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: var(--s3) var(--inset) calc(var(--s3) + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line-soft);
+    z-index: 20;
   }
 }
 

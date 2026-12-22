@@ -66,12 +66,14 @@
     </section>
 
     <div id="setupOptsHost"></div>
-
-    <div class="start-actions">
-      <button id="setupStart" class="primary" type="button">Start the round</button>
-      <button id="setupBack" class="ghost-btn" type="button">Back</button>
-    </div>
   </section>
+
+  <!-- outside the animated screen, so a fixed bar on a phone is fixed to the
+       viewport rather than to the screen's transformed box -->
+  <div class="start-actions" id="setupActions">
+    <button id="setupStart" class="primary" type="button">Start the round</button>
+    <button id="setupBack" class="ghost-btn" type="button">Back</button>
+  </div>
 
   <!-- GAME -->
   <section id="screen-game" class="screen hidden">
