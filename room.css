@@ -386,7 +386,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .play:active { transform: scale(0.98); transition-duration: var(--press-in); }
 .play .play-icon { font-size: 14px; }
 
-.presets { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2); justify-content: center; }
+.presets { margin-top: 0; justify-content: flex-start; }
 
 .presets button {
   min-height: 44px;

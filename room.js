@@ -476,6 +476,7 @@ function tick() {
   if (index !== S.index) loadRound(index);
 
   if (phase !== S.phase) {
+    if (S.phase === 'reveal') stopRevealAudio();
     S.phase = phase;
     if (phase === 'reveal') showReveal();
   }
@@ -506,7 +507,7 @@ function loadRound(index) {
   S.current = { song, unlockedMs: clipStart(), playheadMs: 0, wrong: [], revealed: false, points: 0 };
   S.candidates = [];
   S.activeCandidate = -1;
-  AudioKit.stop();
+  stopRevealAudio();
   $('stage-play').classList.remove('hidden');
   const waveBack = $('wave');
   const waveBox = document.querySelector('#stage-play .stage') || $('stage-play');
@@ -779,6 +780,14 @@ async function playRevealSong(song) {
   return started;
 }
 
+// The reveal owns the preview audio while it is on screen. Every way out of the
+// reveal calls this one stop first, so a track never runs into the next round.
+function stopRevealAudio() {
+  if (AudioKit.playing) AudioKit.stop();
+  const btn = $('revealPlay');
+  if (btn) btn.textContent = 'Play';
+}
+
 function showReveal() {
   const cur = S.current;
   if (!cur) return;
@@ -855,6 +864,7 @@ function finish() {
     box.appendChild(li);
   });
   $('finalHeadline').textContent = rows.length && rows[0][0] === S.playerId ? 'You won the room.' : 'Room over';
+  stopRevealAudio();
   if (S.room) S.room.leave();
 }
 
@@ -1039,8 +1049,7 @@ function wire() {
     const cur = S.current;
     if (!cur) return;
     if (AudioKit.playing) {
-      AudioKit.stop();
-      $('revealPlay').textContent = 'Play';
+      stopRevealAudio();
       return;
     }
     await playRevealSong(cur.song);
@@ -1078,6 +1087,6 @@ function wire() {
 }
 
 // handy in the console: SonglessRoom.code, .songs, .scores, .current
-window.SonglessRoom = S;
+window.SonglessRoom = Object.assign({ AudioKit }, S);
 
 boot();

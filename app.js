@@ -909,6 +909,7 @@ function startRun() {
 }
 
 function loadRound() {
+  stopRevealAudio();
   const song = state.run.songs[state.run.index];
   state.current = { song, unlockedMs: CONFIG.minClipMs, playheadMs: 0, wrong: [], revealed: false };
   state.candidates = [];
@@ -1239,6 +1240,14 @@ async function playRevealSong(song) {
   return started;
 }
 
+// The reveal owns the preview audio while it is on screen. Every way out of the
+// reveal calls this one stop first, so a track never runs into the next round.
+function stopRevealAudio() {
+  if (AudioKit.playing) AudioKit.stop();
+  const btn = $('revealPlay');
+  if (btn) btn.textContent = 'Play';
+}
+
 function reveal(points, correct) {
   const cur = state.current;
   const song = cur.song;
@@ -1274,6 +1283,7 @@ function reveal(points, correct) {
 }
 
 function nextRound() {
+  stopRevealAudio();
   // the waveform lives inside the stage box; put it back there for the next song
   const wave = $('wave');
   const box = document.querySelector('#stage-play .stage');
@@ -1289,6 +1299,7 @@ function nextRound() {
 }
 
 function endRun() {
+  stopRevealAudio();
   const total = state.run.total;
   const best = loadJSON(STORE.best, 0);
   if (total > best) {
@@ -1326,6 +1337,7 @@ function endRun() {
 function wire() {
   $('start').addEventListener('click', startRun);
   $('again').addEventListener('click', () => {
+    stopRevealAudio();
     $('screen-end').classList.add('hidden');
     $('screen-start').classList.remove('hidden');
     document.body.dataset.screen = 'start';
@@ -1347,6 +1359,7 @@ function wire() {
   });
   $('skip').addEventListener('click', () => {
     if (!state.current || state.current.revealed) return;
+    stopRevealAudio();
     reveal(0, false);
   });
   $('next').addEventListener('click', nextRound);
@@ -1355,8 +1368,7 @@ function wire() {
     const cur = state.current;
     if (!cur) return;
     if (AudioKit.playing) {
-      AudioKit.stop();
-      $('revealPlay').textContent = 'Play';
+      stopRevealAudio();
       return;
     }
     await playRevealSong(cur.song);
