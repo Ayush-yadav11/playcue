@@ -29,7 +29,7 @@
   <!-- START -->
   <section id="screen-start" class="screen">
     <div class="hero">
-      <h1>Name the song from <span class="accent" id="heroClip">0.25s</span></h1>
+      <h1>Name the song</h1>
       <p class="lede">You hear a sliver of a song. Name it. Every extra bit you unlock lowers what it pays.</p>
     </div>
 
@@ -45,6 +45,28 @@
       <button id="start" class="primary" type="button">Start a run</button>
       <a id="roomsLink" class="ghost-btn" href="room.html">Play with friends</a>
       <p class="pool-line mono" id="poolInfo"></p>
+    </div>
+  </section>
+
+
+  <!-- SETUP: the round's options, chosen before it starts -->
+  <section id="screen-setup" class="screen hidden">
+    <div class="hero">
+      <h1 class="setup-title">Set the round</h1>
+      <p class="lede">Pick the pool and where the clip starts. These apply to this run.</p>
+    </div>
+
+    <section class="group">
+      <h3 class="label">Starting clip</h3>
+      <div class="seg" id="clipStartSeg" role="group" aria-label="Starting clip"></div>
+      <p class="opt-hint mono" id="clipStartNote"></p>
+    </section>
+
+    <div id="setupOptsHost"></div>
+
+    <div class="start-actions">
+      <button id="setupStart" class="primary" type="button">Start the round</button>
+      <button id="setupBack" class="ghost-btn" type="button">Back</button>
     </div>
   </section>
 
@@ -139,7 +161,7 @@
     </div>
     <p class="sheet-summary mono" id="optSummary"></p>
 
-    <div class="sheet-body">
+    <div class="sheet-body" id="optBody">
       <section class="group" id="playlistBlock">
         <h3 class="label">Playlists</h3>
         <div class="seg" id="playlists"></div>

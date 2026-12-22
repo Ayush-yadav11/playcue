@@ -376,6 +376,23 @@ body[data-screen="game"] #scoreLine { display: inline; }
 
 .dots { display: none; }
 
+/* ---------- setup screen ---------- */
+#screen-setup { padding-top: var(--s2); }
+#screen-setup .setup-title { font-size: 38px; }
+#screen-setup .group { margin-bottom: var(--s5, 20px); }
+#screen-setup .group:first-of-type { margin-top: var(--s5, 20px); }
+#screen-setup .artist-list { max-height: 232px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#screen-setup .start-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: var(--s6);
+  padding: var(--s3) 0 calc(var(--s3) + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(244, 240, 232, 0.86), var(--bg) 34%);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+}
+#screen-setup #setupOptsHost .group { margin-bottom: var(--s5, 20px); }
+
 /* ---------- presets ---------- */
 .presets-row {
   display: flex;

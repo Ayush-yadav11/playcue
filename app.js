@@ -36,17 +36,22 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 // Slider position s in [0,1] maps logarithmically onto the starting clip
 // .. 30s, the same way hearing works: 0.5s to 1s takes as much of the bar as
 // 3s to 30s.
-const LOG_SPAN = Math.log(CONFIG.maxClipMs / CONFIG.minClipMs);
+// where this run's clip starts: the setup screen sets it, the room has its own
+const floorMs = () => state.startClip || CONFIG.minClipMs;
+const logSpan = () => Math.log(CONFIG.maxClipMs / floorMs());
 
 const toSlider = (ms) =>
-  Math.log(clamp(ms, CONFIG.minClipMs, CONFIG.maxClipMs) / CONFIG.minClipMs) / LOG_SPAN;
+  Math.log(clamp(ms, floorMs(), CONFIG.maxClipMs) / floorMs()) / logSpan();
 const fromSlider = (s) =>
-  CONFIG.minClipMs * Math.exp(clamp(s, 0, 1) * LOG_SPAN);
+  floorMs() * Math.exp(clamp(s, 0, 1) * logSpan());
 const snap = (ms) =>
-  clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, CONFIG.minClipMs, CONFIG.maxClipMs);
+  clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, floorMs(), CONFIG.maxClipMs);
 
+// points depend on the clip length alone, measured on the absolute scale, so a
+// run that starts wider pays less exactly as it always did
 const worthOf = (ms) => {
-  const s = toSlider(ms);
+  const s = Math.log(clamp(ms, CONFIG.minClipMs, CONFIG.maxClipMs) / CONFIG.minClipMs) /
+    Math.log(CONFIG.maxClipMs / CONFIG.minClipMs);
   const value = CONFIG.basePoints + (CONFIG.topPoints - CONFIG.basePoints) * Math.pow(1 - s, CONFIG.curve);
   return Math.max(CONFIG.basePoints, Math.round(value));
 };
@@ -177,10 +182,6 @@ const GENRE_LABELS = {
 
 // ---------- boot ------------------------------------------------------------
 async function boot() {
-  // the headline states the real floor, never a hardcoded number
-  const heroClip = $('heroClip');
-  if (heroClip) heroClip.textContent = label(CONFIG.minClipMs);
-
   try {
     const res = await fetch('songs.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
@@ -892,6 +893,64 @@ function dealRun() {
 }
 
 // ---------- run flow --------------------------------------------------------
+// ---------- setup screen ------------------------------------------------------
+// Everything about the round is chosen here before it starts: the pool (the same
+// options the gear opens mid-run) and where the clip starts.
+function mountOptions(host) {
+  const body = $('optBody');
+  if (body && host && body.parentElement !== host) host.appendChild(body);
+}
+
+function renderClipStartNote() {
+  const note = $('clipStartNote');
+  if (!note) return;
+  note.textContent = floorMs() === CONFIG.minClipMs
+    ? 'Every song starts at ' + label(floorMs()) + ', worth the most.'
+    : 'Starting at ' + label(floorMs()) + ' pays less than starting at ' + label(CONFIG.minClipMs) + '.';
+}
+
+function buildClipStartSeg() {
+  const box = $('clipStartSeg');
+  if (!box) return;
+  box.innerHTML = '';
+  for (const ms of CONFIG.presetsMs) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = label(ms);
+    btn.dataset.ms = String(ms);
+    const on = ms === floorMs();
+    btn.className = 'chip';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.addEventListener('click', () => {
+      state.startClip = ms;
+      buildClipStartSeg();
+      renderClipStartNote();
+    });
+    box.appendChild(btn);
+  }
+}
+
+function showSetup() {
+  mountOptions($('setupOptsHost'));
+  buildClipStartSeg();
+  renderClipStartNote();
+  document.body.dataset.screen = 'setup';
+  $('screen-start').classList.add('hidden');
+  $('screen-end').classList.add('hidden');
+  $('screen-game').classList.add('hidden');
+  $('screen-setup').classList.remove('hidden');
+  refreshPool();
+}
+
+function showStart() {
+  document.body.dataset.screen = 'start';
+  $('screen-setup').classList.add('hidden');
+  $('screen-game').classList.add('hidden');
+  $('screen-end').classList.add('hidden');
+  $('screen-start').classList.remove('hidden');
+  refreshPool();
+}
+
 function startRun() {
   AudioKit.init(); // must happen inside the tap
   const songs = dealRun();
@@ -902,6 +961,7 @@ function startRun() {
   $('roundTotal').textContent = ' / ' + songs.length;
   $('maxScore').textContent = ' / ' + fmt(songs.length * CONFIG.topPoints);
   $('screen-start').classList.add('hidden');
+  $('screen-setup').classList.add('hidden');
   $('screen-end').classList.add('hidden');
   $('screen-game').classList.remove('hidden');
   $('total').textContent = '0';
@@ -911,7 +971,7 @@ function startRun() {
 function loadRound() {
   stopRevealAudio();
   const song = state.run.songs[state.run.index];
-  state.current = { song, unlockedMs: CONFIG.minClipMs, playheadMs: 0, wrong: [], revealed: false };
+  state.current = { song, unlockedMs: floorMs(), playheadMs: 0, wrong: [], revealed: false };
   state.candidates = [];
   state.activeCandidate = -1;
 
@@ -925,7 +985,7 @@ function loadRound() {
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
   $('playIcon').textContent = '▶';
-  $('playText').textContent = 'Play ' + label(CONFIG.minClipMs);
+  $('playText').textContent = 'Play ' + label(floorMs());
   $('play').classList.remove('busy');
   $('roundNow').textContent = String(state.run.index + 1);
 
@@ -981,7 +1041,7 @@ function renderClip() {
   // looking broken once every preset is behind you
   const hint = $('waveHint');
   hint.classList.toggle('hidden', cur.revealed);
-  hint.textContent = cur.unlockedMs > CONFIG.minClipMs
+  hint.textContent = cur.unlockedMs > floorMs()
     ? 'The clip only widens. You are at ' + label(cur.unlockedMs) + '.'
     : 'Drag the waveform to widen the clip';
   drawWave();
@@ -1335,7 +1395,9 @@ function endRun() {
 
 // ---------- events ----------------------------------------------------------
 function wire() {
-  $('start').addEventListener('click', startRun);
+  $('start').addEventListener('click', showSetup);
+  $('setupStart').addEventListener('click', startRun);
+  $('setupBack').addEventListener('click', showStart);
   $('again').addEventListener('click', () => {
     stopRevealAudio();
     $('screen-end').classList.add('hidden');
@@ -1458,11 +1520,13 @@ function wireSheet() {
   const applyBtn = $('optsApply');
   if (!sheet || !openBtn) return;
   const panel = sheet.querySelector('.sheet-panel');
+  const bodyHome = $('optBody').parentElement;
   let lastFocus = null;
 
   const isOpen = () => sheet.classList.contains('open');
 
   function open() {
+    mountOptions(bodyHome);
     lastFocus = document.activeElement;
     sheet.hidden = false;
     requestAnimationFrame(() => sheet.classList.add('open'));
