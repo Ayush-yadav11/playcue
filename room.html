@@ -1,240 +1,184 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-ground="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f0e8">
+<meta name="theme-color" content="#ff7d4d">
 <title>Songless rooms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap">
-<link rel="stylesheet" href="room.css?v=20261222a">
-<style>
-  .invite {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
-  }
-  .code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.22em; font-size: 22px; font-weight: 700; color: var(--accent);
-    line-height: 1.1;
-  }
-  .small { padding: 9px 12px; font-size: 12.5px; border-radius: 11px; }
-
-  .phase-banner {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 16px; padding: 13px 15px; margin-bottom: 10px;
-  }
-  .phase-title {
-    font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .phase-title::before {
-    content: ""; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--muted-2); flex: 0 0 auto;
-  }
-  .phase-banner[data-phase="guess"] { border-color: var(--accent-line); background: rgba(200,255,77,0.07); }
-  .phase-banner[data-phase="guess"] .phase-title { color: var(--accent); }
-  .phase-banner[data-phase="guess"] .phase-title::before { background: var(--accent); }
-  .phase-banner[data-phase="reveal"] .phase-title::before { background: #ffb020; }
-  .phase-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-  .timer { height: 6px; background: #20242e; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-  .timer > i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width 0.2s linear; }
-
-  .players-row { margin-bottom: 16px; }
-  .players { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-  .player {
-    font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px;
-    padding: 5px 11px; color: var(--muted); background: var(--panel);
-  }
-  .player.me { border-color: var(--accent-line); color: var(--accent); background: var(--accent-dim); font-weight: 600; }
-
-  .board { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
-  .board li {
-    display: flex; justify-content: space-between; font-size: 13.5px;
-    background: var(--panel); border: 1px solid var(--line-soft);
-    border-radius: 12px; padding: 10px 13px;
-  }
-  .board .pts { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650; }
-
-  .lobby { display: grid; gap: 10px; }
-  .lobby input {
-    width: 100%; background: var(--panel-3); border: 1px solid var(--line);
-    border-radius: 13px; padding: 14px; color: var(--text); font-size: 16px; font-family: inherit;
-  }
-  .lobby input.code-input {
-    text-transform: uppercase; letter-spacing: 0.22em; text-align: center;
-    font-size: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .hint { font-size: 12.5px; color: var(--muted-2); text-align: center; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261222b">
+<link rel="stylesheet" href="room.css?v=20261222b">
 </head>
 <body>
 <main id="app">
-  <header class="top">
-    <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">songless.</a></div>
-    <div class="best" id="statusPill">connecting</div>
+  <header class="bar">
+    <a class="brand" href="index.html">songless</a>
+    <div class="status" id="statusPill"></div>
   </header>
 
   <!-- LOBBY -->
   <section id="screen-lobby" class="screen">
-    <h1>Play <em>together</em></h1>
-    <p class="lede">Everyone hears the same clip in their own browser. The room only carries the clock, who is here, and the scores.</p>
+    <h1>Play together</h1>
 
     <div class="lobby">
-      <label class="field-label" for="nameInput">Your name</label>
-      <input id="nameInput" type="text" placeholder="Your name" maxlength="14" autocomplete="nickname">
+      <div class="lobby-join">
+        <p class="lede">Everyone gets the same five songs on the same clock. The less you hear, the more it pays.</p>
 
-      <button id="createBtn" class="primary wide">Create a room</button>
-      <div class="hint">or join one</div>
-      <input id="codeInput" class="code-input" type="text" placeholder="CODE" maxlength="6" autocomplete="off" autocapitalize="characters">
-      <button id="joinBtn" class="ghost wide-ghost">Join with a code</button>
-      <div class="hint">or</div>
-      <button id="randomBtn" class="ghost wide-ghost">Play with a stranger</button>
-
-      <div class="opt-block" id="poolBlock">
-        <div class="opt-label">Songs</div>
-        <div class="chips" id="poolChips"></div>
-      </div>
-
-      <div class="opt-block">
-        <div class="opt-label">Add a playlist</div>
-        <div class="import-row">
-          <input id="importUrl" class="import-input" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
-          <button id="importBtn" class="ghost import-btn" type="button">Import</button>
+        <div>
+          <label class="label" for="nameInput">Your name</label>
+          <input id="nameInput" class="field big" type="text" placeholder="Name" maxlength="14" autocomplete="nickname">
         </div>
-        <p class="import-note" id="importNote">Kept on this device. Pick it above and the room plays from it.</p>
-      </div>
 
-      <div class="opt-block">
-        <div class="opt-label">Your clip</div>
-        <div class="clip-settings">
-          <label>Start at
-            <select id="clipStart">
-              <option value="250" selected>0.25s</option>
-              <option value="500">0.50s</option>
-              <option value="1000">1.0s</option>
-            </select>
-          </label>
-          <label>Each press adds
-            <select id="clipStep">
-              <option value="250" selected>0.25s</option>
-              <option value="500">0.5s</option>
-              <option value="1000">1.0s</option>
-            </select>
-          </label>
+        <button id="createBtn" class="primary" type="button">Create a room</button>
+
+        <div>
+          <label class="label" for="codeInput">Got a code?</label>
+          <div class="import-row">
+            <input id="codeInput" class="field big code-input" type="text" placeholder="CODE" maxlength="6" autocomplete="off" autocapitalize="characters">
+            <button id="joinBtn" class="ghost" type="button">Join with a code</button>
+          </div>
         </div>
-        <p class="import-note" id="clipLock">You are the host, so these apply to everyone.</p>
+
+        <button id="randomBtn" class="ghost" type="button">Play with a stranger</button>
+        <p class="lobby-msg" id="lobbyMsg" aria-live="polite"></p>
       </div>
 
-      <p class="hint" id="lobbyMsg"></p>
+      <div class="lobby-host">
+        <h2>When you host</h2>
+
+        <section class="group" id="poolBlock">
+          <h3 class="label">Songs</h3>
+          <div class="picks" id="poolChips"></div>
+        </section>
+
+        <section class="group">
+          <h3 class="label">Clip</h3>
+          <div class="clip-settings">
+            <label>Starts at
+              <select id="clipStart">
+                <option value="250" selected>0.25s</option>
+                <option value="500">0.50s</option>
+                <option value="1000">1.0s</option>
+              </select>
+            </label>
+            <label>Each press adds
+              <select id="clipStep">
+                <option value="250" selected>0.25s</option>
+                <option value="500">0.5s</option>
+                <option value="1000">1.0s</option>
+              </select>
+            </label>
+          </div>
+          <p class="import-note" id="clipLock">You are the host, so these apply to everyone.</p>
+        </section>
+
+        <section class="group">
+          <h3 class="label">Add a playlist</h3>
+          <div class="import-row">
+            <input id="importUrl" class="import-input field" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
+            <button id="importBtn" class="ghost" type="button">Import</button>
+          </div>
+          <p class="import-note" id="importNote">Kept on this device. Pick it above and the room plays from it.</p>
+        </section>
+      </div>
     </div>
 
     <details class="opts" id="feedbackBox">
       <summary>Send feedback</summary>
-      <div class="opt-block">
-        <textarea id="feedbackText" class="feedback-text" rows="3" maxlength="600" placeholder="What is broken, what would make this better?"></textarea>
-        <div class="import-row">
-          <button id="feedbackSend" class="ghost import-btn" type="button">Send</button>
-        </div>
-        <p class="import-note" id="feedbackNote">Goes straight to the person who built this. No name, no account.</p>
-      </div>
+      <textarea id="feedbackText" class="field feedback-text" rows="3" maxlength="600" placeholder="What is broken, what would make this better?" aria-label="Feedback"></textarea>
+      <button id="feedbackSend" class="ghost" type="button">Send</button>
+      <p class="import-note" id="feedbackNote">Goes straight to the person who built this. No name, no account.</p>
     </details>
   </section>
 
   <!-- ROOM -->
   <section id="screen-room" class="screen hidden">
-    <div class="invite">
-      <div>
-        <div class="hud-label">Room code</div>
-        <div class="code" id="roomCode">----</div>
-      </div>
-      <button id="copyInvite" class="ghost small">Copy invite link</button>
-    </div>
-
     <div class="phase-banner" id="phaseBanner" data-phase="idle">
-      <div class="phase-title" id="phaseLabel">Connecting</div>
+      <h2 class="phase-title" id="phaseLabel">Connecting</h2>
       <div class="phase-sub" id="roundLabel"></div>
     </div>
-    <div class="timer"><i id="timerBar"></i></div>
-    <button id="startBtn" class="primary wide hidden" type="button">Start the game</button>
+    <div class="timer bleed"><i id="timerBar"></i></div>
 
-    <div class="players-row">
-      <div class="hud-label">Players <span id="playerCount"></span></div>
-      <div class="players" id="players"></div>
+    <div class="invite">
+      <div class="code-line"><span class="label">Room code</span> <span class="code" id="roomCode">----</span></div>
+      <button id="copyInvite" class="ghost" type="button">Copy invite link</button>
     </div>
+    <button id="startBtn" class="primary hidden" type="button">Start the game</button>
 
-    <div class="card hidden" id="gameCard">
-      <div id="stage-play">
-        <div class="stats">
-          <div class="stat">
-            <span class="stat-label">Your clip</span>
-            <span class="stat-value" id="clipLabel">0.50s</span>
-          </div>
-          <div class="stat accent">
-            <span class="stat-label">Pays if you name it now</span>
-            <span class="stat-value" id="worth">10,000 pts</span>
-          </div>
+    <div class="hidden" id="gameCard">
+    <div id="stage-play">
+      <div class="stage">
+        <div class="readout">
+          <div class="clip-value" id="clipLabel">0.25s</div>
+          <div class="payoff"><b id="worth">11,800 pts</b><span class="label">if you name it now</span></div>
         </div>
+        <canvas id="wave" class="bleed" aria-label="Waveform. Drag right to widen the clip."></canvas>
+        <p class="hint" id="waveHint">Drag the waveform to widen the clip</p>
+      </div>
 
-        <canvas id="wave" height="120" aria-label="Waveform. Drag right to unlock more of the clip."></canvas>
-        <p class="wave-caption" id="waveHint">Drag the waveform to widen the clip</p>
-        <p class="rule">The less you hear, the more it pays.</p>
-
-        <div class="controls">
-          <button id="play" class="play">
-            <span class="play-icon" id="playIcon">▶</span>
-            <span class="play-text" id="playText">Play 0.25s</span>
-          </button>
-        </div>
+      <div class="deck">
+        <button id="play" class="play" type="button">
+          <span class="play-icon" id="playIcon" data-icon="play" aria-hidden="true"></span>
+          <span id="playText">Play 0.25s</span>
+        </button>
         <div class="presets-row">
           <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
-          <button id="extend" class="ghost" type="button">+0.25s</button>
+          <button id="extend" type="button">+0.25s</button>
         </div>
+      </div>
 
-        <div class="answer">
-          <label class="field-label" for="guess">Your guess</label>
-          <div class="field-wrap">
-            <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-            <button class="clear" id="guessClear" type="button" aria-label="Clear guess" hidden>✕</button>
-          </div>
+      <div class="guess">
+        <label class="label" for="guess">Your guess</label>
+        <div class="field-wrap">
+          <input id="guess" class="field" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <button class="clear" id="guessClear" type="button" aria-label="Clear guess" hidden>✕</button>
           <ul id="results" class="results" hidden></ul>
-          <p id="feedback" class="feedback" aria-live="polite"></p>
         </div>
-        <div class="wrongs" id="wrongs"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
       </div>
 
-      <div id="stage-reveal" class="hidden">
-        <div class="reveal-badge" id="revealBadge">Answer</div>
-        <div class="reveal">
-          <img id="art" alt="">
-          <div class="reveal-info">
-            <div class="reveal-title" id="revealTitle"></div>
-            <div class="reveal-artist" id="revealArtist"></div>
-            <div class="reveal-year" id="revealYear"></div>
-          </div>
-        </div>
-        <div class="reveal-points" id="revealPoints"></div>
-        <div class="reveal-wave" id="revealWave"></div>
-        <button id="revealPlay" class="ghost wide-ghost">Play</button>
-      </div>
+      <div class="wrongs" id="wrongs"></div>
     </div>
 
-    <ul class="board" id="board"></ul>
+    <div id="stage-reveal" class="hidden">
+      <div class="reveal">
+        <img id="art" alt="">
+        <div class="reveal-info">
+          <span class="label" id="revealBadge">Answer</span>
+          <div class="reveal-title" id="revealTitle"></div>
+          <div class="reveal-artist" id="revealArtist"></div>
+          <div class="reveal-year" id="revealYear"></div>
+          <div class="reveal-points" id="revealPoints"></div>
+        </div>
+      </div>
+      <div class="reveal-wave" id="revealWave"></div>
+      <div class="reveal-actions">
+        <button id="revealPlay" class="ghost" type="button">Play</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="room-foot">
+      <div>
+        <h3 class="label">Players <span id="playerCount"></span></h3>
+        <div class="players" id="players"></div>
+      </div>
+      <ul class="board" id="board"></ul>
+    </div>
   </section>
 
   <!-- FINAL -->
   <section id="screen-final" class="screen hidden">
-    <h2 id="finalHeadline">Room over</h2>
+    <h1 id="finalHeadline">Room over</h1>
     <div class="final"><span id="finalScore">0</span><small> pts</small></div>
     <ul class="board" id="finalBoard"></ul>
-    <button id="againBtn" class="primary wide">Back to the lobby</button>
+    <button id="againBtn" class="primary" type="button">Back to the lobby</button>
   </section>
 
-  <footer class="foot">Rooms run on Supabase realtime. Audio still streams from Apple's catalogue.</footer>
+  <footer class="foot">Preview clips provided courtesy of iTunes.</footer>
 </main>
-<script type="module" src="room.js"></script>
+<script type="module" src="room.js?v=20261222b"></script>
 </body>
 </html>
