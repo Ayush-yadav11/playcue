@@ -397,6 +397,17 @@ body[data-screen="game"] #exitRun { display: inline-flex; margin-right: auto; }
 }
 #screen-setup #setupOptsHost .group { margin-bottom: var(--s5, 20px); }
 
+/* on a wide screen there is room, so the actions sit after the content
+   instead of covering it */
+@media (min-width: 720px) {
+  #screen-setup .start-actions {
+    position: static;
+    background: none;
+    border-top: 0;
+    backdrop-filter: none;
+  }
+}
+
 /* ---------- presets ---------- */
 .presets-row {
   display: flex;
