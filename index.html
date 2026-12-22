@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08090c">
-<title>Songless — name the song from 0.1s</title>
-<meta name="description" content="Name the song from 0.1 seconds of audio. Widen the clip if you must, the less you needed the more it's worth.">
+<title>Songless — name the song from 0.5s</title>
+<meta name="description" content="Name the song from half a second of audio. Widen the clip if you must, the less you needed the more it's worth.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9835;</text></svg>">
 </head>
@@ -19,11 +19,11 @@
 
   <!-- START -->
   <section id="screen-start" class="screen">
-    <h1>Name the song from <em>0.1s</em></h1>
+    <h1>Name the song from <em>0.5s</em></h1>
     <p class="lede">You hear a sliver of a song. Name it. Every extra bit of audio you unlock lowers what it pays.</p>
 
     <ol class="steps">
-      <li><span class="n">1</span><span><b>Play the sliver.</b> 0.1 seconds, worth the most.</span></li>
+      <li><span class="n">1</span><span><b>Play the sliver.</b> Half a second, worth the most.</span></li>
       <li><span class="n">2</span><span><b>Widen it only if you must.</b> The more you hear, the less it pays.</span></li>
       <li><span class="n">3</span><span><b>Pick the song.</b> A wrong guess costs 500, the song carries on.</span></li>
     </ol>
@@ -85,7 +85,7 @@
         <div class="stats">
           <div class="stat">
             <span class="stat-label">Clip length</span>
-            <span class="stat-value" id="clipLabel">0.10s</span>
+            <span class="stat-value" id="clipLabel">0.50s</span>
           </div>
           <div class="stat accent">
             <span class="stat-label">Pays if you name it now</span>
@@ -100,7 +100,7 @@
         <div class="controls">
           <button id="play" class="play">
             <span class="play-icon" id="playIcon">▶</span>
-            <span class="play-text" id="playText">Play 0.10s</span>
+            <span class="play-text" id="playText">Play 0.50s</span>
           </button>
           <button id="extend" class="ghost">+1s</button>
         </div>

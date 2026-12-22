@@ -7,10 +7,10 @@ import { Room, randomCode, randomId } from './rooms.js';
 
 const CONFIG = {
   songsPerRun: 5,
-  minClipMs: 100,
+  minClipMs: 500,          // where every song starts: half a second
   maxClipMs: 30000,
   stepMs: 100,
-  presetsMs: [100, 500, 1000, 3000],
+  presetsMs: [500, 1000, 3000],
   basePoints: 3500,
   topPoints: 10000,
   penaltyPerWrong: 500,

@@ -7,12 +7,12 @@
 
 const CONFIG = {
   songsPerRun: 5,
-  minClipMs: 100,          // where every song starts
+  minClipMs: 500,          // where every song starts: half a second
   maxClipMs: 30000,        // full preview
   stepMs: 100,             // unlock granularity
-  presetsMs: [100, 500, 1000, 3000],
+  presetsMs: [500, 1000, 3000],
   basePoints: 3500,        // what a song is worth with the whole clip open
-  topPoints: 10000,        // what it is worth at 0.1s
+  topPoints: 10000,        // what it is worth at the starting clip
   penaltyPerWrong: 500,    // a wrong guess, the song continues
   curve: 1.55,             // how fast the value falls as the clip grows
   waveformBars: 96,
@@ -32,8 +32,9 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 // ---------- the score curve -------------------------------------------------
-// Slider position s in [0,1] maps logarithmically onto 0.1s .. 30s, the same
-// way hearing works: 0.1s to 1s takes as much of the bar as 3s to 30s.
+// Slider position s in [0,1] maps logarithmically onto the starting clip
+// .. 30s, the same way hearing works: 0.5s to 1s takes as much of the bar as
+// 3s to 30s.
 const LOG_SPAN = Math.log(CONFIG.maxClipMs / CONFIG.minClipMs);
 
 const toSlider = (ms) =>
