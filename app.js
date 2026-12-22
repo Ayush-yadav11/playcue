@@ -10,6 +10,7 @@ const CONFIG = {
   minClipMs: 250,          // where every song starts: a quarter second
   maxClipMs: 30000,        // full preview
   stepMs: 100,             // unlock granularity
+  stepPressMs: 250,        // what one press of the step control adds
   presetsMs: [250, 1000, 3000],
   basePoints: 3500,        // what a song is worth with the whole clip open
   topPoints: 11800,        // what it is worth at the starting clip
@@ -227,6 +228,8 @@ async function boot() {
   );
 
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
+  const stepBtn = $('extend');
+  if (stepBtn) stepBtn.textContent = '+' + label(CONFIG.stepPressMs);
   wireOptions();
   loadImported();
   // a saved pool may be the union or a playlist that lives in Supabase, so it
@@ -1327,7 +1330,7 @@ function wire() {
   $('play').addEventListener('click', togglePlay);
   $('extend').addEventListener('click', () => {
     if (!state.current) return;
-    setUnlock(state.current.unlockedMs + 1000);
+    setUnlock(state.current.unlockedMs + CONFIG.stepPressMs);
   });
   $('skip').addEventListener('click', () => {
     if (!state.current || state.current.revealed) return;
