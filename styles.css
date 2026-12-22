@@ -589,7 +589,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
 
 /* on a phone the way onward stays in reach under a long title */
 @media (max-width: 719.98px) {
-  .reveal img { width: min(100%, 30vh); }
+  .reveal img { width: min(100%, 24vh); }
   #screen-game .reveal-actions { position: sticky; bottom: 0; margin-top: 12px; padding: 12px 0; background: var(--bg); }
 }
 
