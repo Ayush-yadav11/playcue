@@ -742,6 +742,24 @@ function submitGuess(song) {
   showReveal();
 }
 
+// everyone in the room hears the answer when it lands, not just the guesser
+async function playRevealSong(song) {
+  if (!song || !song.preview) return false;
+  try {
+    await AudioKit.load(song);
+  } catch (_) {
+    $('revealPlay').textContent = 'That preview would not load';
+    return false;
+  }
+  const buffer = AudioKit.buffers.get(song.id);
+  const fullMs = buffer ? Math.round(buffer.duration * 1000) : 30000;
+  const started = AudioKit.play(song, 0, fullMs, () => {
+    $('revealPlay').textContent = 'Play the song';
+  });
+  $('revealPlay').textContent = started ? 'Pause' : 'Play the song';
+  return started;
+}
+
 function showReveal() {
   const cur = S.current;
   if (!cur) return;
@@ -757,7 +775,8 @@ function showReveal() {
   $('revealPoints').innerHTML = cur.revealed
     ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(cur.points) + '</b>'
     : 'Missed it. <b>+0</b>';
-  $('revealPlay').textContent = 'Play the clip';
+  $('revealPlay').textContent = 'Play the song';
+  playRevealSong(cur.song);
 }
 
 // ---- players and scores ------------------------------------------------------
@@ -988,18 +1007,10 @@ function wire() {
     if (!cur) return;
     if (AudioKit.playing) {
       AudioKit.stop();
-      $('revealPlay').textContent = 'Play the clip';
+      $('revealPlay').textContent = 'Play the song';
       return;
     }
-    try {
-      await AudioKit.load(cur.song);
-    } catch (_) {
-      return;
-    }
-    $('revealPlay').textContent = 'Stop';
-    AudioKit.play(cur.song, 0, CONFIG.maxClipMs, () => {
-      $('revealPlay').textContent = 'Play the clip';
-    });
+    await playRevealSong(cur.song);
   });
 
   const canvas = $('wave');

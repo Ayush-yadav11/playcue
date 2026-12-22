@@ -1200,6 +1200,24 @@ function submitGuess(song) {
 }
 
 // ---------- reveal ----------------------------------------------------------
+// The reveal is the moment you finally hear what it was: the whole preview,
+// from the top, on the same Apple audio the clip already streams.
+async function playRevealSong(song) {
+  try {
+    await AudioKit.load(song);
+  } catch (_) {
+    $('revealPlay').textContent = 'That preview would not load';
+    return false;
+  }
+  const buffer = AudioKit.buffers.get(song.id);
+  const fullMs = buffer ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
+  const started = AudioKit.play(song, 0, fullMs, () => {
+    $('revealPlay').textContent = 'Play the song';
+  });
+  $('revealPlay').textContent = started ? 'Pause' : 'Play the song';
+  return started;
+}
+
 function reveal(points, correct) {
   const cur = state.current;
   const song = cur.song;
@@ -1225,7 +1243,8 @@ function reveal(points, correct) {
     ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(points) + '</b>'
     : 'Skipped. <b>+0</b>';
   $('next').textContent = state.run.index + 1 >= state.run.songs.length ? 'See the score' : 'Next song';
-  $('revealPlay').textContent = 'Play the clip';
+  $('revealPlay').textContent = 'Play the song';
+  playRevealSong(song);
 
   AudioKit.prefetch(state.run.songs[state.run.index + 1]);
 }
@@ -1307,19 +1326,10 @@ function wire() {
     if (!cur) return;
     if (AudioKit.playing) {
       AudioKit.stop();
-      $('revealPlay').textContent = 'Play the clip';
+      $('revealPlay').textContent = 'Play the song';
       return;
     }
-    try {
-      await AudioKit.load(cur.song);
-    } catch (_) {
-      $('revealPlay').textContent = 'That preview would not load';
-      return;
-    }
-    $('revealPlay').textContent = 'Stop';
-    AudioKit.play(cur.song, 0, CONFIG.maxClipMs, () => {
-      $('revealPlay').textContent = 'Play the clip';
-    });
+    await playRevealSong(cur.song);
   });
 
   $('guess').addEventListener('input', onQuery);
