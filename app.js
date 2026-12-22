@@ -9,9 +9,11 @@ const CONFIG = {
   songsPerRun: 5,
   minClipMs: 250,          // where every song starts: a quarter second
   maxClipMs: 30000,        // full preview
-  stepMs: 100,             // unlock granularity
+  stepMs: 250,             // unlock granularity, so a drag lands on the same lengths
   stepPressMs: 250,        // what one press of the step control adds
-  presetsMs: [250, 1000, 3000],
+  startsMs: [250, 1000, 3000],  // starting clips offered on the setup screen
+  // lengths offered during a song: every quarter second to 2s, then wider
+  presetsMs: [250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2500, 3000, 5000, 10000],
   basePoints: 3500,        // what a song is worth with the whole clip open
   topPoints: 11800,        // what it is worth at the starting clip
   penaltyPerWrong: 500,    // a wrong guess, the song continues
@@ -26,7 +28,7 @@ const STORE = {
 };
 
 import { AudioKit } from './audio.js';
-import { setGround, groundOf, setOpen, barCount, fitResults } from './theme.js';
+import { setGround, groundOf, setOpen, barCount, fitResults, showPreset } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -47,10 +49,7 @@ const worthOf = (ms) => {
   return Math.max(CONFIG.basePoints, Math.round(value));
 };
 
-const label = (ms) =>
-  ms < 1000 ? (ms / 1000).toFixed(2) + 's'
-  : ms < 10000 ? (ms / 1000).toFixed(1) + 's'
-  : Math.round(ms / 1000) + 's';
+const label = (ms) => (ms < 10000 ? ms / 1000 : Math.round(ms / 1000)) + 's';
 
 // ---------- answer matching -------------------------------------------------
 const normalize = (s) =>
@@ -246,7 +245,7 @@ async function boot() {
 function renderPayTable() {
   const box = $('payRows');
   box.innerHTML = '';
-  for (const ms of [...CONFIG.presetsMs, CONFIG.maxClipMs]) {
+  for (const ms of [...CONFIG.startsMs, CONFIG.maxClipMs]) {
     const tr = document.createElement('tr');
     const hear = document.createElement('td');
     hear.textContent = label(ms);
@@ -929,7 +928,7 @@ function buildClipStartSeg() {
   const box = $('clipStartSeg');
   if (!box) return;
   box.innerHTML = '';
-  for (const ms of CONFIG.presetsMs) {
+  for (const ms of CONFIG.startsMs) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = label(ms);
@@ -1075,7 +1074,7 @@ function loadRound() {
 function buildPresets() {
   const box = $('presets');
   box.innerHTML = '';
-  for (const ms of CONFIG.presetsMs) {
+  for (const ms of CONFIG.presetsMs.filter((ms) => ms >= floorMs())) {
     const btn = document.createElement('button');
     btn.textContent = label(ms);
     btn.dataset.ms = String(ms);
@@ -1098,6 +1097,8 @@ function renderClip() {
     btn.disabled = spent;
     btn.setAttribute('aria-disabled', String(spent));
   }
+  showPreset($('presets'));
+  $('extend').disabled = cur.unlockedMs >= CONFIG.maxClipMs;
   if (!AudioKit.playing && $('playIcon').dataset.icon !== 'load') $('playText').textContent = 'Play ' + label(cur.unlockedMs);
   // the clip only ever widens, so say where it is instead of leaving the row
   // looking broken once every preset is behind you

@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..800&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261222e">
-<link rel="stylesheet" href="room.css?v=20261222e">
+<link rel="stylesheet" href="styles.css?v=20261222f">
+<link rel="stylesheet" href="room.css?v=20261222f">
 </head>
 <body>
 <main id="app">
@@ -59,15 +59,15 @@
             <label>Starts at
               <select id="clipStart">
                 <option value="250" selected>0.25s</option>
-                <option value="500">0.50s</option>
-                <option value="1000">1.0s</option>
+                <option value="500">0.5s</option>
+                <option value="1000">1s</option>
               </select>
             </label>
             <label>Each press adds
               <select id="clipStep">
                 <option value="250" selected>0.25s</option>
                 <option value="500">0.5s</option>
-                <option value="1000">1.0s</option>
+                <option value="1000">1s</option>
               </select>
             </label>
           </div>
@@ -123,10 +123,8 @@
           <span class="play-icon" id="playIcon" data-icon="play" aria-hidden="true"></span>
           <span id="playText">Play 0.25s</span>
         </button>
-        <div class="presets-row">
-          <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
-          <button id="extend" type="button">+0.25s</button>
-        </div>
+        <button id="extend" class="extend" type="button">+0.25s</button>
+        <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
       </div>
 
       <div class="guess">
@@ -179,6 +177,6 @@
 
   <footer class="foot">Preview clips provided courtesy of iTunes.</footer>
 </main>
-<script type="module" src="room.js?v=20261222e"></script>
+<script type="module" src="room.js?v=20261222f"></script>
 </body>
 </html>
