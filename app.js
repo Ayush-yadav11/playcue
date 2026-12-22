@@ -813,6 +813,19 @@ async function refreshPool() {
 
   const eraCount = $('eraCount');
   if (eraCount) eraCount.textContent = fmt(state.pool.length) + ' songs';
+  // the footer says what is loaded, so it has to follow the chosen pool
+  const countNote = $('countNote');
+  if (countNote) {
+    if (state.playlist === ALL_POOL) {
+      countNote.textContent = fmt(base.length) + ' songs across every pool.';
+    } else if (list) {
+      countNote.textContent = list.whole
+        ? fmt(base.length) + ' songs in the ' + (LANG_LABEL[list.language] || 'English') + ' pool.'
+        : fmt(base.length) + ' songs in ' + list.name + '.';
+    } else {
+      countNote.textContent = fmt(base.length) + ' songs in the catalogue.';
+    }
+  }
   const explicitNote = $('explicitNote');
   if (explicitNote) {
     explicitNote.textContent = base.filter((song) => song.explicit).length + ' explicit';
