@@ -3,162 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090c">
+<meta name="theme-color" content="#020617">
 <title>Songless — name the song from 0.5s</title>
 <meta name="description" content="Name the song from half a second of audio. Widen the clip if you must, the less you needed the more it's worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9835;</text></svg>">
 </head>
 <body>
 <main id="app">
 
-  <header class="top">
-    <div class="brand">Songless</div>
-    <div class="best">Best <span id="bestScore">0</span></div>
+  <header class="bar">
+    <div class="bar-facts">
+      <span class="mono" id="roundProgress">Best <b id="bestScore">0</b></span>
+      <span class="mono" id="roundLine"><b id="roundNow">1</b><span id="roundTotal"> / 5</span></span>
+      <span class="mono" id="scoreLine"><b id="total">0</b> pts</span>
+    </div>
+    <button id="optsBtn" class="icon-btn" type="button" aria-label="Round options" aria-haspopup="dialog" aria-expanded="false" aria-controls="opts">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="7" r="2.1" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="9" cy="17" r="2.1" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
   </header>
 
   <!-- START -->
   <section id="screen-start" class="screen">
-    <h1>Name the song from <em>0.5s</em></h1>
-    <p class="lede">You hear a sliver of a song. Name it. Every extra bit of audio you unlock lowers what it pays.</p>
+    <div class="hero">
+      <h1>Name the song from <span class="accent">0.5s</span></h1>
+      <p class="lede">You hear a sliver of a song. Name it. Every extra bit you unlock lowers what it pays.</p>
+    </div>
 
     <ol class="steps">
-      <li><span class="n">1</span><span><b>Play the sliver.</b> Half a second, worth the most.</span></li>
-      <li><span class="n">2</span><span><b>Widen it only if you must.</b> The more you hear, the less it pays.</span></li>
-      <li><span class="n">3</span><span><b>Pick the song.</b> A wrong guess costs 500, the song carries on.</span></li>
+      <li><span class="step-n mono">01</span><span>Play the sliver. Half a second, worth the most.</span></li>
+      <li><span class="step-n mono">02</span><span>Widen it only if you must. The more you hear, the less it pays.</span></li>
+      <li><span class="step-n mono">03</span><span>Pick the song. A wrong guess costs 500, the song carries on.</span></li>
     </ol>
 
-    <details class="opts" id="opts">
-      <summary>Round options <span class="summary-note" id="optSummary"></span></summary>
-      <div class="opt-block hidden" id="playlistBlock">
-        <div class="opt-label">Playlist</div>
-        <div class="chips" id="playlists"></div>
-      </div>
-      <div class="opt-block">
-        <div class="opt-label">Add a playlist</div>
-        <div class="import-row">
-          <input id="importUrl" class="import-input" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
-          <button id="importBtn" class="ghost import-btn" type="button">Import</button>
-        </div>
-        <p class="import-note" id="importNote">Any link works. The playlist is kept on this device only.</p>
-        <button id="forgetBtn" class="forget hidden" type="button">Remove this playlist from this device</button>
-      </div>
-      <div class="opt-block">
-        <div class="opt-label">Artists <span class="opt-hint" id="artistNote"></span></div>
-        <input id="artistSearch" class="artist-search" type="search" placeholder="Search artists" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search artists">
-        <ul class="artist-list" id="artistList" role="listbox" aria-label="Artists"></ul>
-      </div>
-      <div class="opt-block">
-        <div class="opt-label">Era</div>
-        <div class="range" id="eraRange">
-          <div class="range-track"><span class="range-fill" id="eraFill"></span></div>
-          <input type="range" id="eraFrom" class="range-input" min="1980" max="2026" step="1" aria-label="Earliest year">
-          <input type="range" id="eraTo" class="range-input" min="1980" max="2026" step="1" aria-label="Latest year">
-        </div>
-        <div class="range-row"><span id="eraText">1980 – 2026</span><span class="opt-hint" id="eraCount"></span></div>
-      </div>
-      <div class="opt-block" id="contentBlock">
-        <div class="opt-label">Content</div>
-        <div class="toggles">
-          <button class="toggle" id="hitsOnly" aria-pressed="false"><span class="tog-dot"></span>Hits only <small>700M+ streams</small></button>
-          <button class="toggle" id="explicitOk" aria-pressed="true"><span class="tog-dot"></span>Explicit allowed <small id="explicitNote"></small></button>
-        </div>
-      </div>
-      <div class="opt-block" id="genreBlock">
-        <div class="opt-label">Genres</div>
-        <div class="chips" id="genres"></div>
-      </div>
-    </details>
-
-    <button id="start" class="primary wide">Start a run</button>
-    <a class="ghost wide-ghost" id="roomsLink" href="room.html">Play with friends</a>
-    <p class="meta" id="poolInfo"></p>
+    <div class="start-actions">
+      <button id="start" class="primary" type="button">Start a run</button>
+      <a id="roomsLink" class="ghost-btn" href="room.html">Play with friends</a>
+      <p class="pool-line mono" id="poolInfo"></p>
+    </div>
   </section>
 
   <!-- GAME -->
   <section id="screen-game" class="screen hidden">
-    <div class="hud">
-      <div class="hud-left">
-        <div class="hud-label">Song</div>
-        <div class="hud-value"><b id="roundNow">1</b><span id="roundTotal"> / 5</span></div>
+    <div class="stage">
+      <span class="label">Clip</span>
+      <div class="clip-value mono" id="clipLabel">0.50s</div>
+      <div class="track" aria-hidden="true"><span class="track-fill" id="clipFill"></span></div>
+
+      <button id="play" class="play" type="button">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="play-icon" id="playIcon">▶</span>
+      </button>
+      <span class="mono play-state" id="playText">Play 0.50s</span>
+
+      <div class="payoff">
+        <span class="label">Pays now</span>
+        <b class="mono" id="worth">10,000 pts</b>
       </div>
-      <div class="dots" id="dots"></div>
-      <div class="hud-right">
-        <div class="hud-label">Score</div>
-        <div class="hud-value"><b id="total">0</b><span> pts</span></div>
-      </div>
+
+      <canvas id="wave" height="72" aria-label="Waveform. Drag right to widen the clip."></canvas>
+      <p class="hint mono" id="waveHint">Drag the waveform to widen the clip</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
 
-    <div class="card">
-      <div id="stage-play">
-        <div class="stats">
-          <div class="stat">
-            <span class="stat-label">Clip length</span>
-            <span class="stat-value" id="clipLabel">0.50s</span>
-          </div>
-          <div class="stat accent">
-            <span class="stat-label">Pays if you name it now</span>
-            <span class="stat-value" id="worth">10,000 pts</span>
-          </div>
-        </div>
-
-        <canvas id="wave" height="120" aria-label="Waveform. Drag right to unlock more of the clip."></canvas>
-        <p class="wave-caption" id="waveHint">Drag the waveform to widen the clip</p>
-        <p class="rule">The less you hear, the more it pays.</p>
-
-        <div class="controls">
-          <button id="play" class="play">
-            <span class="play-icon" id="playIcon">▶</span>
-            <span class="play-text" id="playText">Play 0.50s</span>
-          </button>
-          <button id="extend" class="ghost">+1s</button>
-        </div>
+    <div id="stage-play">
+      <div class="presets-row">
         <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
-
-        <div class="answer">
-          <label class="field-label" for="guess">Your guess</label>
-          <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
-          <ul id="results" class="results" hidden></ul>
-          <p id="feedback" class="feedback" aria-live="polite"></p>
-        </div>
-
-        <div class="wrongs" id="wrongs"></div>
-
-        <div class="card-actions">
-          <button id="skip" class="ghost">Skip this song</button>
-        </div>
+        <button id="extend" class="ghost-btn small" type="button">+1s</button>
       </div>
 
-      <div id="stage-reveal" class="hidden">
-        <div class="reveal-badge" id="revealBadge">Named it</div>
-        <div class="reveal">
-          <img id="art" alt="" loading="lazy">
-          <div class="reveal-info">
-            <div class="reveal-title" id="revealTitle"></div>
-            <div class="reveal-artist" id="revealArtist"></div>
-            <div class="reveal-year" id="revealYear"></div>
-          </div>
+      <div class="guess">
+        <label class="label" for="guess">Your guess</label>
+        <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <ul id="results" class="results" hidden></ul>
+        <p id="feedback" class="feedback mono" aria-live="polite"></p>
+      </div>
+
+      <div class="wrongs" id="wrongs"></div>
+
+      <button id="skip" class="ghost-btn" type="button">Skip this song</button>
+    </div>
+
+    <div id="stage-reveal" class="reveal-stage hidden">
+      <span class="label" id="revealBadge">Named it</span>
+      <div class="reveal">
+        <img id="art" alt="" loading="lazy">
+        <div class="reveal-info">
+          <div class="reveal-title" id="revealTitle"></div>
+          <div class="reveal-artist" id="revealArtist"></div>
+          <div class="reveal-year mono" id="revealYear"></div>
         </div>
-        <div class="reveal-points" id="revealPoints"></div>
-        <button id="revealPlay" class="ghost wide-ghost">Play the clip</button>
-        <button id="next" class="primary wide">Next song</button>
+      </div>
+      <div class="reveal-points mono" id="revealPoints"></div>
+      <div class="reveal-actions">
+        <button id="revealPlay" class="ghost-btn" type="button">Play the clip</button>
+        <button id="next" class="primary" type="button">Next song</button>
       </div>
     </div>
   </section>
 
   <!-- END -->
   <section id="screen-end" class="screen hidden">
-    <h2 id="endHeadline">Run over</h2>
-    <div class="final"><span id="finalScore">0</span><small id="maxScore"> / 50,000</small></div>
-    <p class="meta" id="endNote"></p>
+    <div class="hero">
+      <h1 id="endHeadline">Run over</h1>
+      <div class="final mono"><span id="finalScore">0</span><small id="maxScore"> / 50,000</small></div>
+      <p class="meta" id="endNote"></p>
+    </div>
     <ol class="summary" id="summary"></ol>
-    <button id="again" class="primary wide">Play another run</button>
+    <button id="again" class="primary" type="button">Play another run</button>
   </section>
 
-  <footer class="foot">
-    Audio previews stream from Apple's catalogue. <span id="countNote"></span>
+  <footer class="foot mono">
+    <span>Audio previews stream from Apple&rsquo;s catalogue.</span>
   </footer>
 </main>
+
+<!-- ROUND OPTIONS -->
+<div id="opts" class="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Round options</h2>
+      <button id="optsClose" class="icon-btn" type="button" aria-label="Close round options">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="sheet-summary mono" id="optSummary"></p>
+
+    <div class="sheet-body">
+      <section class="group" id="playlistBlock">
+        <h3 class="label">Playlists</h3>
+        <div class="seg" id="playlists"></div>
+      </section>
+
+      <section class="group">
+        <h3 class="label">Add a playlist</h3>
+        <div class="import-row">
+          <input id="importUrl" class="import-input" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
+          <button id="importBtn" class="ghost-btn small" type="button">Import</button>
+        </div>
+        <p class="import-note" id="importNote">Any link works. The playlist stays on this device.</p>
+        <button id="forgetBtn" class="forget hidden" type="button">Remove this playlist from this device</button>
+      </section>
+
+      <section class="group">
+        <h3 class="label">Artists <span class="opt-hint mono" id="artistNote"></span></h3>
+        <input id="artistSearch" class="artist-search" type="search" placeholder="Search artists" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search artists">
+        <ul class="artist-list" id="artistList" role="listbox" aria-label="Artists"></ul>
+      </section>
+
+      <section class="group">
+        <h3 class="label">Era</h3>
+        <div class="range" id="eraRange">
+          <div class="range-track"><span class="range-fill" id="eraFill"></span></div>
+          <input type="range" id="eraFrom" class="range-input" min="1980" max="2026" step="1" aria-label="Earliest year">
+          <input type="range" id="eraTo" class="range-input" min="1980" max="2026" step="1" aria-label="Latest year">
+        </div>
+        <div class="range-row"><span class="mono" id="eraText">1980 – 2026</span><span class="opt-hint mono" id="eraCount"></span></div>
+      </section>
+
+      <section class="group" id="contentBlock">
+        <h3 class="label">Filters</h3>
+        <div class="toggles">
+          <button class="toggle" id="hitsOnly" type="button" aria-pressed="false"><span class="tog-dot" aria-hidden="true"></span><span>Hits only</span><small class="mono">700M+</small></button>
+          <button class="toggle" id="explicitOk" type="button" aria-pressed="true"><span class="tog-dot" aria-hidden="true"></span><span>Explicit allowed</span><small class="mono" id="explicitNote"></small></button>
+        </div>
+      </section>
+
+      <section class="group" id="genreBlock">
+        <h3 class="label">Genres</h3>
+        <div class="chips" id="genres"></div>
+      </section>
+    </div>
+
+    <div class="sheet-foot">
+      <button id="optsApply" class="primary" type="button">Apply</button>
+    </div>
+  </div>
+</div>
 
 <script type="module" src="app.js"></script>
 </body>

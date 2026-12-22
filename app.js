@@ -107,7 +107,7 @@ function scoreSong(song, q) {
 
 // Only songs in the pool you are playing can be answered, so the suggestions
 // come from the pool. A Bollywood round suggests Bollywood songs.
-function findCandidates(query, limit = 6) {
+function findCandidates(query, limit = 5) {
   const q = normalize(query);
   if (q.length < 2) return [];
   const source = state.pool && state.pool.length ? state.pool : state.catalogue;
@@ -227,7 +227,6 @@ async function boot() {
   );
 
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
-  $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
   wireOptions();
   loadImported();
   // a saved pool may be the union or a playlist that lives in Supabase, so it
@@ -625,7 +624,8 @@ function renderArtists() {
   const note = $('artistNote');
   if (note) {
     const total = counts.size;
-    const base = q ? rows.length + ' of ' + total + ' artists' : total + ' artists';
+    // the section label already says "Artists", so this is numbers only
+    const base = q ? rows.length + ' of ' + total : String(total);
     note.textContent = picked.length ? picked.length + ' picked · ' + base : base;
   }
 }
@@ -891,6 +891,7 @@ function startRun() {
   state.run = { songs, index: 0, total: 0, results: [] };
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
+  document.body.dataset.screen = 'game';
   $('roundTotal').textContent = ' / ' + songs.length;
   $('maxScore').textContent = ' / ' + fmt(songs.length * CONFIG.topPoints);
   $('screen-start').classList.add('hidden');
@@ -952,6 +953,11 @@ function renderDots() {
 function renderClip() {
   const cur = state.current;
   $('clipLabel').textContent = label(cur.unlockedMs);
+  const fill = $('clipFill');
+  if (fill) {
+    const frac = Math.max(0, Math.min(1, cur.unlockedMs / CONFIG.maxClipMs));
+    fill.style.width = (frac * 100).toFixed(1) + '%';
+  }
   const worth = Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length);
   $('worth').textContent = fmt(worth) + ' pts';
   for (const btn of $('presets').children) {
@@ -1046,6 +1052,14 @@ function animateWave() {
   cancelAnimationFrame(rafId);
   const tick = () => {
     drawWave();
+    const cur = state.current;
+    if (cur && AudioKit.playing) {
+      const pos = AudioKit.positionMs();
+      if (pos != null) {
+        const frac = Math.max(0, Math.min(1, pos / Math.max(1, cur.unlockedMs)));
+        $('play').style.setProperty('--play', frac.toFixed(3));
+      }
+    }
     if (AudioKit.playing) {
       rafId = requestAnimationFrame(tick);
     } else {
@@ -1123,6 +1137,11 @@ function renderCandidates() {
     list.appendChild(li);
   });
   list.hidden = false;
+  // keep the panel inside the viewport: flip it above the field when the
+  // space below is too small for the rows it has
+  const box = list.getBoundingClientRect();
+  const field = $('guess').getBoundingClientRect();
+  list.classList.toggle('up', box.bottom > innerHeight - 8 && field.top > box.height + 12);
 }
 
 function onQuery() {
@@ -1220,6 +1239,7 @@ function endRun() {
 
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.remove('hidden');
+  document.body.dataset.screen = 'end';
   $('finalScore').textContent = fmt(total);
 
   const max = (state.run.songs.length || CONFIG.songsPerRun) * CONFIG.topPoints;
@@ -1249,6 +1269,7 @@ function wire() {
   $('again').addEventListener('click', () => {
     $('screen-end').classList.add('hidden');
     $('screen-start').classList.remove('hidden');
+    document.body.dataset.screen = 'start';
     refreshPool();
   });
 
@@ -1353,7 +1374,62 @@ function applyDrag(ms) {
   renderClip();
 }
 
+// ---------- round options sheet --------------------------------------------
+// The sheet is a dialog: Escape closes it, focus goes in on open and back to
+// the button on close, and Tab stays inside while it is open.
+function wireSheet() {
+  const sheet = $('opts');
+  const openBtn = $('optsBtn');
+  const closeBtn = $('optsClose');
+  const applyBtn = $('optsApply');
+  if (!sheet || !openBtn) return;
+  const panel = sheet.querySelector('.sheet-panel');
+  let lastFocus = null;
+
+  const isOpen = () => sheet.classList.contains('open');
+
+  function open() {
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    requestAnimationFrame(() => sheet.classList.add('open'));
+    openBtn.setAttribute('aria-expanded', 'true');
+    const first = panel.querySelector('button, input, a[href]');
+    if (first) first.focus({ preventScroll: true });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    if (!isOpen()) return;
+    sheet.classList.remove('open');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    const done = () => { sheet.hidden = true; };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else setTimeout(done, 220);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  openBtn.addEventListener('click', () => (isOpen() ? close() : open()));
+  closeBtn && closeBtn.addEventListener('click', close);
+  applyBtn && applyBtn.addEventListener('click', close);
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const items = [...panel.querySelectorAll('button, input, a[href], [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => !el.disabled && el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+}
+
 // handy in the browser console: Songless.state.current.song, Songless.CONFIG, ...
 window.Songless = { state, CONFIG, AudioKit, worthOf, dealRun };
 
+wireSheet();
 boot();
