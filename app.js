@@ -930,7 +930,47 @@ function buildClipStartSeg() {
   }
 }
 
-function showSetup() {
+// ---------- browser history ---------------------------------------------------
+// The screens are history entries, so the browser's own back button walks the
+// app instead of leaving the site: game -> setup -> home.
+function pushScreen(name, from) {
+  const st = { screen: name, from: from || null };
+  if (history.state && history.state.screen === name) return;
+  try { history.pushState(st, '', '#' + name); } catch (_) { /* file:// */ }
+}
+
+function replaceScreen(name, from) {
+  try { history.replaceState({ screen: name, from: from || null }, '', '#' + name); } catch (_) {}
+}
+
+function exitRun() {
+  stopRevealAudio();
+  AudioKit.stop();
+  state.run = null;
+  state.current = null;
+  // the run entry was pushed from setup, so back is the honest way out
+  if (history.state && history.state.from === 'setup') history.back();
+  else { showSetup(false); replaceScreen('setup', 'start'); }
+}
+
+function onPopState() {
+  const st = history.state || {};
+  const name = st.screen || 'start';
+  if (name === 'game' && state.run) { showGameScreen(); return; }
+  if (name === 'end' && state.run) { showGameScreen(); endRun(); return; }
+  if (name === 'setup') { showSetup(false); return; }
+  showStart(false);
+}
+
+function showGameScreen() {
+  document.body.dataset.screen = 'game';
+  $('screen-start').classList.add('hidden');
+  $('screen-setup').classList.add('hidden');
+  $('screen-end').classList.add('hidden');
+  $('screen-game').classList.remove('hidden');
+}
+
+function showSetup(record) {
   mountOptions($('setupOptsHost'));
   buildClipStartSeg();
   renderClipStartNote();
@@ -940,18 +980,20 @@ function showSetup() {
   $('screen-game').classList.add('hidden');
   $('screen-setup').classList.remove('hidden');
   refreshPool();
+  if (record !== false) pushScreen('setup', 'start');
 }
 
-function showStart() {
+function showStart(record) {
   document.body.dataset.screen = 'start';
   $('screen-setup').classList.add('hidden');
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.add('hidden');
   $('screen-start').classList.remove('hidden');
   refreshPool();
+  if (record !== false) pushScreen('start');
 }
 
-function startRun() {
+function startRun(record) {
   AudioKit.init(); // must happen inside the tap
   const songs = dealRun();
   state.run = { songs, index: 0, total: 0, results: [] };
@@ -966,6 +1008,7 @@ function startRun() {
   $('screen-game').classList.remove('hidden');
   $('total').textContent = '0';
   loadRound();
+  if (record !== false) pushScreen('game', 'setup');
 }
 
 function loadRound() {
@@ -1370,6 +1413,7 @@ function endRun() {
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.remove('hidden');
   document.body.dataset.screen = 'end';
+  replaceScreen('end', 'setup');
   $('finalScore').textContent = fmt(total);
 
   const max = (state.run.songs.length || CONFIG.songsPerRun) * CONFIG.topPoints;
@@ -1396,10 +1440,13 @@ function endRun() {
 // ---------- events ----------------------------------------------------------
 function wire() {
   $('start').addEventListener('click', showSetup);
+  $('exitRun').addEventListener('click', exitRun);
+  window.addEventListener('popstate', onPopState);
   $('setupStart').addEventListener('click', startRun);
   $('setupBack').addEventListener('click', showStart);
   $('again').addEventListener('click', () => {
     stopRevealAudio();
+    replaceScreen('start');
     $('screen-end').classList.add('hidden');
     $('screen-start').classList.remove('hidden');
     document.body.dataset.screen = 'start';
@@ -1571,3 +1618,12 @@ window.Songless = { state, CONFIG, AudioKit, worthOf, dealRun };
 
 wireSheet();
 boot();
+
+// a reload keeps the screen it was on, when that screen still makes sense
+{
+  const st = history.state || {};
+  document.body.dataset.screen = 'start';
+  if (!st.screen) replaceScreen('start');
+  else if (st.screen === 'setup') showSetup(false);
+  else if (st.screen === 'game' || st.screen === 'end') { showSetup(false); replaceScreen('setup', 'start'); }
+}

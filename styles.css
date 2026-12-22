@@ -376,6 +376,10 @@ body[data-screen="game"] #scoreLine { display: inline; }
 
 .dots { display: none; }
 
+/* the way out of a run: only on the round screen */
+#exitRun { display: none; }
+body[data-screen="game"] #exitRun { display: inline-flex; margin-right: auto; }
+
 /* ---------- setup screen ---------- */
 #screen-setup { padding-top: var(--s2); padding-bottom: calc(148px + env(safe-area-inset-bottom)); }
 #screen-setup .setup-title { font-size: 38px; }
