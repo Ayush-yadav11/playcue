@@ -302,6 +302,11 @@ canvas#wave {
   border-color: var(--accent-line); color: var(--accent);
   background: var(--accent-dim); font-weight: 650;
 }
+/* a preset behind the current clip cannot be chosen: the clip only widens */
+.presets button.spent {
+  opacity: 0.34; cursor: default; text-decoration: line-through;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
 
 .answer { position: relative; }
 .field-label {

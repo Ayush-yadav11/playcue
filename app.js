@@ -104,10 +104,13 @@ function scoreSong(song, q) {
   return 0;
 }
 
+// Only songs in the pool you are playing can be answered, so the suggestions
+// come from the pool. A Bollywood round suggests Bollywood songs.
 function findCandidates(query, limit = 6) {
   const q = normalize(query);
   if (q.length < 2) return [];
-  return state.catalogue
+  const source = state.pool && state.pool.length ? state.pool : state.catalogue;
+  return source
     .map((song) => ({ song, score: scoreSong(song, q) }))
     .filter((row) => row.score > 0)
     .sort((a, b) => b.score - a.score || b.song.popularity - a.song.popularity)
@@ -720,10 +723,21 @@ function renderClip() {
   const worth = Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length);
   $('worth').textContent = fmt(worth) + ' pts';
   for (const btn of $('presets').children) {
-    btn.classList.toggle('on', Number(btn.dataset.ms) === cur.unlockedMs);
+    const ms = Number(btn.dataset.ms);
+    const spent = ms < cur.unlockedMs;
+    btn.classList.toggle('on', ms === cur.unlockedMs);
+    btn.classList.toggle('spent', spent);
+    btn.disabled = spent;
+    btn.setAttribute('aria-disabled', String(spent));
   }
   if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
-  $('waveHint').classList.toggle('hidden', cur.unlockedMs > CONFIG.minClipMs || cur.revealed);
+  // the clip only ever widens, so say where it is instead of leaving the row
+  // looking broken once every preset is behind you
+  const hint = $('waveHint');
+  hint.classList.toggle('hidden', cur.revealed);
+  hint.textContent = cur.unlockedMs > CONFIG.minClipMs
+    ? 'The clip only widens. You are at ' + label(cur.unlockedMs) + '.'
+    : 'Drag the waveform to widen the clip';
   drawWave();
 }
 
@@ -888,7 +902,7 @@ function onQuery() {
     $('feedback').className = 'feedback';
   } else if (!state.candidates.length) {
     $('feedback').className = 'feedback';
-    $('feedback').textContent = 'Nothing in the catalogue matches that.';
+    $('feedback').textContent = 'Nothing in this pool matches that.';
   } else {
     $('feedback').textContent = '';
     $('feedback').className = 'feedback';
