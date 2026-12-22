@@ -35,6 +35,14 @@
         <div class="chips" id="playlists"></div>
       </div>
       <div class="opt-block">
+        <div class="opt-label">Add a playlist</div>
+        <div class="import-row">
+          <input id="importUrl" class="import-input" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
+          <button id="importBtn" class="ghost import-btn" type="button">Import</button>
+        </div>
+        <p class="import-note" id="importNote">Any link works. The playlist is saved and shows up for everyone.</p>
+      </div>
+      <div class="opt-block">
         <div class="opt-label">Artists <span class="opt-hint" id="artistNote"></span></div>
         <input id="artistSearch" class="artist-search" type="search" placeholder="Search artists" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search artists">
         <ul class="artist-list" id="artistList" role="listbox" aria-label="Artists"></ul>

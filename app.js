@@ -225,6 +225,7 @@ async function boot() {
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
   wireOptions();
+  await loadImported();
   buildFilters();
   buildPlaylistChips();
   await ensurePlaylist(state.playlist);
@@ -241,6 +242,84 @@ async function loadPlaylists() {
     state.playlists = (Array.isArray(data) ? data : data.playlists || []).filter((p) => p && p.slug);
   } catch (_) {
     state.playlists = [];
+  }
+}
+
+// Imported playlists live in Supabase so everyone sees them, not just the
+// browser that added one. Reading them needs no login: the table is public.
+const SUPA = {
+  url: 'https://nxufimenvkraxjwaxxdx.supabase.co',
+  key: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+};
+
+const cleanName = (n) =>
+  String(n || 'Playlist')
+    .replace(/[\u200e\u200f\u202a-\u202e]/g, '')
+    .replace(/\s*-\s*playlist\s*$/i, '')
+    .trim() || 'Playlist';
+
+async function loadImported() {
+  try {
+    const res = await fetch(
+      SUPA.url + '/rest/v1/playlists?select=slug,name,songs&order=created_at.desc&limit=60',
+      { headers: { apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key } }
+    );
+    if (!res.ok) return;
+    const rows = await res.json();
+    for (const row of rows) {
+      const songs = (row.songs || []).filter((s) => s && s.title && s.preview);
+      if (!songs.length) continue;
+      state.playlistSongs.set(row.slug, songs);
+      if (!state.playlists.some((p) => p.slug === row.slug)) {
+        state.playlists.push({ slug: row.slug, name: cleanName(row.name), count: songs.length, imported: true });
+      }
+    }
+  } catch (_) {}
+}
+
+async function importPlaylist() {
+  const input = $('importUrl');
+  const note = $('importNote');
+  const btn = $('importBtn');
+  if (!input || !note || !btn) return;
+  const link = (input.value || '').trim();
+  note.className = 'import-note';
+  if (!/^https?:\/\//.test(link)) {
+    note.className = 'import-note bad';
+    note.textContent = 'Paste a Spotify or Apple Music playlist link.';
+    return;
+  }
+  btn.disabled = true;
+  input.disabled = true;
+  note.textContent = 'Reading the playlist and matching the tracks. This takes a few seconds.';
+  try {
+    const res = await fetch(SUPA.url + '/functions/v1/import-playlist', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key },
+      body: JSON.stringify({ url: link }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) {
+      note.className = 'import-note bad';
+      note.textContent = data.error || 'That import did not work.';
+      return;
+    }
+    await loadImported();
+    buildPlaylistChips();
+    const name = cleanName(data.name);
+    const skipped = Math.max(0, (data.found || 0) - (data.kept || 0));
+    note.className = 'import-note good';
+    note.textContent =
+      'Added "' + name + '": ' + data.kept + ' of ' + data.found + ' tracks had a preview' +
+      (skipped ? ', ' + skipped + ' skipped.' : '.');
+    input.value = '';
+    await selectPlaylist(data.slug);
+  } catch (err) {
+    note.className = 'import-note bad';
+    note.textContent = 'Could not reach the importer. Check the link and try again.';
+  } finally {
+    btn.disabled = false;
+    input.disabled = false;
   }
 }
 
@@ -1020,6 +1099,11 @@ function wire() {
     $('screen-start').classList.remove('hidden');
     refreshPool();
   });
+
+  const importBtn = $('importBtn');
+  if (importBtn) importBtn.addEventListener('click', importPlaylist);
+  const importInput = $('importUrl');
+  if (importInput) importInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') importPlaylist(); });
 
   $('play').addEventListener('click', togglePlay);
   $('extend').addEventListener('click', () => {
