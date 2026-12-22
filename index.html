@@ -20,7 +20,13 @@
   <!-- START -->
   <section id="screen-start" class="screen">
     <h1>Name the song from <em>0.1s</em></h1>
-    <p class="lede">Five songs. Play the sliver. Widen it only if you must, because the less you needed, the more it's worth.</p>
+    <p class="lede">You hear a sliver of a song. Name it. Every extra bit of audio you unlock lowers what it pays.</p>
+
+    <ol class="steps">
+      <li><span class="n">1</span><span><b>Play the sliver.</b> 0.1 seconds, worth the most.</span></li>
+      <li><span class="n">2</span><span><b>Widen it only if you must.</b> The more you hear, the less it pays.</span></li>
+      <li><span class="n">3</span><span><b>Pick the song.</b> A wrong guess costs 500, the song carries on.</span></li>
+    </ol>
 
     <details class="opts" id="opts">
       <summary>Round options <span class="summary-note" id="optSummary"></span></summary>
@@ -39,46 +45,53 @@
     </details>
 
     <button id="start" class="primary wide">Start a run</button>
-    <a class="ghost wide-ghost" id="roomsLink" href="room.html" style="display:block;text-align:center;text-decoration:none">Play with friends</a>
+    <a class="ghost wide-ghost" id="roomsLink" href="room.html">Play with friends</a>
     <p class="meta" id="poolInfo"></p>
-
-    <details class="how">
-      <summary>How it works</summary>
-      <ul>
-        <li>Press play to hear the first 0.1 seconds.</li>
-        <li>Drag the waveform or use <b>+1s</b> to unlock more of the clip. Every unlock lowers what the song is worth.</li>
-        <li>Type a title or artist, then tap the song in the list to commit the guess.</li>
-        <li>A wrong guess costs 500 and the song carries on. You can keep guessing.</li>
-        <li>Five songs, one from each difficulty band, scored out of 50,000.</li>
-      </ul>
-    </details>
   </section>
 
   <!-- GAME -->
   <section id="screen-game" class="screen hidden">
     <div class="hud">
+      <div class="hud-left">
+        <div class="hud-label">Song</div>
+        <div class="hud-value"><b id="roundNow">1</b><span> / 5</span></div>
+      </div>
       <div class="dots" id="dots"></div>
-      <div class="total"><span id="total">0</span><small> pts</small></div>
+      <div class="hud-right">
+        <div class="hud-label">Score</div>
+        <div class="hud-value"><b id="total">0</b><span> pts</span></div>
+      </div>
     </div>
 
     <div class="card">
       <div id="stage-play">
-        <canvas id="wave" height="120" aria-label="Waveform, drag to unlock more of the clip"></canvas>
-        <div class="wave-meta">
-          <span id="clipLabel">0.10s</span>
-          <span id="worth">10,000 pts</span>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Clip length</span>
+            <span class="stat-value" id="clipLabel">0.10s</span>
+          </div>
+          <div class="stat accent">
+            <span class="stat-label">Pays if you name it now</span>
+            <span class="stat-value" id="worth">10,000 pts</span>
+          </div>
         </div>
+
+        <canvas id="wave" height="120" aria-label="Waveform. Drag right to unlock more of the clip."></canvas>
+        <p class="wave-caption" id="waveHint">Drag the waveform to widen the clip</p>
+        <p class="rule">The less you hear, the more it pays.</p>
 
         <div class="controls">
-          <button id="play" class="play" aria-label="Play clip">
-            <span id="playIcon">▶</span>
+          <button id="play" class="play">
+            <span class="play-icon" id="playIcon">▶</span>
+            <span class="play-text" id="playText">Play 0.10s</span>
           </button>
-          <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
           <button id="extend" class="ghost">+1s</button>
         </div>
+        <div class="presets" id="presets" role="group" aria-label="Clip length"></div>
 
         <div class="answer">
-          <input id="guess" type="search" placeholder="Type a song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Guess the song">
+          <label class="field-label" for="guess">Your guess</label>
+          <input id="guess" type="search" placeholder="Song or artist" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
           <ul id="results" class="results" hidden></ul>
           <p id="feedback" class="feedback" aria-live="polite"></p>
         </div>
@@ -86,11 +99,12 @@
         <div class="wrongs" id="wrongs"></div>
 
         <div class="card-actions">
-          <button id="skip" class="ghost">Skip</button>
+          <button id="skip" class="ghost">Skip this song</button>
         </div>
       </div>
 
       <div id="stage-reveal" class="hidden">
+        <div class="reveal-badge" id="revealBadge">Named it</div>
         <div class="reveal">
           <img id="art" alt="" loading="lazy">
           <div class="reveal-info">

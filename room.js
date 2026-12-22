@@ -15,7 +15,7 @@ const CONFIG = {
   topPoints: 10000,
   penaltyPerWrong: 500,
   curve: 1.55,
-  waveformBars: 160,
+  waveformBars: 96,
   roundMs: 30000,
   countdownMs: 3000,
   guessMs: 20000,
@@ -285,7 +285,11 @@ function startRoom(code, asHost = true) {
     onEvent: handleEvent,
     onPlayers: () => {},
     onStatus: (status) => {
-      $('statusPill').textContent = status;
+      $('statusPill').textContent =
+        status === 'joined' ? 'Live'
+        : status === 'connecting' ? 'Connecting'
+        : status === 'closed' ? 'Disconnected'
+        : 'Connection problem';
       if (status !== 'joined') return;
       touch(S.playerId, S.name);
       if (S.isHost) {
@@ -411,8 +415,9 @@ function tick() {
   const elapsed = Date.now() - S.startAt;
 
   if (elapsed < 0) {
-    $('phaseLabel').textContent = 'starting in ' + Math.ceil(-elapsed / 1000) + 's';
-    $('roundLabel').textContent = '';
+    $('phaseBanner').dataset.phase = 'idle';
+    $('phaseLabel').textContent = 'Get ready';
+    $('roundLabel').textContent = 'First song starts in ' + Math.ceil(-elapsed / 1000) + 's';
     $('timerBar').style.width = '0%';
     return;
   }
@@ -431,15 +436,25 @@ function tick() {
   if (phase !== S.phase) {
     S.phase = phase;
     if (phase === 'reveal') showReveal();
-    if (phase === 'guess') $('phaseLabel').textContent = 'guess';
-    if (phase === 'countdown') $('phaseLabel').textContent = 'ready';
   }
 
   const total = phase === 'reveal' ? CONFIG.roundMs - CONFIG.countdownMs - CONFIG.guessMs : phase === 'guess' ? CONFIG.guessMs : CONFIG.countdownMs;
   const used = phase === 'reveal' ? inRound - CONFIG.countdownMs - CONFIG.guessMs : phase === 'guess' ? inRound - CONFIG.countdownMs : inRound;
   const left = Math.max(0, total - used);
   $('timerBar').style.width = Math.min(100, (left / total) * 100) + '%';
-  $('roundLabel').textContent = 'song ' + (index + 1) + ' of ' + S.songs.length + ' · ' + Math.ceil(left / 1000) + 's';
+  $('phaseBanner').dataset.phase = phase;
+  const secs = Math.ceil(left / 1000);
+  const where = 'Song ' + (index + 1) + ' of ' + S.songs.length;
+  if (phase === 'countdown') {
+    $('phaseLabel').textContent = 'Get ready';
+    $('roundLabel').textContent = where + ' · starts in ' + secs + 's';
+  } else if (phase === 'guess') {
+    $('phaseLabel').textContent = 'Guess now';
+    $('roundLabel').textContent = where + ' · ' + secs + 's left';
+  } else {
+    $('phaseLabel').textContent = 'Time is up';
+    $('roundLabel').textContent = where + ' · next in ' + secs + 's';
+  }
 }
 
 function loadRound(index) {
@@ -459,6 +474,7 @@ function loadRound(index) {
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
   $('playIcon').textContent = '▶';
+  $('playText').textContent = 'Play ' + label(CONFIG.minClipMs);
   renderClip();
   AudioKit.prefetch(song);
   AudioKit.prefetch(S.songs[index + 1]);
@@ -483,6 +499,8 @@ function renderClip() {
   $('clipLabel').textContent = label(cur.unlockedMs);
   $('worth').textContent = fmt(Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length)) + ' pts';
   for (const btn of $('presets').children) btn.classList.toggle('on', Number(btn.dataset.ms) === cur.unlockedMs);
+  if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
+  $('waveHint').classList.toggle('hidden', cur.unlockedMs > CONFIG.minClipMs || cur.revealed);
   drawWave();
 }
 
@@ -570,15 +588,18 @@ async function togglePlay() {
   if (!cur || cur.revealed) return;
   if (AudioKit.playing) {
     AudioKit.stop();
+    $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     drawWave();
     return;
   }
   if (!AudioKit.buffers.has(cur.song.id)) {
     $('playIcon').textContent = '···';
+    $('playText').textContent = 'Loading…';
     try {
       await AudioKit.load(cur.song);
     } catch (_) {
       $('playIcon').textContent = '▶';
+      $('playText').textContent = 'Play ' + label(cur.unlockedMs);
       $('feedback').className = 'feedback bad';
       $('feedback').textContent = 'That preview would not load.';
       return;
@@ -588,9 +609,11 @@ async function togglePlay() {
   const to = cur.unlockedMs > from ? cur.unlockedMs : from + CONFIG.stepMs;
   if (AudioKit.play(cur.song, from, to, () => {
     $('playIcon').textContent = '▶';
+    $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     drawWave();
   })) {
     $('playIcon').textContent = '■';
+    $('playText').textContent = 'Playing ' + label(to - from);
     animateWave();
   }
 }
@@ -673,6 +696,7 @@ function showReveal() {
   $('revealTitle').textContent = cur.song.title;
   $('revealArtist').textContent = cur.song.artist;
   $('revealYear').textContent = [cur.song.year, cur.song.genre].filter(Boolean).join(' · ');
+  $('revealBadge').textContent = cur.revealed ? 'Named it' : 'Missed it';
   $('revealPoints').innerHTML = cur.revealed
     ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(cur.points) + '</b>'
     : 'Missed it. <b>+0</b>';
@@ -683,6 +707,8 @@ function showReveal() {
 function renderPlayers() {
   const box = $('players');
   box.innerHTML = '';
+  const count = $('playerCount');
+  if (count) count.textContent = S.players.length ? '(' + S.players.length + ')' : '';
   for (const p of S.players) {
     const chip = document.createElement('span');
     chip.className = 'player' + (p.id === S.playerId ? ' me' : '');
@@ -753,6 +779,18 @@ function wire() {
       }
     }
   });
+  $('copyInvite').addEventListener('click', async () => {
+    const link = location.origin + location.pathname + '?room=' + S.code;
+    const btn = $('copyInvite');
+    try {
+      await navigator.clipboard.writeText(link);
+      btn.textContent = 'Copied';
+    } catch (_) {
+      btn.textContent = 'Copy failed';
+    }
+    setTimeout(() => (btn.textContent = 'Copy invite link'), 2200);
+  });
+
   $('revealPlay').addEventListener('click', async () => {
     const cur = S.current;
     if (!cur) return;

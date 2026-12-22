@@ -15,7 +15,7 @@ const CONFIG = {
   topPoints: 10000,        // what it is worth at 0.1s
   penaltyPerWrong: 500,    // a wrong guess, the song continues
   curve: 1.55,             // how fast the value falls as the clip grows
-  waveformBars: 160,
+  waveformBars: 96,
   recentMemory: 30,        // don't re-deal these
 };
 
@@ -443,7 +443,9 @@ function loadRound() {
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
   $('playIcon').textContent = '▶';
+  $('playText').textContent = 'Play ' + label(CONFIG.minClipMs);
   $('play').classList.remove('busy');
+  $('roundNow').textContent = String(state.run.index + 1);
 
   renderDots();
   buildPresets();
@@ -482,6 +484,8 @@ function renderClip() {
   for (const btn of $('presets').children) {
     btn.classList.toggle('on', Number(btn.dataset.ms) === cur.unlockedMs);
   }
+  if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
+  $('waveHint').classList.toggle('hidden', cur.unlockedMs > CONFIG.minClipMs || cur.revealed);
   drawWave();
 }
 
@@ -576,6 +580,7 @@ async function togglePlay() {
 
   if (AudioKit.playing) {
     AudioKit.stop();
+    $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     drawWave();
     return;
   }
@@ -583,11 +588,13 @@ async function togglePlay() {
   if (!AudioKit.buffers.has(cur.song.id)) {
     $('play').classList.add('busy');
     $('playIcon').textContent = '···';
+    $('playText').textContent = 'Loading…';
     try {
       await AudioKit.load(cur.song);
     } catch (err) {
       $('play').classList.remove('busy');
       $('playIcon').textContent = '▶';
+      $('playText').textContent = 'Play ' + label(cur.unlockedMs);
       $('feedback').className = 'feedback bad';
       $('feedback').textContent = 'That preview would not load. Skip and try the next one.';
       return;
@@ -599,11 +606,13 @@ async function togglePlay() {
   const to = cur.unlockedMs;
   const started = AudioKit.play(cur.song, from, to > from ? to : from + CONFIG.stepMs, () => {
     $('playIcon').textContent = '▶';
+    $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     $('play').classList.remove('busy');
     drawWave();
   });
   if (started) {
     $('playIcon').textContent = '■';
+    $('playText').textContent = 'Playing ' + label(to - from);
     animateWave();
   }
 }
@@ -693,6 +702,7 @@ function reveal(points, correct) {
 
   $('stage-play').classList.add('hidden');
   $('stage-reveal').classList.remove('hidden');
+  $('revealBadge').textContent = correct ? 'Named it' : 'Skipped';
   $('art').src = song.artwork || '';
   $('art').alt = song.title;
   $('revealTitle').textContent = song.title;
