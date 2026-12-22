@@ -133,7 +133,7 @@ const state = {
   activeCandidate: -1,
   filters: {
     genres: [],
-    artist: null,
+    artists: [],
     yearFrom: null,
     yearTo: null,
     hitsOnly: false,
@@ -199,7 +199,7 @@ async function boot() {
 
   const stored = loadJSON(STORE.settings, {}) || {};
   state.filters = Object.assign(
-    { genres: [], artist: null, yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
+    { genres: [], artists: [], yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
     stored
   );
   state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
@@ -218,9 +218,13 @@ async function boot() {
   }
   if (state.filters.yearFrom != null) state.filters.yearFrom = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearFrom));
   if (state.filters.yearTo != null) state.filters.yearTo = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearTo));
-  if (state.filters.artist && !state.catalogue.some((s) => s.artist === state.filters.artist)) {
-    state.filters.artist = null;
+  if (typeof state.filters.artist === 'string' && state.filters.artist) {
+    state.filters.artists = [state.filters.artist];
   }
+  delete state.filters.artist;
+  state.filters.artists = (state.filters.artists || []).filter((a) =>
+    state.catalogue.some((s) => artistKeyOf(s) === a)
+  );
 
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   $('countNote').textContent = fmt(state.catalogue.length) + ' songs in the catalogue.';
@@ -563,7 +567,7 @@ function renderArtists() {
     counts.set(key, (counts.get(key) || 0) + 1);
   }
 
-  const selected = state.filters.artist;
+  const picked = state.filters.artists;
   const rows = [...counts.entries()]
     .filter(([name]) => !q || name.toLowerCase().includes(q))
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -575,7 +579,7 @@ function renderArtists() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.setAttribute('role', 'option');
-    btn.setAttribute('aria-selected', String((selected || null) === value));
+    btn.setAttribute('aria-selected', String(value === null ? picked.length === 0 : picked.includes(value)));
     const name = document.createElement('span');
     name.textContent = label;
     const n = document.createElement('span');
@@ -583,7 +587,13 @@ function renderArtists() {
     n.textContent = note || count;
     btn.append(name, n);
     btn.addEventListener('click', () => {
-      state.filters.artist = state.filters.artist === value ? null : value;
+      if (value === null) {
+        state.filters.artists = [];
+      } else if (state.filters.artists.includes(value)) {
+        state.filters.artists = state.filters.artists.filter((a) => a !== value);
+      } else {
+        state.filters.artists = [...state.filters.artists, value];
+      }
       persistFilters();
       buildFilters();
       refreshPool();
@@ -594,8 +604,10 @@ function renderArtists() {
 
   row('All artists', pool.length, null, pool.length);
 
-  // the picked artist stays visible at the top, with its real count
-  if (selected && counts.has(selected)) row(selected, counts.get(selected), selected);
+  // every picked artist stays visible at the top, with its real count
+  for (const name of picked) {
+    if (counts.has(name)) row(name, counts.get(name), name);
+  }
 
   if (!rows.length) {
     const li = document.createElement('li');
@@ -604,7 +616,7 @@ function renderArtists() {
     box.appendChild(li);
   } else {
     for (const [name, count] of rows) {
-      if (name === selected) continue;
+      if (picked.includes(name)) continue;
       row(name, count, name);
     }
   }
@@ -613,9 +625,8 @@ function renderArtists() {
   const note = $('artistNote');
   if (note) {
     const total = counts.size;
-    note.textContent = q
-      ? rows.length + ' of ' + total + ' artists'
-      : total + ' artists';
+    const base = q ? rows.length + ' of ' + total + ' artists' : total + ' artists';
+    note.textContent = picked.length ? picked.length + ' picked · ' + base : base;
   }
 }
 
@@ -709,7 +720,7 @@ function wireOptions() {
 const persistFilters = () =>
   saveJSON(STORE.settings, {
     genres: state.filters.genres,
-    artist: state.filters.artist,
+    artists: state.filters.artists,
     yearFrom: state.filters.yearFrom,
     yearTo: state.filters.yearTo,
     hitsOnly: !!state.filters.hitsOnly,
@@ -749,8 +760,9 @@ async function refreshPool() {
     state.filters.genres = kept;
     persistFilters();
   }
-  if (state.filters.artist && !base.some((song) => artistKeyOf(song) === state.filters.artist)) {
-    state.filters.artist = null;
+  const keptArtists = state.filters.artists.filter((a) => base.some((song) => artistKeyOf(song) === a));
+  if (keptArtists.length !== state.filters.artists.length) {
+    state.filters.artists = keptArtists;
     persistFilters();
   }
   if (state.filters.hitsOnly && !base.some((song) => (song.streams || 0) > 0)) {
@@ -775,8 +787,8 @@ async function refreshPool() {
     return true;
   });
 
-  state.pool = state.filters.artist
-    ? state.artistPool.filter((song) => artistKeyOf(song) === state.filters.artist)
+  state.pool = state.filters.artists.length
+    ? state.artistPool.filter((song) => state.filters.artists.includes(artistKeyOf(song)))
     : state.artistPool;
 
   renderGenres();
@@ -788,7 +800,11 @@ async function refreshPool() {
   if (state.playlist === ALL_POOL) parts.push('All songs');
   else if (list) parts.push(poolLabel(list));
   else parts.push('English');
-  if (state.filters.artist) parts.push(state.filters.artist);
+  if (state.filters.artists.length) {
+    parts.push(state.filters.artists.length === 1
+      ? state.filters.artists[0]
+      : state.filters.artists.length + ' artists');
+  }
   if (state.filters.yearFrom != null || state.filters.yearTo != null) parts.push(eraLabel());
   if (state.filters.hitsOnly) parts.push('Hits only');
   if (state.filters.explicitOk === false) parts.push('Clean only');
@@ -796,7 +812,7 @@ async function refreshPool() {
   $('optSummary').textContent = parts.join(' · ') || 'everything';
 
   const eraCount = $('eraCount');
-  if (eraCount) eraCount.textContent = fmt(inEra.length) + ' songs';
+  if (eraCount) eraCount.textContent = fmt(state.pool.length) + ' songs';
   const explicitNote = $('explicitNote');
   if (explicitNote) {
     explicitNote.textContent = base.filter((song) => song.explicit).length + ' explicit';
