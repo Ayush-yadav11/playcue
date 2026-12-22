@@ -1270,10 +1270,11 @@ function reveal(points, correct) {
 }
 
 function nextRound() {
+  // the waveform lives inside the stage box; put it back there for the next song
   const wave = $('wave');
-  const stage = $('stage-play');
-  if (wave && stage && wave.parentElement !== stage) {
-    stage.insertBefore(wave, $('waveHint'));
+  const box = document.querySelector('#stage-play .stage');
+  if (wave && box && wave.parentElement !== box) {
+    box.insertBefore(wave, $('waveHint'));
   }
   state.run.index += 1;
   if (state.run.index >= state.run.songs.length) {

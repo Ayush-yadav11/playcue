@@ -509,7 +509,8 @@ function loadRound(index) {
   AudioKit.stop();
   $('stage-play').classList.remove('hidden');
   const waveBack = $('wave');
-  if (waveBack && waveBack.parentElement !== $('stage-play')) $('stage-play').insertBefore(waveBack, $('waveHint'));
+  const waveBox = document.querySelector('#stage-play .stage') || $('stage-play');
+  if (waveBack && waveBox && waveBack.parentElement !== waveBox) waveBox.insertBefore(waveBack, $('waveHint'));
   $('stage-reveal').classList.add('hidden');
   $('guess').value = '';
   $('results').hidden = true;
