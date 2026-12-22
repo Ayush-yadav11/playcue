@@ -40,7 +40,12 @@
 
 /* ---------- in a room ---------- */
 .phase-banner { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.phase-sub { font-size: 17px; font-weight: 600; text-align: right; }
+@media (max-width: 480px) {
+  .phase-title { font-size: 25px; }
+  .phase-banner { gap: 10px; }
+}
+.phase-title { white-space: nowrap; }
+.phase-sub { font-size: clamp(15px, 4.2vw, 17px); font-weight: 600; text-align: right; }
 .timer { height: 8px; margin-top: 14px; background: var(--rule); }
 .timer i { display: block; width: 0; height: 100%; background: var(--fg); transition: width 200ms linear; }
 

@@ -3,7 +3,7 @@
 // phase from its own clock. No audio is relayed and no state is polled.
 
 import { AudioKit } from './audio.js';
-import { setGround, groundOf, setOpen, barCount } from './theme.js';
+import { setGround, groundOf, setOpen, barCount, fitResults } from './theme.js';
 import { Room, randomCode, randomId } from './rooms.js';
 
 const CONFIG = {
@@ -332,6 +332,8 @@ function startRoom(code, asHost = true, autoStart = false) {
     onEvent: handleEvent,
     onPlayers: () => {},
     onStatus: (status) => {
+      // leaving a finished room is not a lost connection
+      if (S.finished) return;
       $('statusPill').textContent =
         status === 'joined' ? 'Live'
         : status === 'connecting' ? 'Connecting'
@@ -611,7 +613,7 @@ function renderClip() {
     btn.disabled = spent;
     btn.setAttribute('aria-disabled', String(spent));
   }
-  if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
+  if (!AudioKit.playing && $('playIcon').dataset.icon !== 'load') $('playText').textContent = 'Play ' + label(cur.unlockedMs);
   // the clip only ever widens, so say where it is rather than leaving the row
   // looking broken once every preset is behind you
   const hint = $('waveHint');
@@ -740,6 +742,8 @@ async function togglePlay() {
       $('feedback').textContent = 'That preview would not load.';
       return;
     }
+    // the round may have moved on while it was loading
+    if (S.current !== cur || cur.revealed || S.phase === 'reveal') return;
   }
   const from = cur.playheadMs;
   const to = cur.unlockedMs > from ? cur.unlockedMs : from + CONFIG.stepMs;
@@ -790,6 +794,7 @@ function renderCandidates() {
     list.appendChild(li);
   });
   list.hidden = false;
+  fitResults(list, $('guess'));
 }
 
 function submitGuess(song) {
@@ -826,9 +831,12 @@ async function playRevealSong(song) {
   try {
     await AudioKit.load(song);
   } catch (_) {
+    if (!S.current || S.current.song !== song) return false;
     $('revealPlay').textContent = 'That preview would not load';
     return false;
   }
+  // never play an answer into the next round
+  if (S.finished || !S.current || S.current.song !== song) return false;
   const buffer = AudioKit.buffers.get(song.id);
   const fullMs = buffer ? Math.round(buffer.duration * 1000) : 30000;
   const started = AudioKit.play(song, 0, fullMs, () => {
@@ -904,6 +912,7 @@ function renderBoard() {
 function finish() {
   if (S.finished) return;
   S.finished = true;
+  $('statusPill').textContent = '';
   clearInterval(S.ticker);
   AudioKit.stop();
   $('screen-room').classList.add('hidden');

@@ -26,7 +26,7 @@ const STORE = {
 };
 
 import { AudioKit } from './audio.js';
-import { setGround, groundOf, setOpen, barCount } from './theme.js';
+import { setGround, groundOf, setOpen, barCount, fitResults } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -1092,7 +1092,7 @@ function renderClip() {
     btn.disabled = spent;
     btn.setAttribute('aria-disabled', String(spent));
   }
-  if (!AudioKit.playing) $('playText').textContent = 'Play ' + label(cur.unlockedMs);
+  if (!AudioKit.playing && $('playIcon').dataset.icon !== 'load') $('playText').textContent = 'Play ' + label(cur.unlockedMs);
   // the clip only ever widens, so say where it is instead of leaving the row
   // looking broken once every preset is behind you
   const hint = $('waveHint');
@@ -1236,6 +1236,8 @@ async function togglePlay() {
       $('feedback').textContent = 'That preview would not load. Skip and try the next one.';
       return;
     }
+    // the song may have been skipped while it was loading
+    if (state.current !== cur || cur.revealed) return;
     $('play').classList.remove('busy');
   }
 
@@ -1276,21 +1278,7 @@ function renderCandidates() {
     list.appendChild(li);
   });
   list.hidden = false;
-  // the panel hangs below the field it belongs to, always; it scrolls inside
-  // itself rather than covering the stage or running off the bottom
-  // the panel hangs under the whole field block, so its room is measured from
-  // there, not from the panel's own height (which would feed back into itself)
-  list.classList.remove('up');
-  const host = $('guess').getBoundingClientRect();
-  let cap = Math.min(Math.max(88, innerHeight - host.bottom - 12), innerHeight * 0.44);
-  list.style.maxHeight = Math.round(cap) + 'px';
-  // one correction pass: whatever the browser's own layout did, the panel's
-  // bottom edge stays inside the viewport and the rest scrolls
-  const spill = list.getBoundingClientRect().bottom - (innerHeight - 8);
-  if (spill > 0) {
-    cap = Math.max(66, cap - spill);
-    list.style.maxHeight = Math.round(cap) + 'px';
-  }
+  fitResults(list, $('guess'));
 }
 
 function onQuery() {
@@ -1345,9 +1333,12 @@ async function playRevealSong(song) {
   try {
     await AudioKit.load(song);
   } catch (_) {
+    if (!state.current || state.current.song !== song) return false;
     $('revealPlay').textContent = 'That preview would not load';
     return false;
   }
+  // never play an answer into the next round
+  if (!state.current || state.current.song !== song) return false;
   const buffer = AudioKit.buffers.get(song.id);
   const fullMs = buffer ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
   const started = AudioKit.play(song, 0, fullMs, () => {
