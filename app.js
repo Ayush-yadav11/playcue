@@ -348,41 +348,64 @@ async function importPlaylist() {
   }
   btn.disabled = true;
   input.disabled = true;
-  note.textContent = 'Reading the playlist and matching the tracks. This takes a few seconds.';
-  try {
+  const post = async (payload) => {
     const res = await fetch(SUPA.url + '/functions/v1/import-playlist', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: SUPA.key, Authorization: 'Bearer ' + SUPA.key },
-      body: JSON.stringify({ url: link }),
+      body: JSON.stringify(payload),
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || data.error) {
+    if (!res.ok || data.error) throw new Error(data.error || 'That import did not work.');
+    return data;
+  };
+  try {
+    note.className = 'import-note';
+    note.textContent = 'Reading the playlist…';
+    const parsed = await post({ op: 'parse', url: link });
+    const tracks = parsed.tracks || [];
+    note.textContent = 'Found ' + tracks.length + ' tracks. Matching 0 of ' + tracks.length + '.';
+
+    // matching is the slow part, so report it track by track in batches
+    const songs = [];
+    const BATCH = 15;
+    for (let i = 0; i < tracks.length; i += BATCH) {
+      const got = await post({ op: 'match', tracks: tracks.slice(i, i + BATCH) });
+      songs.push(...(got.songs || []));
+      const done = Math.min(i + BATCH, tracks.length);
+      note.textContent =
+        'Matching ' + done + ' of ' + tracks.length + ' tracks… ' + songs.length + ' matched so far.';
+    }
+
+    if (songs.length < 5) {
       note.className = 'import-note bad';
-      note.textContent = data.error || 'That import did not work.';
+      note.textContent = 'Only ' + songs.length + ' of ' + tracks.length + ' tracks had a preview, not enough for a round.';
       return;
     }
-    const rows = readImports().filter((r) => r.slug !== data.slug);
+
+    const name = cleanName(parsed.name);
+    const slug = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'playlist') +
+      '-' + Math.random().toString(36).slice(2, 6);
+    const rows = readImports().filter((r) => r.slug !== slug);
     rows.unshift({
-      slug: data.slug,
-      name: cleanName(data.name),
-      language: languageOf(data.songs || []),
+      slug,
+      name,
+      language: languageOf(songs),
       added: Date.now(),
-      songs: data.songs || [],
+      songs,
     });
     writeImports(rows);
     loadImported();
     buildPlaylistChips();
-    const name = cleanName(data.name);
-    const skipped = Math.max(0, (data.found || 0) - (data.kept || 0));
+    const skipped = Math.max(0, tracks.length - songs.length);
     note.className = 'import-note good';
     note.textContent =
-      'Added "' + name + '" to this device: ' + data.kept + ' of ' + data.found + ' tracks had a preview' +
+      'Added "' + name + '" to this device: ' + songs.length + ' of ' + tracks.length + ' tracks had a preview' +
       (skipped ? ', ' + skipped + ' skipped.' : '.');
     input.value = '';
-    await selectPlaylist(data.slug);
+    await selectPlaylist(slug);
   } catch (err) {
     note.className = 'import-note bad';
-    note.textContent = 'Could not reach the importer. Check the link and try again.';
+    note.textContent = (err && err.message) || 'Could not reach the importer. Check the link and try again.';
   } finally {
     btn.disabled = false;
     input.disabled = false;

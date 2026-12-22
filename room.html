@@ -95,8 +95,51 @@
         <div class="opt-label">Songs</div>
         <div class="chips" id="poolChips"></div>
       </div>
+
+      <div class="opt-block">
+        <div class="opt-label">Add a playlist</div>
+        <div class="import-row">
+          <input id="importUrl" class="import-input" type="url" inputmode="url" placeholder="Paste a Spotify or Apple Music link" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Playlist link">
+          <button id="importBtn" class="ghost import-btn" type="button">Import</button>
+        </div>
+        <p class="import-note" id="importNote">Kept on this device. Pick it above and the room plays from it.</p>
+      </div>
+
+      <div class="opt-block">
+        <div class="opt-label">Your clip</div>
+        <div class="clip-settings">
+          <label>Start at
+            <select id="clipStart">
+              <option value="500" selected>0.50s</option>
+              <option value="250">0.25s</option>
+              <option value="200">0.20s</option>
+              <option value="1000">1.0s</option>
+            </select>
+          </label>
+          <label>Each press adds
+            <select id="clipStep">
+              <option value="250">0.25s</option>
+              <option value="500" selected>0.5s</option>
+              <option value="1000">1.0s</option>
+            </select>
+          </label>
+        </div>
+        <p class="import-note" id="clipLock">You are the host, so these apply to everyone.</p>
+      </div>
+
       <p class="hint" id="lobbyMsg"></p>
     </div>
+
+    <details class="opts" id="feedbackBox">
+      <summary>Send feedback</summary>
+      <div class="opt-block">
+        <textarea id="feedbackText" class="feedback-text" rows="3" maxlength="600" placeholder="What is broken, what would make this better?"></textarea>
+        <div class="import-row">
+          <button id="feedbackSend" class="ghost import-btn" type="button">Send</button>
+        </div>
+        <p class="import-note" id="feedbackNote">Goes straight to the person who built this. No name, no account.</p>
+      </div>
+    </details>
   </section>
 
   <!-- ROOM -->

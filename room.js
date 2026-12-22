@@ -26,10 +26,15 @@ const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-const LOG_SPAN = Math.log(CONFIG.maxClipMs / CONFIG.minClipMs);
-const toSlider = (ms) => Math.log(clamp(ms, CONFIG.minClipMs, CONFIG.maxClipMs) / CONFIG.minClipMs) / LOG_SPAN;
-const fromSlider = (s) => CONFIG.minClipMs * Math.exp(clamp(s, 0, 1) * LOG_SPAN);
-const snap = (ms) => clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, CONFIG.minClipMs, CONFIG.maxClipMs);
+// Each player picks where their own clip starts and how much one press adds.
+// The value curve anchors on that start, so a shorter start is not worth more,
+// it is just harder to name.
+const clipStart = () => S.clipStart || CONFIG.minClipMs;
+const clipStep = () => S.clipStep || 1000;
+const spanOf = (min) => Math.log(CONFIG.maxClipMs / min);
+const toSlider = (ms) => Math.log(clamp(ms, clipStart(), CONFIG.maxClipMs) / clipStart()) / spanOf(clipStart());
+const fromSlider = (s) => clipStart() * Math.exp(clamp(s, 0, 1) * spanOf(clipStart()));
+const snap = (ms) => clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, clipStart(), CONFIG.maxClipMs);
 const worthOf = (ms) => {
   const s = toSlider(ms);
   return Math.max(CONFIG.basePoints, Math.round(CONFIG.basePoints + (CONFIG.topPoints - CONFIG.basePoints) * Math.pow(1 - s, CONFIG.curve)));
@@ -84,6 +89,8 @@ const S = {
   playlists: [],
   playlist: null,
   poolName: 'All songs',
+  clipStart: 500,
+  clipStep: 500,
   room: null,
   code: '',
   playerId: randomId(),
@@ -360,6 +367,8 @@ function publishState() {
     hostNow: Date.now(),
     hostId: S.playerId,
     poolName: S.poolName,
+    clipStart: clipStart(),
+    clipStep: clipStep(),
   });
 }
 
@@ -406,6 +415,15 @@ function handleEvent(type, payload) {
     S.poolName = payload.poolName || 'All songs';
     S.startAt = (payload.startAt || 0) - skew;
     S.isHost = payload.hostId === S.playerId;
+    if (payload.clipStart) S.clipStart = payload.clipStart;
+    if (payload.clipStep) S.clipStep = payload.clipStep;
+    const startSel = $('clipStart');
+    const stepSel = $('clipStep');
+    if (startSel) startSel.value = String(clipStart());
+    if (stepSel) stepSel.value = String(clipStep());
+    if (S.lockSettings) S.lockSettings(!S.isHost);
+    buildPresets();
+    renderClip();
     AudioKit.prefetch(S.songs[0]);
     S.room.broadcast('here', { playerId: S.playerId, name: S.name });
     return;
@@ -477,7 +495,7 @@ function loadRound(index) {
   const song = S.songs[index];
   if (!song) return;
   S.index = index;
-  S.current = { song, unlockedMs: CONFIG.minClipMs, playheadMs: 0, wrong: [], revealed: false, points: 0 };
+  S.current = { song, unlockedMs: clipStart(), playheadMs: 0, wrong: [], revealed: false, points: 0 };
   S.candidates = [];
   S.activeCandidate = -1;
   AudioKit.stop();
@@ -490,7 +508,7 @@ function loadRound(index) {
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
   $('playIcon').textContent = '▶';
-  $('playText').textContent = 'Play ' + label(CONFIG.minClipMs);
+  $('playText').textContent = 'Play ' + label(clipStart());
   renderClip();
   AudioKit.prefetch(song);
   AudioKit.prefetch(S.songs[index + 1]);
@@ -500,7 +518,9 @@ function loadRound(index) {
 function buildPresets() {
   const box = $('presets');
   box.innerHTML = '';
-  for (const ms of CONFIG.presetsMs) {
+  const start = clipStart();
+  const values = [...new Set([start, 1000, 3000, 10000])].filter((ms) => ms >= start).sort((a, b) => a - b).slice(0, 4);
+  for (const ms of values) {
     const btn = document.createElement('button');
     btn.textContent = label(ms);
     btn.dataset.ms = String(ms);
@@ -527,7 +547,7 @@ function renderClip() {
   // looking broken once every preset is behind you
   const hint = $('waveHint');
   hint.classList.toggle('hidden', cur.revealed);
-  hint.textContent = cur.unlockedMs > CONFIG.minClipMs
+  hint.textContent = cur.unlockedMs > clipStart()
     ? 'The clip only widens. You are at ' + label(cur.unlockedMs) + '.'
     : 'Drag the waveform to widen the clip';
   drawWave();
@@ -793,10 +813,145 @@ function finish() {
 // ---- events ------------------------------------------------------------------
 function wire() {
   buildPresets();
+  const importBtn = $('importBtn');
+  const importInput = $('importUrl');
+  const importNote = $('importNote');
+  async function importFromLink() {
+    if (!importBtn || !importNote) return;
+    const link = (importInput.value || '').trim();
+    importNote.className = 'import-note';
+    if (!/^https?:\/\//.test(link)) {
+      importNote.className = 'import-note bad';
+      importNote.textContent = 'Paste a Spotify or Apple Music playlist link.';
+      return;
+    }
+    importBtn.disabled = true;
+    importInput.disabled = true;
+    const post = async (payload) => {
+      const res = await fetch('https://nxufimenvkraxjwaxxdx.supabase.co/functions/v1/import-playlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+          Authorization: 'Bearer sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.error) throw new Error(data.error || 'That import did not work.');
+      return data;
+    };
+    try {
+      importNote.textContent = 'Reading the playlist…';
+      const parsed = await post({ op: 'parse', url: link });
+      const tracks = parsed.tracks || [];
+      importNote.textContent = 'Found ' + tracks.length + ' tracks. Matching 0 of ' + tracks.length + '.';
+
+      const songs = [];
+      const BATCH = 15;
+      for (let i = 0; i < tracks.length; i += BATCH) {
+        const got = await post({ op: 'match', tracks: tracks.slice(i, i + BATCH) });
+        songs.push(...(got.songs || []));
+        const done = Math.min(i + BATCH, tracks.length);
+        importNote.textContent =
+          'Matching ' + done + ' of ' + tracks.length + ' tracks… ' + songs.length + ' matched so far.';
+      }
+      if (songs.length < 5) {
+        importNote.className = 'import-note bad';
+        importNote.textContent = 'Only ' + songs.length + ' of ' + tracks.length + ' tracks had a preview, not enough for a round.';
+        return;
+      }
+      const name = parsed.name || 'Imported playlist';
+      const slug = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'playlist') +
+        '-' + Math.random().toString(36).slice(2, 6);
+      const rows = localImports().filter((r) => r.slug !== slug);
+      rows.unshift({ slug, name, added: Date.now(), songs });
+      localStorage.setItem(IMPORTS_KEY, JSON.stringify(rows.slice(0, 8)));
+      renderPoolChips();
+      importNote.className = 'import-note good';
+      importNote.textContent = 'Added "' + name + '": ' + songs.length + ' of ' + tracks.length + ' tracks. Pick it under Songs.';
+      importInput.value = '';
+    } catch (err) {
+      importNote.className = 'import-note bad';
+      importNote.textContent = (err && err.message) || 'Could not reach the importer. Check the link and try again.';
+    } finally {
+      importBtn.disabled = false;
+      importInput.disabled = false;
+    }
+  }
+  if (importBtn) importBtn.addEventListener('click', importFromLink);
+  if (importInput) importInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') importFromLink(); });
+
+  const fbSend = $('feedbackSend');
+  const fbText = $('feedbackText');
+  const fbNote = $('feedbackNote');
+  if (fbSend) fbSend.addEventListener('click', async () => {
+    const message = (fbText.value || '').trim();
+    if (message.length < 3) { fbNote.className = 'import-note bad'; fbNote.textContent = 'Write a little more first.'; return; }
+    fbSend.disabled = true;
+    try {
+      const res = await fetch('https://nxufimenvkraxjwaxxdx.supabase.co/rest/v1/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+          Authorization: 'Bearer sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify({ message, page: 'room' }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      fbText.value = '';
+      fbNote.className = 'import-note good';
+      fbNote.textContent = 'Sent. Thank you.';
+    } catch (_) {
+      fbNote.className = 'import-note bad';
+      fbNote.textContent = 'That did not send. Try again in a moment.';
+    } finally {
+      fbSend.disabled = false;
+    }
+  });
+
   $('play').addEventListener('click', togglePlay);
+  const syncStep = () => {
+    const btn = $('extend');
+    if (btn) btn.textContent = '+' + label(clipStep()).replace('0.', '.');
+  };
+  const startSel = $('clipStart');
+  const stepSel = $('clipStep');
+  if (startSel) startSel.addEventListener('change', () => {
+    S.clipStart = Number(startSel.value) || 500;
+    if (S.current && !S.current.revealed && S.current.unlockedMs < S.clipStart) {
+      S.current.unlockedMs = S.clipStart;
+      S.current.playheadMs = Math.min(S.current.playheadMs, S.clipStart);
+    }
+    buildPresets();
+    renderClip();
+    if (S.room && S.isHost && S.songs.length) publishState();
+  });
+  if (stepSel) stepSel.addEventListener('change', () => {
+    S.clipStep = Number(stepSel.value) || 500;
+    syncStep();
+    if (S.room && S.isHost && S.songs.length) publishState();
+  });
+  syncStep();
+  // the host owns these and they travel in the room state, so a guest sees the
+  // host's values locked rather than being able to change their own
+  const lockSettings = (locked) => {
+    for (const el of [$('clipStart'), $('clipStep')]) {
+      if (!el) continue;
+      el.disabled = locked;
+      el.title = locked ? 'The host sets this for the room' : '';
+    }
+    const note = $('clipLock');
+    if (note) note.textContent = locked ? 'The host sets these for the room.' : 'You are the host, so these apply to everyone.';
+  };
+  S.lockSettings = lockSettings;
+  lockSettings(false);
+
   $('extend').addEventListener('click', () => {
     if (!S.current) return;
-    setUnlock(S.current.unlockedMs + 1000);
+    setUnlock(S.current.unlockedMs + clipStep());
   });
   $('guess').addEventListener('input', onQuery);
   $('guess').addEventListener('keydown', (e) => {
