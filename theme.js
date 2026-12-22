@@ -23,3 +23,21 @@ export function setOpen(el, ms, minMs, maxMs) {
 
 // one bar every few pixels, so the waveform reads the same on any screen width
 export const barCount = (width) => Math.min(180, Math.max(48, Math.round(width / 8)));
+
+// Keep the suggestions on screen: scroll the field up if there is little space
+// under it, then let the list fill what is left. The visual viewport is the part
+// a phone keyboard leaves uncovered.
+export function fitResults(list, input) {
+  const WANTED = 260;
+  const view = window.visualViewport;
+  const top = view ? view.offsetTop : 0;
+  const bottom = top + (view ? view.height : window.innerHeight);
+  const space = () => bottom - input.getBoundingClientRect().bottom - 28;
+  list.style.maxHeight = WANTED + 'px';
+  const short = Math.min(WANTED, list.scrollHeight) - space();
+  if (short > 0) {
+    const spare = input.getBoundingClientRect().top - top - 12;
+    window.scrollBy(0, Math.max(0, Math.min(short, spare)));
+  }
+  list.style.maxHeight = Math.round(Math.min(360, Math.max(88, space()))) + 'px';
+}
