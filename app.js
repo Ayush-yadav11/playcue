@@ -16,7 +16,6 @@ const CONFIG = {
   topPoints: 11800,        // what it is worth at the starting clip
   penaltyPerWrong: 500,    // a wrong guess, the song continues
   curve: 1.55,             // how fast the value falls as the clip grows
-  waveformBars: 96,
   recentMemory: 30,        // don't re-deal these
 };
 
@@ -27,6 +26,7 @@ const STORE = {
 };
 
 import { AudioKit } from './audio.js';
+import { setGround, groundOf, setOpen, barCount } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -226,6 +226,7 @@ async function boot() {
   $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
   const stepBtn = $('extend');
   if (stepBtn) stepBtn.textContent = '+' + label(CONFIG.stepPressMs);
+  renderPayTable();
   wireOptions();
   loadImported();
   // a saved pool may be the union or a playlist that lives in Supabase, so it
@@ -237,6 +238,22 @@ async function boot() {
   await ensurePlaylist(state.playlist);
   await refreshPool();
   wire();
+}
+
+// the scoring rule, shown rather than explained
+function renderPayTable() {
+  const box = $('payRows');
+  box.innerHTML = '';
+  for (const ms of [...CONFIG.presetsMs, CONFIG.maxClipMs]) {
+    const tr = document.createElement('tr');
+    const hear = document.createElement('td');
+    hear.textContent = label(ms);
+    setOpen(hear, ms, CONFIG.minClipMs, CONFIG.maxClipMs);
+    const pays = document.createElement('td');
+    pays.textContent = fmt(worthOf(ms));
+    tr.append(hear, pays);
+    box.appendChild(tr);
+  }
 }
 
 // ---------- playlists -------------------------------------------------------
@@ -889,7 +906,8 @@ function dealRun() {
 // options the gear opens mid-run) and where the clip starts.
 function mountOptions(host) {
   const body = $('optBody');
-  if (body && host && body.parentElement !== host) host.appendChild(body);
+  // in the sheet the options go above the Apply bar
+  if (body && host && body.parentElement !== host) host.insertBefore(body, host.querySelector('.sheet-foot'));
 }
 
 function renderClipStartNote() {
@@ -909,6 +927,7 @@ function buildClipStartSeg() {
     btn.type = 'button';
     btn.textContent = label(ms);
     btn.dataset.ms = String(ms);
+    setOpen(btn, ms, CONFIG.minClipMs, CONFIG.maxClipMs);
     const on = ms === floorMs();
     btn.className = 'chip';
     btn.setAttribute('aria-pressed', String(on));
@@ -924,14 +943,18 @@ function buildClipStartSeg() {
 // ---------- browser history ---------------------------------------------------
 // The screens are history entries, so the browser's own back button walks the
 // app instead of leaving the site: game -> setup -> home.
+// Home is '#home', not '#start': the Start button has that id, and the browser
+// would focus it and scroll to it on load.
+const hashOf = (name) => '#' + (name === 'start' ? 'home' : name);
+
 function pushScreen(name, from) {
   const st = { screen: name, from: from || null };
   if (history.state && history.state.screen === name) return;
-  try { history.pushState(st, '', '#' + name); } catch (_) { /* file:// */ }
+  try { history.pushState(st, '', hashOf(name)); } catch (_) { /* file:// */ }
 }
 
 function replaceScreen(name, from) {
-  try { history.replaceState({ screen: name, from: from || null }, '', '#' + name); } catch (_) {}
+  try { history.replaceState({ screen: name, from: from || null }, '', hashOf(name)); } catch (_) {}
 }
 
 function exitRun() {
@@ -955,6 +978,7 @@ function onPopState() {
 
 function showGameScreen() {
   document.body.dataset.screen = 'game';
+  setGround(groundOf(state.run.index));
   $('screen-start').classList.add('hidden');
   $('screen-setup').classList.add('hidden');
   $('screen-end').classList.add('hidden');
@@ -966,6 +990,8 @@ function showSetup(record) {
   buildClipStartSeg();
   renderClipStartNote();
   document.body.dataset.screen = 'setup';
+  setGround(0);
+  window.scrollTo(0, 0);
   $('screen-start').classList.add('hidden');
   $('screen-end').classList.add('hidden');
   $('screen-game').classList.add('hidden');
@@ -976,6 +1002,8 @@ function showSetup(record) {
 
 function showStart(record) {
   document.body.dataset.screen = 'start';
+  setGround(0);
+  window.scrollTo(0, 0);
   $('screen-setup').classList.add('hidden');
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.add('hidden');
@@ -1024,12 +1052,13 @@ function loadRound() {
   $('feedback').textContent = '';
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
-  $('playIcon').textContent = '▶';
+  $('playIcon').dataset.icon = 'play';
   $('playText').textContent = 'Play ' + label(floorMs());
   $('play').classList.remove('busy');
   $('roundNow').textContent = String(state.run.index + 1);
 
-  renderDots();
+  setGround(groundOf(state.run.index));
+  window.scrollTo(0, 0);
   buildPresets();
   renderClip();
   AudioKit.prefetch(song);
@@ -1048,24 +1077,10 @@ function buildPresets() {
   }
 }
 
-function renderDots() {
-  const box = $('dots');
-  box.innerHTML = '';
-  for (let i = 0; i < state.run.songs.length; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot' + (i < state.run.index ? ' done' : i === state.run.index ? ' now' : '');
-    box.appendChild(dot);
-  }
-}
-
 function renderClip() {
   const cur = state.current;
   $('clipLabel').textContent = label(cur.unlockedMs);
-  const fill = $('clipFill');
-  if (fill) {
-    const frac = Math.max(0, Math.min(1, cur.unlockedMs / CONFIG.maxClipMs));
-    fill.style.width = (frac * 100).toFixed(1) + '%';
-  }
+  setOpen($('clipLabel'), cur.unlockedMs, CONFIG.minClipMs, CONFIG.maxClipMs);
   const worth = Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length);
   $('worth').textContent = fmt(worth) + ' pts';
   for (const btn of $('presets').children) {
@@ -1097,7 +1112,7 @@ function setUnlock(ms) {
 }
 
 // ---------- waveform --------------------------------------------------------
-const seededPeaks = (id, count = CONFIG.waveformBars) => {
+const seededPeaks = (id, count) => {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) {
     h ^= id.charCodeAt(i);
@@ -1132,12 +1147,12 @@ function drawWave() {
   // waveform colours come from the theme tokens, not a filter over the canvas
   const css = getComputedStyle(document.documentElement);
   const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
-  const litCol = tok('--wave-lit', '#702b39');
-  const dimCol = tok('--wave-dim', '#d8cfc3');
-  const edgeCol = tok('--wave-edge', 'rgba(112,43,57,.32)');
-  const headCol = tok('--wave-head', '#282321');
+  const litCol = tok('--wave-lit', '#17112b');
+  const dimCol = tok('--wave-dim', 'rgba(23,17,43,.24)');
+  const edgeCol = tok('--wave-edge', '#17112b');
+  const headCol = tok('--wave-head', '#17112b');
 
-  const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
+  const peaks = AudioKit.peaks(cur.song, barCount(w)) || seededPeaks(cur.song.id, barCount(w));
   const n = peaks.length;
   const slot = w / n;
   // after the reveal the waveform is the whole track, not the clip window
@@ -1145,11 +1160,11 @@ function drawWave() {
   const revealed = cur.revealed && buffer;
   const spanMs = revealed ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
   const unlockX = (cur.unlockedMs / spanMs) * w;
-  const barW = Math.max(1.5, slot * 0.52);
+  const barW = Math.max(1.5, slot * 0.6);
 
   for (let i = 0; i < n; i++) {
     const x = i * slot + (slot - barW) / 2;
-    const ph = Math.max(3, peaks[i] * (h - 14));
+    const ph = Math.max(3, peaks[i] * (h - 8));
     const y = (h - ph) / 2;
     const lit = revealed || i * slot + slot / 2 <= unlockX;
     g.fillStyle = lit ? litCol : dimCol;
@@ -1157,8 +1172,10 @@ function drawWave() {
   }
 
   // unlock boundary
-  g.fillStyle = edgeCol;
-  g.fillRect(unlockX - 0.5, 0, 1, h);
+  if (!revealed) {
+    g.fillStyle = edgeCol;
+    g.fillRect(unlockX - 1, 0, 2, h);
+  }
 
   const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
   if (posMs != null && posMs > 0) {
@@ -1183,8 +1200,9 @@ function animateWave() {
     if (AudioKit.playing) {
       rafId = requestAnimationFrame(tick);
     } else {
-      $('playIcon').textContent = '▶';
+      $('playIcon').dataset.icon = 'play';
       $('play').classList.remove('busy');
+      $('play').style.setProperty('--play', '0');
       drawWave();
     }
   };
@@ -1205,13 +1223,13 @@ async function togglePlay() {
 
   if (!AudioKit.buffers.has(cur.song.id)) {
     $('play').classList.add('busy');
-    $('playIcon').textContent = '···';
+    $('playIcon').dataset.icon = 'load';
     $('playText').textContent = 'Loading…';
     try {
       await AudioKit.load(cur.song);
     } catch (err) {
       $('play').classList.remove('busy');
-      $('playIcon').textContent = '▶';
+      $('playIcon').dataset.icon = 'play';
       $('playText').textContent = 'Play ' + label(cur.unlockedMs);
       $('feedback').className = 'feedback bad';
       $('feedback').textContent = 'That preview would not load. Skip and try the next one.';
@@ -1223,13 +1241,13 @@ async function togglePlay() {
   const from = cur.playheadMs;
   const to = cur.unlockedMs;
   const started = AudioKit.play(cur.song, from, to > from ? to : from + CONFIG.stepMs, () => {
-    $('playIcon').textContent = '▶';
+    $('playIcon').dataset.icon = 'play';
     $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     $('play').classList.remove('busy');
     drawWave();
   });
   if (started) {
-    $('playIcon').textContent = '■';
+    $('playIcon').dataset.icon = 'stop';
     $('playText').textContent = 'Playing ' + label(to - from);
     animateWave();
   }
@@ -1355,7 +1373,7 @@ function reveal(points, correct) {
   AudioKit.stop();
 
   state.run.total += points;
-  state.run.results.push({ song, points, correct });
+  state.run.results.push({ song, points, correct, ms: cur.unlockedMs });
   $('total').textContent = fmt(state.run.total);
 
   const recent = loadJSON(STORE.recent, []);
@@ -1367,14 +1385,14 @@ function reveal(points, correct) {
   const wave = $('wave');
   if (wave && wave.parentElement !== $('revealWave')) $('revealWave').appendChild(wave);
   $('revealBadge').textContent = correct ? 'Named it' : 'Skipped';
-  $('art').src = song.artwork || '';
+  $('art').src = (song.artwork || '').replace('300x300bb', '600x600bb');
   $('art').alt = song.title;
   $('revealTitle').textContent = song.title;
   $('revealArtist').textContent = song.artist;
   $('revealYear').textContent = [song.year, GENRE_LABELS[song.genre] || song.genre].filter(Boolean).join(' · ');
   $('revealPoints').innerHTML = correct
-    ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(points) + '</b>'
-    : 'Skipped. <b>+0</b>';
+    ? '<b>+' + fmt(points) + '</b> with ' + label(cur.unlockedMs) + ' open'
+    : '<b>+0</b>';
   $('next').textContent = state.run.index + 1 >= state.run.songs.length ? 'See the score' : 'Next song';
   $('revealPlay').textContent = 'Stop';
   playRevealSong(song);
@@ -1404,6 +1422,8 @@ function endRun() {
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.remove('hidden');
   document.body.dataset.screen = 'end';
+  setGround(0);
+  window.scrollTo(0, 0);
   replaceScreen('end', 'setup');
   $('finalScore').textContent = fmt(total);
 
@@ -1416,16 +1436,24 @@ function endRun() {
 
   const list = $('summary');
   list.innerHTML = '';
-  for (const row of state.run.results) {
+  state.run.results.forEach((row, i) => {
+    // each row wears the colour its round was played on
     const li = document.createElement('li');
+    li.className = 'bleed';
+    li.dataset.ground = String(groundOf(i));
     const left = document.createElement('span');
-    left.textContent = row.song.title + ' · ' + row.song.artist;
+    left.className = 'sum-song';
+    const title = document.createElement('b');
+    title.textContent = row.song.title;
+    const by = document.createElement('span');
+    by.textContent = row.song.artist + (row.correct ? ' · named with ' + label(row.ms) : ' · skipped');
+    left.append(title, by);
     const right = document.createElement('span');
-    right.className = 'p' + (row.points ? '' : ' zero');
+    right.className = 'sum-points';
     right.textContent = row.points ? '+' + fmt(row.points) : '0';
     li.append(left, right);
     list.appendChild(li);
-  }
+  });
 }
 
 // ---------- events ----------------------------------------------------------

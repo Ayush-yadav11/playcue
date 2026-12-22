@@ -4,11 +4,13 @@ A small browser game: name the song from 0.1 seconds of audio. Widen the clip if
 
 Five songs a run, one from each difficulty band, scored out of 50,000.
 
-No framework, no build step. Three files and a JSON catalogue.
+No framework, no build step.
 
 ```
 index.html      markup
-styles.css      styles
+styles.css      styles; colours are at the top, one ground per song
+room.html/.css/.js   rooms, on top of the same styles
+theme.js        song colours and widening type, shared by both pages
 app.js          all the game logic, CONFIG at the top
 songs.json      the catalogue, edit freely
 playlists/      imported playlists, one JSON each, plus index.json

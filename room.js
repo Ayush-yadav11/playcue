@@ -3,6 +3,7 @@
 // phase from its own clock. No audio is relayed and no state is polled.
 
 import { AudioKit } from './audio.js';
+import { setGround, groundOf, setOpen, barCount } from './theme.js';
 import { Room, randomCode, randomId } from './rooms.js';
 
 const CONFIG = {
@@ -15,7 +16,6 @@ const CONFIG = {
   topPoints: 11800,
   penaltyPerWrong: 500,
   curve: 1.55,
-  waveformBars: 96,
   roundMs: 30000,
   countdownMs: 3000,
   guessMs: 20000,
@@ -550,6 +550,7 @@ function loadRound(index) {
   const song = S.songs[index];
   if (!song) return;
   S.index = index;
+  setGround(groundOf(index));
   S.current = { song, unlockedMs: clipStart(), playheadMs: 0, wrong: [], revealed: false, points: 0 };
   S.candidates = [];
   S.activeCandidate = -1;
@@ -566,7 +567,7 @@ function loadRound(index) {
   $('feedback').textContent = '';
   $('feedback').className = 'feedback';
   $('wrongs').innerHTML = '';
-  $('playIcon').textContent = '▶';
+  $('playIcon').dataset.icon = 'play';
   $('playText').textContent = 'Play ' + label(clipStart());
   renderClip();
   AudioKit.prefetch(song);
@@ -593,6 +594,7 @@ function renderClip() {
   const cur = S.current;
   if (!cur) return;
   $('clipLabel').textContent = label(cur.unlockedMs);
+  setOpen($('clipLabel'), cur.unlockedMs, CONFIG.minClipMs, CONFIG.maxClipMs);
   $('worth').textContent = fmt(Math.max(0, worthOf(cur.unlockedMs) - CONFIG.penaltyPerWrong * cur.wrong.length)) + ' pts';
   for (const btn of $('presets').children) {
     const ms = Number(btn.dataset.ms);
@@ -621,7 +623,7 @@ function setUnlock(ms) {
   renderClip();
 }
 
-const seededPeaks = (id, count = CONFIG.waveformBars) => {
+const seededPeaks = (id, count) => {
   let h = 2166136261;
   for (let i = 0; i < id.length; i++) {
     h ^= id.charCodeAt(i);
@@ -659,12 +661,12 @@ function drawWave() {
   // waveform colours come from the theme tokens, not a filter over the canvas
   const css = getComputedStyle(document.documentElement);
   const tok = (name, fallback) => (css.getPropertyValue(name) || '').trim() || fallback;
-  const litCol = tok('--wave-lit', '#702b39');
-  const dimCol = tok('--wave-dim', '#d8cfc3');
-  const edgeCol = tok('--wave-edge', 'rgba(112,43,57,.32)');
-  const headCol = tok('--wave-head', '#282321');
+  const litCol = tok('--wave-lit', '#17112b');
+  const dimCol = tok('--wave-dim', 'rgba(23,17,43,.24)');
+  const edgeCol = tok('--wave-edge', '#17112b');
+  const headCol = tok('--wave-head', '#17112b');
 
-  const peaks = AudioKit.peaks(cur.song) || seededPeaks(cur.song.id);
+  const peaks = AudioKit.peaks(cur.song, barCount(w)) || seededPeaks(cur.song.id, barCount(w));
   const n = peaks.length;
   const slot = w / n;
   const buffer = AudioKit.buffers.get(cur.song.id);
@@ -673,17 +675,19 @@ function drawWave() {
   const revealed = (cur.revealed || S.phase === 'reveal') && buffer;
   const spanMs = revealed ? Math.round(buffer.duration * 1000) : CONFIG.maxClipMs;
   const unlockX = (cur.unlockedMs / spanMs) * w;
-  const barW = Math.max(1.5, slot * 0.52);
+  const barW = Math.max(1.5, slot * 0.6);
 
   for (let i = 0; i < n; i++) {
     const x = i * slot + (slot - barW) / 2;
-    const ph = Math.max(3, peaks[i] * (h - 14));
+    const ph = Math.max(3, peaks[i] * (h - 8));
     const lit = revealed || i * slot + slot / 2 <= unlockX;
     g.fillStyle = lit ? litCol : dimCol;
     g.fillRect(x, (h - ph) / 2, barW, ph);
   }
-  g.fillStyle = edgeCol;
-  g.fillRect(unlockX - 0.5, 0, 1, h);
+  if (!revealed) {
+    g.fillStyle = edgeCol;
+    g.fillRect(unlockX - 1, 0, 2, h);
+  }
 
   const posMs = AudioKit.playing ? AudioKit.positionMs() : cur.playheadMs;
   if (posMs != null && posMs > 0) {
@@ -696,9 +700,12 @@ function animateWave() {
   cancelAnimationFrame(rafId);
   const step = () => {
     drawWave();
+    const pos = AudioKit.playing ? AudioKit.positionMs() : 0;
+    const frac = S.current ? clamp((pos || 0) / S.current.unlockedMs, 0, 1) : 0;
+    $('play').style.setProperty('--play', frac.toFixed(3));
     if (AudioKit.playing) rafId = requestAnimationFrame(step);
     else {
-      $('playIcon').textContent = '▶';
+      $('playIcon').dataset.icon = 'play';
       drawWave();
     }
   };
@@ -715,12 +722,12 @@ async function togglePlay() {
     return;
   }
   if (!AudioKit.buffers.has(cur.song.id)) {
-    $('playIcon').textContent = '···';
+    $('playIcon').dataset.icon = 'load';
     $('playText').textContent = 'Loading…';
     try {
       await AudioKit.load(cur.song);
     } catch (_) {
-      $('playIcon').textContent = '▶';
+      $('playIcon').dataset.icon = 'play';
       $('playText').textContent = 'Play ' + label(cur.unlockedMs);
       $('feedback').className = 'feedback bad';
       $('feedback').textContent = 'That preview would not load.';
@@ -730,11 +737,11 @@ async function togglePlay() {
   const from = cur.playheadMs;
   const to = cur.unlockedMs > from ? cur.unlockedMs : from + CONFIG.stepMs;
   if (AudioKit.play(cur.song, from, to, () => {
-    $('playIcon').textContent = '▶';
+    $('playIcon').dataset.icon = 'play';
     $('playText').textContent = 'Play ' + label(cur.unlockedMs);
     drawWave();
   })) {
-    $('playIcon').textContent = '■';
+    $('playIcon').dataset.icon = 'stop';
     $('playText').textContent = 'Playing ' + label(to - from);
     animateWave();
   }
@@ -840,15 +847,15 @@ function showReveal() {
   AudioKit.stop();
   $('stage-play').classList.add('hidden');
   $('stage-reveal').classList.remove('hidden');
-  $('art').src = cur.song.artwork || '';
+  $('art').src = (cur.song.artwork || '').replace('300x300bb', '600x600bb');
   $('art').alt = cur.song.title;
   $('revealTitle').textContent = cur.song.title;
   $('revealArtist').textContent = cur.song.artist;
   $('revealYear').textContent = [cur.song.year, cur.song.genre].filter(Boolean).join(' · ');
   $('revealBadge').textContent = cur.revealed ? 'Named it' : 'Missed it';
   $('revealPoints').innerHTML = cur.revealed
-    ? 'Named it with ' + label(cur.unlockedMs) + ' open. <b>+' + fmt(cur.points) + '</b>'
-    : 'Missed it. <b>+0</b>';
+    ? '<b>+' + fmt(cur.points) + '</b> with ' + label(cur.unlockedMs) + ' open'
+    : '<b>+0</b>';
   const wave = $('wave');
   if (wave && $('revealWave') && wave.parentElement !== $('revealWave')) $('revealWave').appendChild(wave);
   $('revealPlay').textContent = 'Stop';
@@ -894,6 +901,8 @@ function finish() {
   AudioKit.stop();
   $('screen-room').classList.add('hidden');
   $('screen-final').classList.remove('hidden');
+  setGround(0);
+  window.scrollTo(0, 0);
   const mine = S.scores.get(S.playerId) || 0;
   $('finalScore').textContent = fmt(mine);
   const rows = [...S.scores.entries()].sort((a, b) => b[1] - a[1]);
