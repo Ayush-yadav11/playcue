@@ -33,17 +33,8 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
 // ---------- the score curve -------------------------------------------------
-// Slider position s in [0,1] maps logarithmically onto the starting clip
-// .. 30s, the same way hearing works: 0.5s to 1s takes as much of the bar as
-// 3s to 30s.
 // where this run's clip starts: the setup screen sets it, the room has its own
 const floorMs = () => state.startClip || CONFIG.minClipMs;
-const logSpan = () => Math.log(CONFIG.maxClipMs / floorMs());
-
-const toSlider = (ms) =>
-  Math.log(clamp(ms, floorMs(), CONFIG.maxClipMs) / floorMs()) / logSpan();
-const fromSlider = (s) =>
-  floorMs() * Math.exp(clamp(s, 0, 1) * logSpan());
 const snap = (ms) =>
   clamp(Math.round(ms / CONFIG.stepMs) * CONFIG.stepMs, floorMs(), CONFIG.maxClipMs);
 
@@ -1018,6 +1009,12 @@ function loadRound() {
   state.candidates = [];
   state.activeCandidate = -1;
 
+  // the reveal borrows the waveform; put it back in the stage box here, so every
+  // way into a round has it, including a new run after leaving on a reveal
+  const wave = $('wave');
+  const box = document.querySelector('#stage-play .stage');
+  if (wave && box && wave.parentElement !== box) box.insertBefore(wave, $('waveHint'));
+
   $('stage-play').classList.remove('hidden');
   $('stage-reveal').classList.add('hidden');
   $('guess').value = '';
@@ -1387,12 +1384,6 @@ function reveal(points, correct) {
 
 function nextRound() {
   stopRevealAudio();
-  // the waveform lives inside the stage box; put it back there for the next song
-  const wave = $('wave');
-  const box = document.querySelector('#stage-play .stage');
-  if (wave && box && wave.parentElement !== box) {
-    box.insertBefore(wave, $('waveHint'));
-  }
   state.run.index += 1;
   if (state.run.index >= state.run.songs.length) {
     endRun();
@@ -1519,7 +1510,9 @@ function wire() {
   const pointerMs = (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = clamp(e.clientX - rect.left, 0, rect.width);
-    return snap(fromSlider(x / rect.width));
+    // linear, because the waveform is drawn in real time: what you touch is
+    // where the clip ends
+    return Math.round(((x / rect.width) * CONFIG.maxClipMs) / CONFIG.stepMs) * CONFIG.stepMs;
   };
   canvas.addEventListener('pointerdown', (e) => {
     if (!state.current || state.current.revealed) return;
@@ -1549,10 +1542,12 @@ function applyDrag(ms) {
   const cur = state.current;
   if (!cur) return;
   if (ms > cur.unlockedMs) {
-    cur.unlockedMs = ms;
+    cur.unlockedMs = snap(ms);
     cur.playheadMs = Math.min(cur.playheadMs, cur.unlockedMs);
   } else {
-    cur.playheadMs = ms;
+    // a playhead on the edge has nothing left to play, so it starts over
+    // rather than running past the clip
+    cur.playheadMs = cur.unlockedMs - ms < CONFIG.stepMs ? 0 : ms;
   }
   renderClip();
 }
