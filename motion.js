@@ -82,8 +82,22 @@
       P[o + 4] = Math.sin(a) * rad * 0.7;
       P[o + 5] = 1.7 + Math.random() * 2.4;
       P[o + 6] = 0.45 + Math.random() * 0.55;
-      P[o + 7] = Math.random() * Math.PI * 2;
+      P[o + 7] = (Math.random() * 256) | 0;
     }
+
+    /* one sine table for the surface ripple: a per-particle Math.sin would be
+       two thousand trig calls a frame, which is what stutters on a slow phone */
+    var SIN = new Float32Array(256);
+    for (var q = 0; q < 256; q++) SIN[q] = Math.sin((q / 256) * Math.PI * 2);
+
+    /* pixels are drawn in ten brightness buckets, so the frame sets its fill
+       colour ten times instead of once per particle: the difference between a
+       smooth ball and a stuttering one on a slow phone */
+    var BUCKETS = 10;
+    var bX = new Float32Array(BUCKETS * N);
+    var bY = new Float32Array(BUCKETS * N);
+    var bS = new Float32Array(BUCKETS * N);
+    var bN = new Int32Array(BUCKETS);
 
     var DUR = 2050;
     var t0 = performance.now();
@@ -99,6 +113,7 @@
       if (t > 1) t = 1;
       var g = ease(Math.min(1, t / 0.32));
       var d = ease(Math.max(0, (t - 0.80) / 0.20));
+      var ti = (t * 1150) | 0;
       var spin = t * 1.15;
       var cosY = Math.cos(spin), sinY = Math.sin(spin);
       var cosX = Math.cos(0.34), sinX = Math.sin(0.34);
@@ -110,13 +125,14 @@
       ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = 1;
 
+      bN.fill(0);
       for (var i = 0; i < N; i++) {
         var o = i * 8;
         var x1 = P[o] * cosY - P[o + 2] * sinY;
         var z1 = P[o] * sinY + P[o + 2] * cosY;
         var y1 = P[o + 1] * cosX - z1 * sinX;
         var z2 = P[o + 1] * sinX + z1 * cosX;
-        var rr = R * (1 + 0.055 * Math.sin(P[o + 7] + t * 7.2));
+        var rr = R * (1 + 0.055 * SIN[(P[o + 7] + ti) & 255]);
         var sx = x1 * rr, sy = y1 * rr;
         var px = cx + sx * g + P[o + 3] * (1 - g) + sx * d * 2.4;
         var py = cy + sy * g + P[o + 4] * (1 - g) + sy * d * 2.4;
@@ -124,8 +140,23 @@
         var alpha = P[o + 6] * (0.3 + 0.7 * depth) * (1 - d);
         if (alpha <= 0.02) continue;
         var s = Math.max(1, Math.round(P[o + 5] * (0.72 + 0.5 * depth)));
-        ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
-        ctx.fillRect(px | 0, py | 0, s, s);
+        var bk = (alpha * BUCKETS) | 0;
+        if (bk >= BUCKETS) bk = BUCKETS - 1;
+        var at = bk * N + bN[bk];
+        bX[at] = px | 0;
+        bY[at] = py | 0;
+        bS[at] = s;
+        bN[bk]++;
+      }
+      for (var bk2 = 0; bk2 < BUCKETS; bk2++) {
+        var n = bN[bk2];
+        if (!n) continue;
+        ctx.fillStyle = 'rgba(255,255,255,' + ((bk2 + 0.5) / BUCKETS).toFixed(3) + ')';
+        var base = bk2 * N;
+        for (var j = 0; j < n; j++) {
+          var k2 = base + j;
+          ctx.fillRect(bX[k2], bY[k2], bS[k2], bS[k2]);
+        }
       }
 
       /* a handful of pixels circling the ball, the loading tell */
