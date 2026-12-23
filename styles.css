@@ -738,6 +738,10 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
    screen and the credit line must not cut through it */
 #screen-game { position: relative; z-index: 1; }
 
+/* the round screen has no room for the credit line: the deploy badge and the
+   floating guess panel both live down there */
+body[data-screen="game"] .foot { display: none; }
+
 .foot {
   margin-top: var(--s8);
   font-size: 11.5px;
