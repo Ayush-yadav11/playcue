@@ -1264,13 +1264,23 @@ function renderCandidates() {
   // itself rather than covering the stage or running off the bottom
   // the panel hangs under the whole field block, so its room is measured from
   // there, not from the panel's own height (which would feed back into itself)
-  list.classList.remove('up');
+  // room under the field first; on a short screen where the field sits low,
+  // the panel opens upward instead of hanging off the bottom of the viewport
   const host = $('guess').getBoundingClientRect();
-  let cap = Math.min(Math.max(88, innerHeight - host.bottom - 12), innerHeight * 0.44);
+  const roomBelow = innerHeight - host.bottom - 12;
+  const roomAbove = host.top - 12;
+  const up = roomBelow < 180 && roomAbove > roomBelow;
+  list.classList.toggle('up', up);
+  let cap = up
+    ? Math.min(roomAbove, innerHeight * 0.5)
+    : Math.min(roomBelow, innerHeight * 0.44);
+  cap = Math.max(88, cap);
   list.style.maxHeight = Math.round(cap) + 'px';
-  // one correction pass: whatever the browser's own layout did, the panel's
-  // bottom edge stays inside the viewport and the rest scrolls
-  const spill = list.getBoundingClientRect().bottom - (innerHeight - 8);
+  // one correction pass: whatever the browser's own layout did, the panel
+  // stays inside the viewport and the rest scrolls inside it
+  const spill = up
+    ? 12 - list.getBoundingClientRect().top
+    : list.getBoundingClientRect().bottom - (innerHeight - 8);
   if (spill > 0) {
     cap = Math.max(66, cap - spill);
     list.style.maxHeight = Math.round(cap) + 'px';

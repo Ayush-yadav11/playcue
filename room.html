@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f5fb">
+<meta name="theme-color" content="#0a0a10">
 <title>Songless rooms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,13 +34,13 @@
     content: ""; width: 8px; height: 8px; border-radius: 50%;
     background: var(--muted-2); flex: 0 0 auto;
   }
-  .phase-banner[data-phase="guess"] { border-color: var(--accent-line); background: rgba(91,91,214,0.06); }
+  .phase-banner[data-phase="guess"] { border-color: var(--accent-line); background: var(--accent-dim); }
   .phase-banner[data-phase="guess"] .phase-title { color: var(--accent); }
   .phase-banner[data-phase="guess"] .phase-title::before { background: var(--accent); }
   .phase-banner[data-phase="reveal"] .phase-title::before { background: #e8a33d; }
   .phase-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
-  .timer { height: 6px; background: #dcdbe9; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .timer { height: 6px; background: var(--track); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
   .timer > i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width 0.2s linear; }
 
   .players-row { margin-bottom: 16px; }
