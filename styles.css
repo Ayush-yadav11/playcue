@@ -420,7 +420,9 @@ body[data-screen="game"] #exitRun { display: inline-flex; margin-right: auto; }
 #screen-setup .setup-title { font-size: 30px; }
 #screen-setup .group { margin-bottom: var(--s5, 20px); }
 #screen-setup .group:first-of-type { margin-top: var(--s5, 20px); }
-#screen-setup .artist-list { max-height: 232px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+/* on the setup page the list is one section of a longer page: when it reaches
+   its end the swipe carries on down the page instead of stopping dead */
+#screen-setup .artist-list { max-height: 232px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: auto; }
 #setupActions { display: none; }
 body[data-screen="setup"] #setupActions { display: grid; margin-top: var(--s6); }
 #screen-setup #setupOptsHost .group { margin-bottom: var(--s5, 20px); }
@@ -809,8 +811,12 @@ body[data-screen="game"] .foot { display: none; }
   color: var(--muted);
 }
 
-.sheet-body {
-  margin-top: var(--s4);
+.sheet-body { margin-top: var(--s4); }
+
+/* the scroller belongs to the sheet only: the same block also sits inline on
+   the setup page, where a scroller of its own swallows every swipe meant for
+   the page, leaving it unable to scroll at all */
+.sheet-panel .sheet-body {
   overflow-y: auto;
   scrollbar-width: thin;
   overscroll-behavior: contain;

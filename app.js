@@ -1579,10 +1579,14 @@ function wireSheet() {
   const panel = sheet.querySelector('.sheet-panel');
   const bodyHome = $('optBody').parentElement;
   let lastFocus = null;
+  let home = null;      // where the options block lived before the sheet borrowed it
+  let hideTimer = 0;
 
   const isOpen = () => sheet.classList.contains('open');
 
   function open() {
+    clearTimeout(hideTimer);
+    home = $('optBody').parentElement;
     mountOptions(bodyHome);
     lastFocus = document.activeElement;
     sheet.hidden = false;
@@ -1598,9 +1602,15 @@ function wireSheet() {
     sheet.classList.remove('open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    const done = () => { sheet.hidden = true; };
+    // the block goes back where it came from once the panel is out of sight,
+    // so closing the sheet never leaves the setup page without its options
+    const done = () => {
+      sheet.hidden = true;
+      mountOptions(home || bodyHome);
+      home = null;
+    };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done();
-    else setTimeout(done, 220);
+    else hideTimer = setTimeout(done, 220);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
