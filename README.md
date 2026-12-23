@@ -1,4 +1,4 @@
-# Songless
+# PlayCue
 
 A small browser game: name the song from 0.1 seconds of audio. Widen the clip if you must, because the less you needed, the more the song is worth.
 
