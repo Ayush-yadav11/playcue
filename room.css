@@ -77,7 +77,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .feedback-text:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(143, 143, 248, 0.16);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.10);
 }
 
 .code-input {
@@ -430,7 +430,7 @@ h1 em { color: var(--accent); font-style: normal; }
 .answer input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(143, 143, 248, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
 .results {

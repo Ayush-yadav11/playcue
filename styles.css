@@ -4,38 +4,38 @@
    Tokens first; every surface below reads from them. */
 
 :root {
-  /* night ground, raised slate, ink, one indigo accent */
-  --bg: #0a0a10;
-  --bg-top: #15151f;
-  --bg-bottom: #06060a;
-  --raised: #16161f;
-  --glass: rgba(22, 22, 31, 0.78);
-  --glass-strong: #1b1b26;
-  --text: #f3f3f8;
-  --body: #c3c3d2;
-  --muted: #8f8fa8;
-  --accent: #8f8ff8;
-  --accent-ink: #0b0b12;
-  --accent-tint: rgba(143, 143, 248, 0.14);
-  --accent-line: rgba(143, 143, 248, 0.34);
+  /* night ground, raised slate, white ink, one white accent: no colour at all */
+  --bg: #0a0a0a;
+  --bg-top: #151515;
+  --bg-bottom: #060606;
+  --raised: #161616;
+  --glass: rgba(22, 22, 22, 0.78);
+  --glass-strong: #1b1b1b;
+  --text: #f5f5f5;
+  --body: #c8c8c8;
+  --muted: #8f8f8f;
+  --accent: #ffffff;
+  --accent-ink: #0a0a0a;
+  --accent-tint: rgba(255, 255, 255, 0.12);
+  --accent-line: rgba(255, 255, 255, 0.30);
   --danger: #ff7b72;
   --rim: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --line: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.10);
   --line-soft: rgba(255, 255, 255, 0.055);
-  --shadow: 0 24px 56px rgba(0, 0, 0, 0.62);
-  --card: 0 12px 32px rgba(0, 0, 0, 0.38);
-  --card-lift: 0 18px 44px rgba(0, 0, 0, 0.48);
+  --shadow: 0 24px 56px rgba(0, 0, 0, 0.66);
+  --card: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --card-lift: 0 18px 44px rgba(0, 0, 0, 0.52);
   /* surfaces and states that used to be literal light values */
-  --panel: #16161f;
-  --panel-3: #1b1b26;
-  --muted-2: #8f8fa8;
-  --accent-dim: rgba(143, 143, 248, 0.12);
+  --panel: #161616;
+  --panel-3: #1b1b1b;
+  --muted-2: #8f8f8f;
+  --accent-dim: rgba(255, 255, 255, 0.10);
   --track: #262634;
   --hover: #1e1e2a;
-  --img-bg: #1c1c27;
-  --overlay: rgba(4, 4, 8, 0.66);
-  --glow: 0 12px 28px rgba(143, 143, 248, 0.20);
-  --glow-lift: 0 14px 34px rgba(143, 143, 248, 0.28);
+  --img-bg: #1c1c1c;
+  --overlay: rgba(0, 0, 0, 0.70);
+  --glow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  --glow-lift: 0 12px 32px rgba(0, 0, 0, 0.65);
   --r-sheet: 28px;
   --r-panel: 22px;
   --r-card: 26px;
@@ -48,10 +48,10 @@
   --sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --serif: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* the waveform reads from these, so the canvas is themed by token, not a filter */
-  --wave-lit: #8f8ff8;
+  --wave-lit: #ffffff;
   --wave-dim: #2b2b3a;
-  --wave-edge: rgba(143, 143, 248, 0.36);
-  --wave-head: #f3f3f8;
+  --wave-edge: rgba(255, 255, 255, 0.35);
+  --wave-head: #ffffff;
   --press-in: 85ms;
   --press-out: 180ms;
   --state: 220ms;
@@ -80,9 +80,9 @@ body {
   /* the foot of every screen clears the deploy badge that sits bottom-right */
   padding: calc(var(--s4) + env(safe-area-inset-top)) var(--inset) calc(var(--s6) + 56px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(58% 38% at 12% -4%, rgba(143, 143, 248, 0.13), transparent 62%),
-    radial-gradient(46% 32% at 92% 8%, rgba(143, 143, 248, 0.08), transparent 66%),
-    radial-gradient(70% 46% at 50% 104%, rgba(143, 143, 248, 0.06), transparent 72%),
+    radial-gradient(58% 38% at 12% -4%, rgba(255, 255, 255, 0.07), transparent 62%),
+    radial-gradient(46% 32% at 92% 8%, rgba(255, 255, 255, 0.045), transparent 66%),
+    radial-gradient(70% 46% at 50% 104%, rgba(255, 255, 255, 0.04), transparent 72%),
     linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
   background-attachment: fixed;
 }
@@ -189,7 +189,7 @@ body[data-screen="game"] #scoreLine { display: inline; }
   transition: transform var(--press-out) var(--ease-out), background var(--state) var(--ease-out), border-color var(--state) var(--ease-out);
 }
 
-.icon-btn:hover { background: var(--hover); border-color: var(--accent-line); color: var(--accent); }
+.icon-btn:hover { background: var(--hover); border-color: rgba(255, 255, 255, 0.34); color: var(--accent); }
 .icon-btn:active { transform: scale(0.94); transition-duration: var(--press-in); }
 
 /* ---------- screens ---------- */
@@ -265,7 +265,7 @@ body[data-screen="game"] #scoreLine { display: inline; }
   transition: transform var(--press-out) var(--ease-out), filter var(--state) var(--ease-out), box-shadow var(--state) var(--ease-out);
 }
 
-.primary:hover { filter: brightness(1.07); box-shadow: var(--glow-lift); }
+.primary:hover { filter: brightness(0.96); box-shadow: var(--glow-lift); }
 .primary:active { transform: scale(0.98); transition-duration: var(--press-in); }
 .primary:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
@@ -288,7 +288,7 @@ body[data-screen="game"] #scoreLine { display: inline; }
   transition: transform var(--press-out) var(--ease-out), background var(--state) var(--ease-out), border-color var(--state) var(--ease-out);
 }
 
-.ghost-btn:hover { background: var(--hover); border-color: var(--accent-line); color: var(--accent); }
+.ghost-btn:hover { background: var(--hover); border-color: rgba(255, 255, 255, 0.34); color: var(--accent); }
 .ghost-btn:active { transform: scale(0.98); transition-duration: var(--press-in); }
 .ghost-btn.small { min-height: 44px; font-size: 13.5px; padding: 0 var(--s3); }
 
@@ -301,7 +301,7 @@ body[data-screen="game"] #scoreLine { display: inline; }
 
 /* on a filled button the ring sits off the edge, so it reads as a halo */
 .primary:focus-visible {
-  outline: 2px solid rgba(143, 143, 248, 0.6);
+  outline: 2px solid rgba(255, 255, 255, 0.65);
   outline-offset: 3px;
 }
 
@@ -355,13 +355,13 @@ body[data-screen="game"] #scoreLine { display: inline; }
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 18px 38px rgba(143, 143, 248, 0.24), 0 2px 8px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 2px 8px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   transition: transform var(--press-out) var(--ease-out), filter var(--state) var(--ease-out);
 }
 
 .play .play-icon { font-size: 34px; line-height: 1; transform: translateX(2px); }
-.play:hover { filter: brightness(1.06); }
+.play:hover { filter: brightness(0.96); }
 .play:active { transform: scale(0.96); transition-duration: var(--press-in); }
 .play:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 .play.busy .play-icon { opacity: 0.55; }
@@ -442,7 +442,7 @@ body[data-screen="setup"] #setupActions { display: grid; margin-top: var(--s6); 
     padding: 10px;
     border-radius: 26px;
     border: 1px solid var(--line);
-    background: rgba(20, 20, 29, 0.86);
+    background: rgba(18, 18, 18, 0.88);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
     box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
@@ -633,7 +633,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appe
   white-space: nowrap;
 }
 .results li .a { flex: 0 0 auto; font-size: 12px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
-.results li:hover, .results li.active { background: var(--hover); }
+.results li:hover, .results li.active { background: #232323; }
 
 .feedback {
   margin: var(--s2) 0 0;
@@ -832,7 +832,7 @@ body[data-screen="game"] .foot { display: none; }
   right: 0;
   top: -28px;
   height: 28px;
-  background: linear-gradient(to bottom, rgba(22, 22, 31, 0), var(--raised));
+  background: linear-gradient(to bottom, rgba(22, 22, 22, 0), var(--raised));
   pointer-events: none;
 }
 
@@ -909,7 +909,7 @@ body[data-screen="game"] .foot { display: none; }
 }
 
 .chip-count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
-.chip[aria-pressed="true"] .chip-count { color: rgba(143, 143, 248, 0.8); }
+.chip[aria-pressed="true"] .chip-count { color: rgba(255, 255, 255, 0.7); }
 
 /* import */
 .import-row { display: flex; gap: var(--s2); }
@@ -967,7 +967,7 @@ body[data-screen="game"] .foot { display: none; }
   cursor: pointer;
 }
 
-.artist-list button:hover { background: var(--hover); }
+.artist-list button:hover { background: #1e1e1e; }
 .artist-list button[aria-selected="true"] { color: var(--text); font-weight: 500; }
 .artist-list button[aria-selected="true"] .n { color: var(--accent); }
 .artist-list .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
@@ -1179,4 +1179,47 @@ body[data-screen="game"] #scoreLine { display: inline-block; }
    of anything that asks for less motion */
 @media (prefers-reduced-motion: reduce) {
   #intro { display: none !important; }
+}
+
+/* ---------- the background meteor ----------
+   Two thin streaks, very faint, on long slow paths. They are pure CSS
+   transform/opacity animations, so the compositor carries them and they cost
+   no frames of script. */
+#app { position: relative; z-index: 1; }
+
+.meteors {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.meteor {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 165px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0.85) 100%);
+  filter: blur(0.4px);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: meteor-fall 27s linear infinite;
+}
+
+.meteor.a { left: 96%; animation-duration: 24s; animation-delay: 3s; }
+.meteor.b { left: 78%; height: 120px; animation-duration: 34s; animation-delay: 15s; }
+
+@keyframes meteor-fall {
+  0%   { transform: translate3d(0, -34vh, 0) rotate(24deg); opacity: 0; }
+  4%   { opacity: 0.14; }
+  42%  { opacity: 0.11; }
+  56%  { opacity: 0; }
+  100% { transform: translate3d(-46vw, 128vh, 0) rotate(24deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteors { display: none; }
 }

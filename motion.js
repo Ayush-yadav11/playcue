@@ -198,9 +198,31 @@
   }
 
   ready(function () {
+    try { meteors(); } catch (e) {}
     try { wireScore(); } catch (e) {}
     try { wireReveal(); } catch (e) {}
+    try { wireEnd(); } catch (e) {}
   });
+
+  function calm() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
+  }
+
+  /* two faint streaks on long slow paths, built here so the CSS animations run
+     on the compositor and cost nothing per frame */
+  function meteors() {
+    if (calm() || !document.body) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'meteors';
+    wrap.setAttribute('aria-hidden', 'true');
+    var a = document.createElement('i');
+    a.className = 'meteor a';
+    var b = document.createElement('i');
+    b.className = 'meteor b';
+    wrap.appendChild(a);
+    wrap.appendChild(b);
+    document.body.insertBefore(wrap, document.body.firstChild);
+  }
 
   function wireScore() {
     var total = document.getElementById('total');
@@ -230,13 +252,25 @@
       if (hidden === wasHidden) return;
       wasHidden = hidden;
       if (hidden) return;
-      if ((badge.textContent || '').trim() === 'Named it') burst();
+      if ((badge.textContent || '').trim() === 'Named it') pop(document.getElementById('revealPoints'), 90, 900);
     }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   }
 
-  function burst() {
-    var target = document.getElementById('revealPoints') || document.getElementById('stage-reveal');
-    if (!target) return;
+  function wireEnd() {
+    var end = document.getElementById('screen-end');
+    if (!end || !window.MutationObserver) return;
+    var wasHidden = end.classList.contains('hidden');
+    new MutationObserver(function () {
+      var hidden = end.classList.contains('hidden');
+      if (hidden === wasHidden) return;
+      wasHidden = hidden;
+      if (hidden) return;
+      pop(document.querySelector('.final') || end, 200, 1300);
+    }).observe(end, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function pop(target, count, life) {
+    if (!target || calm()) return;
     var r = target.getBoundingClientRect();
     var W = window.innerWidth, H = window.innerHeight;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -252,19 +286,21 @@
     var ox = r.left + r.width / 2;
     var oy = r.top + r.height / 2;
     var parts = [];
-    for (var i = 0; i < 54; i++) {
-      var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.7;
-      var sp = 2.2 + Math.random() * 4.4;
+    var tone = ['#ffffff', '#ffffff', '#d8d8d8', '#9a9a9a'];
+    for (var i = 0; i < count; i++) {
+      var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.9;
+      var sp = 2.0 + Math.random() * 4.2;
       parts.push({
-        x: ox, y: oy,
+        x: ox + (Math.random() - 0.5) * r.width * 0.6,
+        y: oy + (Math.random() - 0.5) * 8,
         vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 1.2,
-        s: 2 + Math.round(Math.random() * 2),
-        c: i % 3 === 0 ? '#8f8ff8' : '#ffffff'
+        vy: Math.sin(a) * sp - 1.4,
+        s: 3 + Math.round(Math.random() * 3),
+        c: tone[i % tone.length]
       });
     }
     var start = performance.now();
-    var LIFE = 760;
+    var LIFE = life || 900;
     function tick(now) {
       var p = (now - start) / LIFE;
       if (p >= 1) {
@@ -277,7 +313,7 @@
         var q = parts[j];
         q.x += q.vx;
         q.y += q.vy;
-        q.vy += 0.28;
+        q.vy += 0.3;
         q.vx *= 0.995;
         ctx.fillStyle = q.c;
         ctx.fillRect(q.x | 0, q.y | 0, q.s, q.s);
