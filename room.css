@@ -47,7 +47,7 @@
 .phase-title { white-space: nowrap; }
 .phase-sub { font-size: clamp(15px, 4.2vw, 17px); font-weight: 600; text-align: right; }
 .timer { height: 8px; margin-top: 14px; background: var(--rule); }
-.timer i { display: block; width: 0; height: 100%; background: var(--fg); transition: width 200ms linear; }
+.timer i { display: block; width: 0; height: 100%; background: var(--accent); transition: width 200ms linear; }
 
 .invite { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 28px; margin: 36px 0 28px; }
 .code { display: block; font-size: clamp(84px, 22vw, 220px); font-weight: 900; font-stretch: 75%; letter-spacing: 0.02em; line-height: 0.85; margin-top: 10px; }
