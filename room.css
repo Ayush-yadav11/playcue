@@ -27,7 +27,7 @@
   color: inherit;
   font: 700 21px/1.2 var(--sans);
 }
-.clip-settings option { color: var(--ink); background: #fff; }
+.clip-settings option { color: #0a0a0b; background: #f4f4f5; }
 
 .opts { max-width: 520px; margin-top: 48px; }
 .opts summary { width: fit-content; padding: 10px 0; font-weight: 600; cursor: pointer; }
