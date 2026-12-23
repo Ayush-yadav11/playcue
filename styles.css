@@ -10,7 +10,10 @@
   --wave-lit: #f4f4f5;
   --wave-dim: rgba(244, 244, 245, 0.26);
   --wave-edge: #f4f4f5;
-  --wave-head: #f4f4f5;
+  --wave-head: var(--accent);
+  /* one accent, used only where the page says "this one" or "this much" */
+  --accent: #ff6a1f;
+  --accent-ink: #0a0a0b;
   --display: "Anybody", "Arial Black", system-ui, sans-serif;
   --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gutter: max(20px, calc(50vw - 560px));
@@ -159,7 +162,7 @@ button { font: inherit; }
 :is(.primary, .ghost):disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 :where(button, a, input, select, summary, textarea):focus-visible {
-  outline: 3px solid var(--fg);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -287,7 +290,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
   border-bottom: 5px solid transparent;
 }
 .lengths .chip:hover { border-color: var(--rule); }
-.lengths .chip[aria-pressed="true"] { border-color: var(--fg); }
+.lengths .chip[aria-pressed="true"] { border-color: var(--accent); }
 .lengths + .opt-hint { margin-top: 12px; }
 
 /* one-of-many: a plain list, the pick is bold and marked */
@@ -310,7 +313,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .picks .chip::before { position: absolute; left: 0; top: calc(50% - 9px); }
 .picks .chip[aria-pressed="true"] { font-weight: 700; }
 @media (hover: hover) { .picks .chip:hover::before { background: var(--rule); } }
-.picks .chip[aria-pressed="true"]::before { background: var(--fg); }
+.picks .chip[aria-pressed="true"]::before { border-color: var(--accent); background: var(--accent); }
 
 /* any-of-many */
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-left: -14px; }
@@ -324,7 +327,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
   line-height: 26px;
 }
 @media (hover: hover) { .chips .chip:hover { background: var(--wash); } }
-.chips .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
+.chips .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .chip-count { font-size: 14px; }
 
 .import-row { display: flex; align-items: flex-end; gap: 20px; }
@@ -366,14 +369,14 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .artist-list button::before { flex: none; }
 @media (hover: hover) { .artist-list button:hover::before { background: var(--rule); } }
 .artist-list button[aria-selected="true"] { font-weight: 700; }
-.artist-list button[aria-selected="true"]::before { background: var(--fg); }
+.artist-list button[aria-selected="true"]::before { border-color: var(--accent); background: var(--accent); }
 .artist-list button:focus-visible { outline-offset: -3px; }
 .artist-list .n { margin-left: auto; font-size: 15px; color: var(--muted); }
 .artist-empty { padding: 12px 0; color: var(--muted); }
 
 .range { position: relative; height: 44px; }
 .range-track { position: absolute; inset: 20px 0 auto; height: 4px; border-radius: 2px; background: var(--rule); }
-.range-fill { position: absolute; height: 100%; background: var(--fg); }
+.range-fill { position: absolute; height: 100%; background: var(--accent); }
 .range-input {
   position: absolute;
   inset: 0;
@@ -425,7 +428,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
 @media (hover: hover) { .toggle:hover .tog-dot { background: var(--rule); } }
 .toggle[aria-pressed="true"] { font-weight: 700; }
 .toggle[aria-pressed="true"] small { font-weight: 400; }
-.toggle[aria-pressed="true"] .tog-dot { background: var(--fg); }
+.toggle[aria-pressed="true"] .tog-dot { border-color: var(--accent); background: var(--accent); }
 
 /* ---------- the round ---------- */
 .readout {
@@ -464,6 +467,8 @@ body[data-screen="setup"] { padding-bottom: 0; }
   gap: 14px;
   min-width: 190px;
   overflow: hidden;
+  /* the ring from the reference: a thin orange circle standing off the pill */
+  box-shadow: 0 0 0 2px var(--accent);
 }
 /* how far through the clip you are */
 .play::after {
@@ -495,7 +500,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
   cursor: pointer;
 }
 .presets button:hover:not(:disabled), #extend:hover { border-color: var(--rule); }
-.presets button.on, .presets button.on:hover { border-color: var(--fg); }
+.presets button.on, .presets button.on:hover { border-color: var(--accent); color: var(--accent); }
 .presets button.spent { opacity: 0.45; text-decoration: line-through; cursor: default; }
 
 .guess { margin-top: 24px; }
@@ -576,7 +581,7 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .reveal-artist { margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 1.3; }
 .reveal-year { color: var(--muted); }
 .reveal-points { margin-top: 18px; }
-.reveal-points b { margin-right: 4px; font-size: 40px; font-stretch: 100%; }
+.reveal-points b { margin-right: 4px; font-size: 40px; font-stretch: 100%; color: var(--accent); }
 #revealWave #wave { height: clamp(72px, 14vh, 130px); cursor: default; }
 .reveal-wave:empty { display: none; }
 .reveal-actions .ghost { white-space: normal; text-align: left; }
