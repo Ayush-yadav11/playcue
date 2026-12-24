@@ -97,8 +97,6 @@ python3 scripts/build_categories.py                      # tags and the index
 
 Rounds can be built from a Spotify or Apple Music playlist instead of the whole catalogue. Imported playlists live in `playlists/`, one JSON file each, listed in `playlists/index.json`. They show up as a Playlist row in Round options.
 
-There is one in there to start with, `Today's Hits`, so the feature is visible before you import your own. Delete the file and its row in `index.json` if you do not want it.
-
 **From your phone, no laptop:** Actions tab, then "Import a playlist", then Run workflow, then paste the link. It imports the tracks, matches each one to its Apple preview, commits, and the site picks it up about a minute later.
 
 **Locally:**

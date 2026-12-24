@@ -5,25 +5,25 @@
    "slug": "popular",
    "name": "Popular",
    "group": "core",
-   "count": 580
+   "count": 595
   },
   {
    "slug": "classics",
    "name": "Classics",
    "group": "core",
-   "count": 800
+   "count": 808
   },
   {
    "slug": "new-hits",
    "name": "New Hits",
    "group": "core",
-   "count": 97
+   "count": 137
   },
   {
    "slug": "pop",
    "name": "Pop",
    "group": "genre",
-   "count": 326
+   "count": 380
   },
   {
    "slug": "rock",
@@ -83,7 +83,19 @@
    "slug": "bollywood",
    "name": "Bollywood",
    "group": "genre",
-   "count": 890
+   "count": 932
+  },
+  {
+   "slug": "indian-pop",
+   "name": "Indian Pop",
+   "group": "genre",
+   "count": 107
+  },
+  {
+   "slug": "pakistani",
+   "name": "Pakistani",
+   "group": "genre",
+   "count": 59
   },
   {
    "slug": "1950s",
@@ -107,37 +119,43 @@
    "slug": "1980s",
    "name": "1980s",
    "group": "era",
-   "count": 236
+   "count": 239
   },
   {
    "slug": "1990s",
    "name": "1990s",
    "group": "era",
-   "count": 308
+   "count": 312
   },
   {
    "slug": "2000s",
    "name": "2000s",
    "group": "era",
-   "count": 485
+   "count": 496
   },
   {
    "slug": "2010s",
    "name": "2010s",
    "group": "era",
-   "count": 570
+   "count": 655
   },
   {
    "slug": "2020s",
    "name": "2020s",
    "group": "era",
-   "count": 292
+   "count": 450
   },
   {
    "slug": "golden-era",
    "name": "Golden Era",
    "group": "theme",
    "count": 213
+  },
+  {
+   "slug": "anime",
+   "name": "Anime",
+   "group": "theme",
+   "count": 54
   }
  ]
 }

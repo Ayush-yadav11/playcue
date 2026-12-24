@@ -1,0 +1,20 @@
+{
+ "note": "Anime series whose opening themes become the Anime category. Chosen for being widely known rather than for being the most-streamed; the songs themselves come from each series' Wikipedia article, not from this list.",
+ "series": [
+  "Attack on Titan", "Demon Slayer: Kimetsu no Yaiba", "Jujutsu Kaisen", "Naruto",
+  "Naruto Shippuden", "One Piece", "Death Note", "Neon Genesis Evangelion",
+  "Tokyo Ghoul", "Chainsaw Man", "My Hero Academia", "Fullmetal Alchemist: Brotherhood",
+  "Bleach", "Sword Art Online", "Spy x Family", "Oshi no Ko", "Frieren: Beyond Journey's End",
+  "Dandadan", "Solo Leveling", "Haikyu!!", "Hunter x Hunter", "One-Punch Man",
+  "Mob Psycho 100", "Steins;Gate", "Code Geass", "Cowboy Bebop", "Dragon Ball Z",
+  "Dragon Ball Super", "Sailor Moon", "Cardcaptor Sakura", "Ranma 1/2", "Inuyasha",
+  "Fairy Tail", "Black Clover", "Fire Force", "Dr. Stone", "The Promised Neverland",
+  "Violet Evergarden", "Re:Zero", "Konosuba", "Overlord", "Vinland Saga",
+  "Kaguya-sama: Love Is War", "Horimiya", "Your Lie in April", "Anohana",
+  "Toradora!", "Clannad", "Angel Beats!", "Guilty Crown", "Akame ga Kill!",
+  "Blue Lock", "Kaiju No. 8", "Sakamoto Days", "Wind Breaker", "Delicious in Dungeon",
+  "Gintama", "Psycho-Pass", "Erased", "Parasyte", "Made in Abyss", "Kill la Kill",
+  "Gurren Lagann", "Samurai Champloo", "Yu Yu Hakusho", "Rurouni Kenshin",
+  "Trigun", "Slam Dunk", "Detective Conan", "Doraemon", "Crayon Shin-chan"
+ ]
+}

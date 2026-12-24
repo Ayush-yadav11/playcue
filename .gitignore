@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/seed_cache/
+data/anime_cache/
+data/anime_match/
