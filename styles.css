@@ -681,6 +681,10 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .board-score { font: 800 21px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
 .board-row.mine .board-name { text-decoration: underline; text-underline-offset: 4px; }
 .board-empty { padding: 12px 0; font-size: 16px; color: var(--muted); }
+#share { margin: 0 0 8px; }
+#shareNote { margin-bottom: 28px; }
+#shareNote.good { color: var(--fg); }
+#shareNote.bad { color: #b3261e; }
 
 
 /* ---------- options sheet ---------- */
