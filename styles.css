@@ -684,7 +684,15 @@ body[data-screen="setup"] { padding-bottom: 0; }
 #share { margin: 0 0 8px; }
 #shareNote { margin-bottom: 28px; }
 #shareNote.good { color: var(--fg); }
-#shareNote.bad { color: #b3261e; }
+#shareNote a {
+  display: inline-block;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
 
 
 /* ---------- options sheet ---------- */
