@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-ground="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff7d4d">
+<title>PlayCue — leaderboard</title>
+<meta name="description" content="Top scores by pool, decade and genre.">
+<meta property="og:title" content="PlayCue — leaderboard">
+<meta property="og:description" content="Top scores by pool, decade and genre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../styles.css?v=20261224s">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9835;</text></svg>">
+</head>
+<body data-page="leaderboard">
+<main id="app">
+
+  <header class="bar">
+    <a class="brand" href="/">PlayCue</a>
+    <div class="bar-facts">
+      <span id="roundProgress">Best <b id="bestScore">0</b></span>
+    </div>
+  </header>
+  <section id="screen-board" class="screen">
+    <h1 class="shout compact"><span>Top</span> <span>scores</span></h1>
+    <h2 class="label" id="boardTitle">Top scores</h2>
+    <div class="chips board-tabs" id="boardTabs" role="group" aria-label="Boards"></div>
+    <ol class="board-list" id="boardList"></ol>
+    <p class="meta" id="boardNote"></p>
+    <a class="ghost" href="/">Back to the start</a>
+  </section>
+</main>
+<script type="module" src="../app.js?v=20261224s"></script>
+</body>
+</html>
