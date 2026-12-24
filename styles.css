@@ -255,6 +255,11 @@ body[data-screen="setup"] #setupActions {
   pointer-events: none;
 }
 body[data-screen="setup"] { padding-bottom: 0; }
+/* the actions are centred on desktop and stay left on a phone */
+@media (min-width: 900px) {
+  body[data-screen="setup"] #setupActions { justify-content: center; }
+  #skip { display: block; margin: 12px auto 0; }
+}
 
 @media (min-width: 900px) {
   #screen-setup { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding-top: 40px; }
@@ -495,6 +500,27 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .presets button:hover:not(:disabled), #extend:hover { border-color: var(--rule); }
 .presets button.on, .presets button.on:hover { border-color: var(--fg); }
 .presets button.spent { opacity: 0.45; text-decoration: line-through; cursor: default; }
+
+/* +0.25s widens the clip; it is an action, not a fourth length, so it sits
+   behind a divider and carries its own shape */
+.presets-row #extend {
+  position: relative;
+  margin-left: 22px;
+  padding: 0 16px;
+  min-height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 16px;
+}
+.presets-row #extend::before {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--rule);
+}
 
 .guess { margin-top: 24px; }
 .field-wrap { position: relative; }
