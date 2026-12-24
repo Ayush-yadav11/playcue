@@ -23,6 +23,7 @@ const STORE = {
   best: 'songless:best',
   recent: 'songless:recent',
   settings: 'songless:settings',
+  plays: 'songless:plays',
 };
 
 // Scores go to Supabase through two security-definer functions: submit_score
@@ -1123,6 +1124,8 @@ function startRun(record, dealt, opts) {
   if (opts && opts.daily) state.run.daily = opts.daily;
   if (opts && opts.challenge) state.run.challenge = true;
   state.boardKey = 'pool';
+  const statsPanel = $('statsPanel');
+  if (statsPanel) statsPanel.classList.add('hidden');
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
   document.body.dataset.screen = 'game';
@@ -1553,6 +1556,7 @@ function endRun() {
     list.appendChild(li);
   });
 
+  recordPlays();
   renderDuel();
   setupBoard();
 }
@@ -1816,6 +1820,119 @@ const renderDuel = () => {
   if (mine === theirs) line.textContent = 'Dead level.';
   else if (mine > theirs) line.textContent = 'You take it by ' + fmt(gap) + '.';
   else line.textContent = (ch.name || 'They') + ' takes it by ' + fmt(gap) + '.';
+};
+
+// ---------- stats ------------------------------------------------------------
+// Kept on the device, not on the server: it is the player's own record of what
+// they have named, and it costs nobody a request. One entry per song played.
+const STATS_SONGS_SHOWN = 8;
+const STATS_MIN_ATTEMPTS = 5;
+
+const recordPlays = () => {
+  if (!state.run || !state.run.results.length) return;
+  let log = loadJSON(STORE.plays, []);
+  if (!Array.isArray(log)) log = [];
+  const when = Date.now();
+  for (const row of state.run.results) {
+    const song = row.song || {};
+    log.push({ id: song.id, title: song.title, d: eraOf(song), ok: !!row.correct, t: when });
+  }
+  if (log.length > 600) log = log.slice(log.length - 600);
+  saveJSON(STORE.plays, log);
+};
+
+const computeStats = () => {
+  let log = loadJSON(STORE.plays, []);
+  if (!Array.isArray(log)) log = [];
+  const named = new Map();
+  const byDecade = new Map();
+  let streak = 0;
+  let best = 0;
+  for (const play of log) {
+    if (play.ok) {
+      streak += 1;
+      if (streak > best) best = streak;
+      if (play.id != null) named.set(String(play.id), play.title || '');
+    } else {
+      streak = 0;
+    }
+    if (play.d) {
+      const row = byDecade.get(play.d) || { ok: 0, n: 0 };
+      row.n += 1;
+      if (play.ok) row.ok += 1;
+      byDecade.set(play.d, row);
+    }
+  }
+  const decades = [...byDecade.entries()]
+    .filter(([, row]) => row.n >= STATS_MIN_ATTEMPTS)
+    .map(([key, row]) => ({ key, rate: row.ok / row.n, n: row.n }))
+    .sort((a, b) => a.rate - b.rate);
+  const played = [...named.keys()].reverse().map((id) => named.get(id));
+  return { named: played, best, worst: decades[0] || null, plays: log.length };
+};
+
+const renderStats = () => {
+  const panel = $('statsPanel');
+  if (!panel) return;
+  const st = computeStats();
+  const nailed = $('statsNailed');
+  const list = $('statsSongs');
+  const streak = $('statsStreak');
+  const decade = $('statsDecade');
+  const note = $('statsNote');
+  if (!st.plays) {
+    if (nailed) nailed.textContent = 'No runs recorded yet.';
+    if (list) list.innerHTML = '';
+    if (streak) streak.textContent = '';
+    if (decade) decade.textContent = '';
+    if (note) note.textContent = 'Finish a run and this fills in.';
+    return;
+  }
+  if (note) note.textContent = '';
+  if (nailed) {
+    nailed.innerHTML = '';
+    const b = document.createElement('b');
+    b.textContent = String(st.named.length);
+    nailed.append(b, document.createTextNode(st.named.length === 1 ? ' song named.' : ' songs named.'));
+  }
+  if (list) {
+    list.innerHTML = '';
+    st.named.slice(0, STATS_SONGS_SHOWN).forEach((title) => {
+      const li = document.createElement('li');
+      li.textContent = title || 'A song';
+      list.appendChild(li);
+    });
+  }
+  if (streak) {
+    streak.innerHTML = '';
+    const b = document.createElement('b');
+    b.textContent = String(st.best);
+    streak.append(document.createTextNode('Best streak: '), b, document.createTextNode(st.best === 1 ? ' song in a row.' : ' songs in a row.'));
+  }
+  if (decade) {
+    decade.innerHTML = '';
+    const b = document.createElement('b');
+    if (st.worst) {
+      const row = BOARD_ERAS.find(([k]) => k === st.worst.key);
+      b.textContent = 'the ' + (row ? row[1] : st.worst.key + 's');
+      decade.append(document.createTextNode('Worst decade: '), b,
+        document.createTextNode(' - ' + Math.round(st.worst.rate * 100) + '% named of ' + st.worst.n + '.'));
+    } else {
+      b.textContent = 'not yet';
+      decade.append(document.createTextNode('Worst decade: '), b,
+        document.createTextNode(' - play a few more songs and it will show.'));
+    }
+  }
+};
+
+const toggleStats = () => {
+  const panel = $('statsPanel');
+  const btn = $('stats');
+  if (!panel || !btn) return;
+  const open = panel.classList.contains('hidden');
+  panel.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) renderStats();
 };
 
 // ---------- boards -----------------------------------------------------------
@@ -2201,6 +2318,8 @@ function wire() {
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
+  const statsBtn = $('stats');
+  if (statsBtn) statsBtn.addEventListener('click', toggleStats);
   const challengeBtn = $('challenge');
   if (challengeBtn) challengeBtn.addEventListener('click', startChallenge);
   const dailyBtn = $('daily');

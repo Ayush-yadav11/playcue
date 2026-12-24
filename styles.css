@@ -723,6 +723,16 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .duel-score { font: 700 26px/1 var(--display, var(--sans)); }
 .duel #duelLine { margin-top: 12px; }
 
+/* your stats: three answers, folded away unless asked for */
+.stats { margin: 8px 0 28px; }
+.stats.hidden { display: none; }
+.stats .label { margin-bottom: 10px; }
+.stats-line { margin: 0 0 10px; font: 400 17px/1.4 var(--sans); }
+.stats-line b { font-weight: 700; }
+.stats-songs { margin: 0 0 14px; padding: 0; list-style: none; }
+.stats-songs li { padding: 6px 0; border-bottom: 1px solid rgba(23, 17, 43, 0.15); font: 400 16px/1.3 var(--sans); }
+.stats-songs li:last-child { border-bottom: 0; }
+
 .board-tabs { margin: 10px 0 14px; }
 .board-tabs .chip { font-size: 15px; }
 
