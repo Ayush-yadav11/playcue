@@ -255,9 +255,8 @@ body[data-screen="setup"] #setupActions {
   pointer-events: none;
 }
 body[data-screen="setup"] { padding-bottom: 0; }
-/* the actions are centred on desktop and stay left on a phone */
+/* Skip this song sits under the guess field, centred on desktop, left on a phone */
 @media (min-width: 900px) {
-  body[data-screen="setup"] #setupActions { justify-content: center; }
   #skip { display: block; margin: 12px auto 0; }
 }
 
