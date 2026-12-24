@@ -2168,7 +2168,7 @@ const loadBoard = async (mineKey) => {
   try {
     const rows = await boardCall('leaderboard', { p_pool: poolNow(), p_limit: BOARD.limit });
     const list = Array.isArray(rows) ? rows : [];
-    renderBoard(list, mineKey);
+    renderBoard(list, mineKey, boardHeading('pool'));
     return list;
   } catch (_) {
     const list = $('boardList');
