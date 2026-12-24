@@ -187,6 +187,15 @@
     </section>
     <button id="share" class="ghost" type="button">Share this board</button>
     <p class="meta" id="shareNote"></p>
+    <button id="stats" class="ghost" type="button" aria-expanded="false" aria-controls="statsPanel">Your stats</button>
+    <section class="stats hidden" id="statsPanel" aria-labelledby="statsTitle">
+      <h2 class="label" id="statsTitle">Your record</h2>
+      <p class="stats-line" id="statsNailed"></p>
+      <ol class="stats-songs" id="statsSongs"></ol>
+      <p class="stats-line" id="statsStreak"></p>
+      <p class="stats-line" id="statsDecade"></p>
+      <p class="meta" id="statsNote"></p>
+    </section>
     <button id="again" class="primary" type="button">Play another run</button>
   </section>
 
