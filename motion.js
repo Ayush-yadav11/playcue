@@ -1,9 +1,10 @@
 /* Motion for PlayCue.
 
    1. The loader, on every refresh: a ball of square pixels breaks apart and the
-      pixels gather into a lotus, then the site opens underneath. It draws on its
-      own canvas over the page, takes no taps, is capped at about two seconds
-      with a hard timeout, and is skipped entirely under reduced motion.
+      pixels are drawn into a lotus, petals opening in order from the middle out
+      around a bright core, held open for a beat, then the site opens underneath.
+      It draws on its own canvas over the page, takes no taps, is capped at two
+      seconds with a hard timeout, and is skipped under reduced motion.
 
    2. The small gamified beats: a pixel burst when a song is named, a red shake
       when a guess is wrong, a score that ticks up in place. All of it moves
@@ -16,7 +17,7 @@
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
   /* the whole sequence, and the hard stop after it */
-  var LOADER_MS = 1900;
+  var LOADER_MS = 1960;
   var LOADER_HARD_MS = 2000;
 
   if (!reduce) {
@@ -48,22 +49,30 @@
       clearTimeout(stop);
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
-      host.style.transition = 'opacity 220ms ease';
+      host.style.transition = 'opacity 200ms ease';
       host.style.opacity = '0';
       setTimeout(function () {
         if (host.parentNode) host.parentNode.removeChild(host);
         document.dispatchEvent(new CustomEvent('playcue:loader-done'));
-      }, 240);
+      }, 220);
     }
 
     var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, R = 90, LOT = 120;
     var N = 0;
-    var ball = null;    // x, y on the ball
-    var burst = null;   // where each pixel flies when the ball lets go
-    var lotus = null;   // where each pixel settles
-    var dust = null;    // where it starts
+    var ball = null;     // x, y on the ball
+    var burst = null;    // where a pixel flies when the ball lets go
+    var dust = null;     // where it starts
     var pxSize = null;
-    var tone = null;    // 1 = orange
+    var petal = null;    // which petal a pixel belongs to, -1 for the core
+    var along = null;    // 0 at the base of the petal, 1 at its point
+    var across = null;   // -1 to 1 across the petal
+    var bright = null;   // edge pixels read brighter than the inside
+    var tone = null;     // 1 = orange
+
+    var PETALS = 7;
+    var COS = [];
+    var SIN = [];
+    var SPREAD = 0.27;   // radians between petals
 
     function build() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -75,21 +84,26 @@
       cx = W / 2;
       cy = H / 2;
       R = Math.min(W, H) * 0.15;
-      LOT = Math.min(W, H) * 0.34;
+      LOT = Math.min(W, H) * 0.30;
 
-      N = W < 480 ? 900 : 1200;
+      N = W < 480 ? 980 : 1300;
       ball = new Float32Array(N * 2);
       burst = new Float32Array(N * 2);
-      lotus = new Float32Array(N * 2);
       dust = new Float32Array(N * 2);
       pxSize = new Float32Array(N);
+      petal = new Int8Array(N);
+      along = new Float32Array(N);
+      across = new Float32Array(N);
+      bright = new Float32Array(N);
       tone = new Uint8Array(N);
 
-      var petals = 7;
-      var petalLen = LOT * 1.12;
-      var petalWide = LOT * 0.46;
-      var baseY = cy + LOT * 0.34;
+      for (var p = 0; p < PETALS; p++) {
+        var a = (p - (PETALS - 1) / 2) * SPREAD;
+        COS[p] = Math.cos(a);
+        SIN[p] = Math.sin(a);
+      }
 
+      var coreN = Math.round(N * 0.11);
       for (var i = 0; i < N; i++) {
         var o = i * 2;
 
@@ -102,36 +116,46 @@
         ball[o + 1] = y * rf;
 
         /* the dust it starts as, well outside the ball */
-        var a = Math.random() * Math.PI * 2;
+        var a2 = Math.random() * Math.PI * 2;
         var rad = (0.9 + Math.random() * 1.5) * R * 1.8;
-        dust[o] = cx + Math.cos(a) * rad * 1.25;
-        dust[o + 1] = cy + Math.sin(a) * rad * 0.75;
+        dust[o] = cx + Math.cos(a2) * rad * 1.25;
+        dust[o + 1] = cy + Math.sin(a2) * rad * 0.75;
 
-        /* the burst: out and a little up, then it is caught by the lotus */
+        /* the burst: out and up, then it is caught by a petal */
         var b = -Math.PI / 2 + (Math.random() - 0.5) * 2.4;
         var sp = R * (0.5 + Math.random() * 0.85);
         burst[o] = cx + ball[o] * R + Math.cos(b) * sp;
         burst[o + 1] = cy + ball[o + 1] * R + Math.sin(b) * sp;
 
-        /* the lotus: seven petals fanning up out of one base, and a core */
-        if (i % 9 === 0) {
-          var ca = Math.random() * Math.PI * 2;
-          var cr = Math.sqrt(Math.random()) * LOT * 0.13;
-          lotus[o] = cx + Math.cos(ca) * cr;
-          lotus[o + 1] = baseY - LOT * 0.06 + Math.sin(ca) * cr * 0.55;
-        } else {
-          var p = i % petals;
-          var t = ((i * 2654435761) % 1000) / 1000;
-          var ang = (p - (petals - 1) / 2) * 0.32;
-          var lx = Math.sin(Math.PI * t) * petalWide * (1 - 0.28 * t) * (Math.random() * 0.5 + 0.75);
-          var ly = -t * petalLen * (0.74 + 0.26 * Math.cos(ang));
-          var ca2 = Math.cos(ang), sa2 = Math.sin(ang);
-          lotus[o] = cx + lx * ca2 - ly * sa2;
-          lotus[o + 1] = baseY + lx * sa2 + ly * ca2;
-        }
+        pxSize[i] = 1.6 + Math.random() * 1.8;
+        tone[i] = i % 13 === 0 ? 1 : 0;
 
-        pxSize[i] = 1.6 + Math.random() * 1.9;
-        tone[i] = i % 11 === 0 ? 1 : 0;
+        if (i < coreN) {
+          /* the bright heart of the flower */
+          petal[i] = -1;
+          var ca = Math.random() * Math.PI * 2;
+          var cr = Math.sqrt(Math.random());
+          along[i] = Math.cos(ca) * cr;
+          across[i] = Math.sin(ca) * cr;
+          bright[i] = 1;
+        } else {
+          /* a petal: a pointed leaf, filled, with a brighter edge */
+          var pi = (i - coreN) % PETALS;
+          petal[i] = pi;
+          var t = ((i * 2654435761) % 1000) / 1000;
+          var pick = ((i * 7919) % 100) / 100;
+          if (pick < 0.55) {
+            /* the outline: what makes a petal a petal rather than a spray */
+            along[i] = t;
+            across[i] = (i & 1) ? 1 : -1;
+            bright[i] = 1;
+          } else {
+            /* the inside, dim enough that the outline wins */
+            along[i] = t;
+            across[i] = (Math.random() * 2 - 1) * 0.92;
+            bright[i] = 0.34 + 0.20 * (1 - Math.abs(across[i]));
+          }
+        }
       }
     }
 
@@ -139,14 +163,18 @@
     resize();
     window.addEventListener('resize', resize);
 
-    var T_GATHER = 380;
-    var T_HOLD = 560;
-    var T_BREAK = 830;
-    var T_LOTUS = 1500;
-    var T_FADE = 1700;
+    /* the beats, in milliseconds */
+    var T_GATHER = 380;   // dust into the ball
+    var T_HOLD = 540;     // the ball breathes
+    var T_BREAK = 760;    // it lets go
+    var T_OPEN = 780;     // the petals begin, centre first
+    var OPEN_STEP = 62;   // each pair of petals starts this much later
+    var OPEN_TRAVEL = 430;
+    var T_FADE = 1800;    // the open flower is held until here
+    var PETAL_LEN = 0.0;
 
-    var SIN = new Float32Array(256);
-    for (var q = 0; q < 256; q++) SIN[q] = Math.sin((q / 256) * Math.PI * 2);
+    var SIN256 = new Float32Array(256);
+    for (var q = 0; q < 256; q++) SIN256[q] = Math.sin((q / 256) * Math.PI * 2);
 
     function ease(x) { return 1 - Math.pow(1 - x, 3); }
     function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -166,7 +194,7 @@
 
       if (t >= T_FADE && !faded) {
         faded = true;
-        host.style.transition = 'opacity 240ms ease';
+        host.style.transition = 'opacity 200ms ease';
         host.style.opacity = '0.001';
       }
 
@@ -175,39 +203,64 @@
 
       var g = ease(clamp(t / T_GATHER));
       var brk = ease(clamp((t - T_HOLD) / (T_BREAK - T_HOLD)));
-      var lot = clamp((t - T_BREAK) / (T_LOTUS - T_BREAK));
       var ti = (t * 0.9) | 0;
+      var baseY = cy + LOT * 0.40;
+      var petalLen = LOT * 1.22;
+      var petalWide = LOT * 0.21;
+
+      /* the heart of the flower, drawn under the pixels so they read as
+         sitting in light */
+      if (t > T_OPEN) {
+        var glowIn = clamp((t - T_OPEN) / OPEN_TRAVEL);
+        var gl = ctx.createRadialGradient(cx, baseY - LOT * 0.06, 0, cx, baseY - LOT * 0.06, LOT * 0.30);
+        gl.addColorStop(0, 'rgba(255,255,255,' + (0.22 * glowIn).toFixed(3) + ')');
+        gl.addColorStop(0.5, 'rgba(255,255,255,' + (0.06 * glowIn).toFixed(3) + ')');
+        gl.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gl;
+        ctx.fillRect(cx - LOT * 0.3, baseY - LOT * 0.36, LOT * 0.6, LOT * 0.6);
+      }
 
       /* five brightness steps per colour: a few fillStyle changes a frame
          instead of one per pixel */
       var buckets = [[], [], [], [], [], [], [], [], [], []];
+
       for (var i = 0; i < N; i++) {
         var o = i * 2;
-        var px, py;
+        var px, py, op = 1;
 
         if (t < T_BREAK) {
           /* dust gathers into the ball, which then ripples */
-          var ripple = 1 + 0.045 * SIN[(i + ti) & 255] * (1 - g * 0.4);
+          var ripple = 1 + 0.045 * SIN256[(i + ti) & 255] * (1 - g * 0.4);
           px = lerp(dust[o], cx + ball[o] * R * ripple, g);
           py = lerp(dust[o + 1], cy + ball[o + 1] * R * ripple, g);
-        } else if (t < T_LOTUS) {
-          /* the ball lets go, then the pixels are pulled into the flower */
-          var st = clamp(lot * 1.35 - ((i % 97) / 97) * 0.35);
-          var e = ease(st);
-          var bx2 = lerp(cx + ball[o] * R, burst[o], brk);
-          var by2 = lerp(cy + ball[o + 1] * R, burst[o + 1], brk);
-          px = lerp(bx2, lotus[o], e);
-          py = lerp(by2, lotus[o + 1], e);
         } else {
-          /* the lotus, breathing once before it goes */
-          var breathe = 1 + 0.02 * Math.sin((t - T_LOTUS) / 220);
-          px = cx + (lotus[o] - cx) * breathe;
-          py = cy + (lotus[o + 1] - cy) * breathe;
+          var p = petal[i];
+          var tx, ty;
+          if (p < 0) {
+            /* the core */
+            op = ease(clamp((t - T_OPEN) / OPEN_TRAVEL));
+            tx = cx + along[i] * LOT * 0.15;
+            ty = baseY - LOT * 0.06 + across[i] * LOT * 0.10;
+          } else {
+            /* the petals open in order, the middle pair first */
+            op = ease(clamp((t - (T_OPEN + Math.abs(p - (PETALS - 1) / 2) * OPEN_STEP)) / OPEN_TRAVEL));
+            var tt = along[i];
+            var width = Math.sin(Math.PI * Math.pow(tt, 0.8));
+            var lx = across[i] * width * petalWide;
+            var ly = -tt * petalLen;
+            var scale = 0.30 + 0.70 * op;
+            tx = cx + (lx * COS[p] - ly * SIN[p]) * scale;
+            ty = baseY + (lx * SIN[p] + ly * COS[p]) * scale;
+          }
+          var bx = lerp(cx + ball[o] * R, burst[o], brk);
+          var by = lerp(cy + ball[o + 1] * R, burst[o + 1], brk);
+          px = lerp(bx, tx, op);
+          py = lerp(by, ty, op);
         }
 
-        var alpha = 1;
-        if (t < T_GATHER) alpha = 0.25 + 0.75 * g;
-        if (t > T_LOTUS) alpha = clamp(1 - (t - T_LOTUS) / (LOADER_MS - T_LOTUS));
+        var alpha = bright[i] * op;
+        if (t < T_GATHER) alpha *= 0.25 + 0.75 * g;
+        if (t > T_FADE) alpha *= clamp(1 - (t - T_FADE) / (LOADER_MS - T_FADE));
 
         var bk = (alpha * 5) | 0;
         if (bk > 4) bk = 4;
@@ -218,8 +271,8 @@
       for (var k = 0; k < 10; k++) {
         var arr = buckets[k];
         if (!arr.length) continue;
-        var a2 = (((k >> 1) + 1) / 5).toFixed(2);
-        ctx.fillStyle = (k & 1) ? 'rgba(255,106,31,' + a2 + ')' : 'rgba(244,244,245,' + a2 + ')';
+        var a3 = (((k >> 1) + 1) / 5).toFixed(2);
+        ctx.fillStyle = (k & 1) ? 'rgba(255,106,31,' + a3 + ')' : 'rgba(244,244,245,' + a3 + ')';
         for (var j = 0; j < arr.length; j += 3) {
           var s2 = arr[j + 2];
           ctx.fillRect(arr[j], arr[j + 1], s2, s2);
