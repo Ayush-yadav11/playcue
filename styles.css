@@ -197,7 +197,7 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; disp
   letter-spacing: -0.02em;
 }
 .shout span { display: block; animation: widen 900ms var(--ease) backwards; }
-.shout span:nth-child(1) { font-stretch: 50%; font-weight: 800; }
+.shout span:nth-child(1) { font-stretch: 85%; font-weight: 800; }
 .shout span:nth-child(2) { font-stretch: 100%; }
 .shout span:nth-child(3) { font-stretch: 150%; }
 @keyframes widen { from { font-stretch: 50%; } }
