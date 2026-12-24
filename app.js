@@ -279,6 +279,12 @@ async function boot() {
   wire();
 
   if (PAGE === 'home') {
+    // a challenge link shared before the split pointed at the home page; send it
+    // to the round page, which is where a challenge plays now
+    if (new URLSearchParams(location.search).get('ch')) {
+      location.replace('/play/' + location.search);
+      return;
+    }
     renderPayTable();
     wireOptions();
     loadImported();
@@ -1010,7 +1016,8 @@ async function refreshPool() {
   if (state.filters.explicitOk === false) parts.push('Clean only');
   if (state.filters.genres.length) parts.push(state.filters.genres.map((g) => GENRE_LABELS[g] || g).join(', '));
   if (state.filters.cats.length) parts.push(state.filters.cats.map(catName).join(' + '));
-  $('optSummary').textContent = parts.join(' · ') || 'everything';
+  const summaryEl = $('optSummary');
+  if (summaryEl) summaryEl.textContent = parts.join(' · ') || 'everything';
 
   const eraCount = $('eraCount');
   if (eraCount) eraCount.textContent = fmt(state.pool.length) + ' songs';
@@ -1036,6 +1043,7 @@ async function refreshPool() {
   const enough = state.pool.length >= 2;
   const startBtn = $('start');
   if (startBtn) startBtn.disabled = !enough;
+  const where = state.playlist === ALL_POOL ? 'every pool' : list ? poolLabel(list) : 'the English catalogue';
   const info = $('poolInfo');
   if (info) info.textContent = enough
     ? fmt(state.pool.length) + ' songs in ' + where + (state.pool.length < CONFIG.songsPerRun ? ', a short run of ' + state.pool.length : '')
