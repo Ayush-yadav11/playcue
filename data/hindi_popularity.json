@@ -1,0 +1,6854 @@
+{
+ "source": "deezer search rank",
+ "songs": {
+  "it1281741002": {
+   "rank": 100000,
+   "title": "Suhani Raat Dhal Chuki",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2643305412,
+   "popularity": 100,
+   "decade": 1940
+  },
+  "it1355023514": {
+   "rank": 100000,
+   "title": "Chandni O Meri Chandni (From \"Chandni\") (Trap Mix)",
+   "artist": "Sridevi",
+   "id": 2330841545,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1693442273": {
+   "rank": 100000,
+   "title": "Lagi Aaj Sawan Ki (Phonk)",
+   "artist": "Suresh Wadkar",
+   "id": 3732272812,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1693442420": {
+   "rank": 100000,
+   "title": "Mere Hathon Men Nau Nau Churiyan (Remix)",
+   "artist": "Lata Mangeshkar",
+   "id": 2144983907,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1355020797": {
+   "rank": 30734,
+   "title": "Tere Mere Honthon Pe Mitwa (From \"Chandni\")",
+   "artist": "Lata Mangeshkar",
+   "id": 468610982,
+   "popularity": 16,
+   "decade": 1980
+  },
+  "it1352509550": {
+   "rank": 100000,
+   "title": "O Baby Dont Break My Heart (LoFi Flip)",
+   "artist": "Abhijeet",
+   "id": 3631231672,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1344811829": {
+   "rank": 154840,
+   "title": "Kisi Ki Muskurahaton Se",
+   "artist": "Mukesh",
+   "id": 457896602,
+   "popularity": 98,
+   "decade": 1950
+  },
+  "it1328242636": {
+   "rank": 100000,
+   "title": "Yeh Mera Diwanapan Hai (Lofi)",
+   "artist": "Mukesh",
+   "id": 3651179992,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1338727670": {
+   "rank": 100000,
+   "title": "Aaja Tujhko Pukare Mera Pyar (Lofi)",
+   "artist": "Mohammed Rafi",
+   "id": 3366733201,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1504244238": {
+   "rank": null
+  },
+  "it1790873690": {
+   "rank": 13211,
+   "title": "Ab Kya Misaal Doon Main (from \"Aarti\") (Original)",
+   "artist": "Mohd. Rafi",
+   "id": 3188236811,
+   "popularity": 5,
+   "decade": 1960
+  },
+  "it1377312967": {
+   "rank": 100000,
+   "title": "Chaudhvin Ka Chand Ho (LoFi)",
+   "artist": "Mohammed Rafi",
+   "id": 3397189511,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1281740157": {
+   "rank": 71218,
+   "title": "Tum Mujhe Yun Bhula Na Paoge",
+   "artist": "Mohammed Rafi",
+   "id": 2216247077,
+   "popularity": 25,
+   "decade": 1970
+  },
+  "it1282278015": {
+   "rank": 25438,
+   "title": "Tumsa Nahin Dekha (From \"Tumsa Nahin Dekha\")",
+   "artist": "Mohammed Rafi",
+   "id": 468608112,
+   "popularity": 15,
+   "decade": 1950
+  },
+  "it1344822518": {
+   "rank": 26727,
+   "title": "Maar Gayo Re",
+   "artist": "Shamshad Begum",
+   "id": 457895752,
+   "popularity": 60,
+   "decade": 1940
+  },
+  "it1344822513": {
+   "rank": 25756,
+   "title": "Najariya Mein Aai Ho",
+   "artist": "Lalita Dewoolkar",
+   "id": 457895722,
+   "popularity": 40,
+   "decade": 1940
+  },
+  "it1344822506": {
+   "rank": 31315,
+   "title": "O Gori O Chhori (From ''Nadiya Ke Paar'')",
+   "artist": "Lata Mangeshkar",
+   "id": 115366664,
+   "popularity": 80,
+   "decade": 1940
+  },
+  "it1327763766": {
+   "rank": 104733,
+   "title": "Aap Ki Nazron Ne Samjha",
+   "artist": "Lata Mangeshkar",
+   "id": 425336902,
+   "popularity": 89,
+   "decade": 1960
+  },
+  "it1340757121": {
+   "rank": 32899,
+   "title": "Dil Tadap Tadap Ke Kah Raha",
+   "artist": "Mukesh",
+   "id": 452687022,
+   "popularity": 24,
+   "decade": 1950
+  },
+  "it1338720230": {
+   "rank": 100000,
+   "title": "Ek Pardesi Mera Dil Le Gaya",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2625457132,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1340757116": {
+   "rank": 34455,
+   "title": "Ghadi Ghadi Mera Dil Dhadke",
+   "artist": "Lata Mangeshkar",
+   "id": 452687002,
+   "popularity": 26,
+   "decade": 1950
+  },
+  "it1791905190": {
+   "rank": null
+  },
+  "it1338741073": {
+   "rank": 213773,
+   "title": "Lag Ja Gale Se Phir",
+   "artist": "Lata Mangeshkar",
+   "id": 452269472,
+   "popularity": 100,
+   "decade": 1960
+  },
+  "it1282269355": {
+   "rank": 7394,
+   "title": "Lelo Lelo Gubbare",
+   "artist": "C. Ramchandra",
+   "id": 405806742,
+   "popularity": 2,
+   "decade": 1950
+  },
+  "it1338708561": {
+   "rank": 18169,
+   "title": "Mere Piya Gaye Rangoon",
+   "artist": "Shamshad Begum",
+   "id": 451792442,
+   "popularity": 20,
+   "decade": 1940
+  },
+  "it1338708572": {
+   "rank": 7299,
+   "title": "O Dilwale Dil Ka Lagana (From ''Patanga'')",
+   "artist": "Shamshad Begum",
+   "id": 112510906,
+   "popularity": 0,
+   "decade": 1940
+  },
+  "it1327741638": {
+   "rank": 26419,
+   "title": "O Mere Sanam",
+   "artist": "Lata Mangeshkar",
+   "id": 3131237671,
+   "popularity": 21,
+   "decade": 1960
+  },
+  "it1791905195": {
+   "rank": 13774,
+   "title": "O Mere Sanam Do Jism Magar (From \"Sangam\")",
+   "artist": "Lata Mangeshkar",
+   "id": 3197330901,
+   "popularity": 6,
+   "decade": 1960
+  },
+  "it1338699478": {
+   "rank": 11534,
+   "title": "Re Mama Re Mama Re",
+   "artist": "Mohammed Rafi",
+   "id": 452277792,
+   "popularity": 1,
+   "decade": 1970
+  },
+  "it1328970231": {
+   "rank": 100000,
+   "title": "Itna Na Mujhse Tu Pyar Badha (Trap Mix)",
+   "artist": "Lata Mangeshkar",
+   "id": 4104513611,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1338720212": {
+   "rank": 22261,
+   "title": "Bholi Surat Dil Ke Khote",
+   "artist": "Lata Mangeshkar",
+   "id": 2433724215,
+   "popularity": 9,
+   "decade": 1950
+  },
+  "it1338719679": {
+   "rank": 100000,
+   "title": "Dheere Se Aaja Ri Ankhiyan Mein",
+   "artist": "C. Ramchandra",
+   "id": 2433724265,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1410210294": {
+   "rank": 384,
+   "title": "Kitna Haseen Hain Mausam",
+   "artist": "Lata Mangeshkar",
+   "id": 526097012,
+   "popularity": 0,
+   "decade": 1950
+  },
+  "it1338719280": {
+   "rank": 54375,
+   "title": "Qismat Ki Hawa Kabhi Naram",
+   "artist": "C. Ramchandra",
+   "id": 451794442,
+   "popularity": 33,
+   "decade": 1950
+  },
+  "it1338719669": {
+   "rank": 100000,
+   "title": "Sham Dhale Khidki Tale",
+   "artist": "Lata Mangeshkar",
+   "id": 2433724235,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1338719672": {
+   "rank": 100000,
+   "title": "Shola Jo Bhadke",
+   "artist": "Lata Mangeshkar",
+   "id": 4082346761,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1328745569": {
+   "rank": 100000,
+   "title": "Dil Ke Jharokhe Mein (LoFi Flip)",
+   "artist": "Mohammed Rafi",
+   "id": 2950272511,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1327741634": {
+   "rank": 100000,
+   "title": "Yeh Mera Prem Patra (Lofi)",
+   "artist": "Mohammed Rafi",
+   "id": 3418755741,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1328738574": {
+   "rank": 25132,
+   "title": "Zameen se humen aasman par (From \"Adalat'')",
+   "artist": "Asha Bhosle",
+   "id": 101584528,
+   "popularity": 13,
+   "decade": 1950
+  },
+  "it1327741631": {
+   "rank": 67394,
+   "title": "Bol Radha Bol, Pt. 1",
+   "artist": "Mukesh",
+   "id": 428604402,
+   "popularity": 37,
+   "decade": 1950
+  },
+  "it1327741633": {
+   "rank": 71807,
+   "title": "Dost Dost Na Raha Pyar Pyar Na Raha",
+   "artist": "Mukesh",
+   "id": 3131237631,
+   "popularity": 39,
+   "decade": 1950
+  },
+  "it1327741639": {
+   "rank": 100000,
+   "title": "Har Dil Jo Pyar Karega (Remix)",
+   "artist": "Lata Mangeshkar",
+   "id": 3392040581,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1327741179": {
+   "rank": 32838,
+   "title": "O Mehbooba",
+   "artist": "Mukesh",
+   "id": 428604392,
+   "popularity": 22,
+   "decade": 1950
+  },
+  "it1327761711": {
+   "rank": 100000,
+   "title": "Aa Chal Ke Tujhe (Lofi Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2926802811,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1366584370": {
+   "rank": 118559,
+   "title": "Abhi Na Jao Chhod Kar (feat. Asha Bhosle)",
+   "artist": "Mohammad Rafi",
+   "id": 15947836,
+   "popularity": 96,
+   "decade": 1950
+  },
+  "it1497081638": {
+   "rank": 26573,
+   "title": "Chanda Mama Door Ke",
+   "artist": "Asha Bhosle",
+   "id": 864174572,
+   "popularity": 19,
+   "decade": 1950
+  },
+  "it1368273774": {
+   "rank": 31219,
+   "title": "Ichak Dana Beechak Dana (1955 Shree 420)",
+   "artist": "Lata Mangeshkar",
+   "id": 68778697,
+   "popularity": 20,
+   "decade": 1950
+  },
+  "it1338732691": {
+   "rank": 100000,
+   "title": "Jane Kahan Mera Jigar Gaya Ji (Analogue Mix)",
+   "artist": "Geeta Dutt",
+   "id": 2372343675,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1377305736": {
+   "rank": 61921,
+   "title": "Mere Mehboob Qayamat Hogi, Pt. 1 (From \"Mr. X in Bombay\")",
+   "artist": "Kishore Kumar",
+   "id": 492287762,
+   "popularity": 35,
+   "decade": 1950
+  },
+  "it1368273140": {
+   "rank": 100000,
+   "title": "Pyar Hua Iqrar Hua (Remix)",
+   "artist": "Manna Dey",
+   "id": 3392022301,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1346985505": {
+   "rank": 100000,
+   "title": "Ankhon Hi Ankhon Mein (Party Hits)",
+   "artist": "Geeta Dutt",
+   "id": 3366332371,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1366582078": {
+   "rank": 106835,
+   "title": "Chalte Chalte Yun Hi Koi",
+   "artist": "Lata Mangeshkar",
+   "id": 480202082,
+   "popularity": 94,
+   "decade": 1950
+  },
+  "it1338707185": {
+   "rank": 100000,
+   "title": "Chhod Do Aanchal Zamana Kya Kahega (Trap)",
+   "artist": "Kishore Kumar",
+   "id": 3707592512,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1344203041": {
+   "rank": 100000,
+   "title": "Jane Kya Tune Kahi (LoFi Flip)",
+   "artist": "Geeta Dutt",
+   "id": 2665676922,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1366584612": {
+   "rank": 41356,
+   "title": "Kabhi Khud Pe Kabhi Halat Pe Rona",
+   "artist": "Mohammed Rafi",
+   "id": 480380702,
+   "popularity": 30,
+   "decade": 1950
+  },
+  "it1346985531": {
+   "rank": 100000,
+   "title": "Leke Pahla Pahla Pyar (Jhankar Beats)",
+   "artist": "Asha Bhosle",
+   "id": 2717131162,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1346985097": {
+   "rank": 100000,
+   "title": "Yeh Hai Bombay Meri Jaan",
+   "artist": "Dr. Mohammed Afroz",
+   "id": 2654490422,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1328727166": {
+   "rank": 39749,
+   "title": "Baar Baar Dekho Hazar Baar Dekho (From \"China Town\")",
+   "artist": "Mohammed Rafi",
+   "id": 468608022,
+   "popularity": 28,
+   "decade": 1950
+  },
+  "it1328745578": {
+   "rank": 100000,
+   "title": "Chakke Men Chakka Chakke Pe Gaadi (From \"Brahmachari\") (Indian Trap)",
+   "artist": "Mohammed Rafi",
+   "id": 2339441935,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1344203038": {
+   "rank": 100241,
+   "title": "Hum Aap Ki Ankhon Mein",
+   "artist": "Geeta Dutt",
+   "id": 455708842,
+   "popularity": 93,
+   "decade": 1950
+  },
+  "it1344203049": {
+   "rank": 72236,
+   "title": "Jane Woh Kaise Log The (From \"Pyaasa\")",
+   "artist": "Hemant Kumar",
+   "id": 469151972,
+   "popularity": 41,
+   "decade": 1950
+  },
+  "it1344203142": {
+   "rank": 100000,
+   "title": "Sar Jo Tera Chakraye (Remix)",
+   "artist": "Mohammed Rafi",
+   "id": 3366519691,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1337255830": {
+   "rank": 100000,
+   "title": "Taarif Karoon Kya Uski (Jhankar Beats)",
+   "artist": "Mohammed Rafi",
+   "id": 3366645121,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1340735752": {
+   "rank": 18939,
+   "title": "Uden Jab Jab Zulfen Teri, Pt. 1",
+   "artist": "Asha Bhosle",
+   "id": 453664812,
+   "popularity": 7,
+   "decade": 1950
+  },
+  "it1344203039": {
+   "rank": 25100,
+   "title": "Yeh Duniya Agar Mil Bhi Jaye To (From ''Pyaasa'')",
+   "artist": "Mohammed Rafi",
+   "id": 113069692,
+   "popularity": 11,
+   "decade": 1950
+  },
+  "it1366581555": {
+   "rank": 100000,
+   "title": "Yeh Raat Bheegi Bheegi (Remix)",
+   "artist": "Manna Dey",
+   "id": 4130560821,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1037679873": {
+   "rank": 25692,
+   "title": "Aaja Re Pardesi",
+   "artist": "Lata Mangeshkar",
+   "id": 452687012,
+   "popularity": 17,
+   "decade": 1950
+  },
+  "it1337287258": {
+   "rank": 100000,
+   "title": "Achha Ji Main Haari Chalo",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2679601962,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it790495958": {
+   "rank": 11008,
+   "title": "Ek Ladki Bheegi Bhaagi Si (Trap Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2174626487,
+   "popularity": 4,
+   "decade": 1950
+  },
+  "it1327921249": {
+   "rank": 100000,
+   "title": "Jaaneman Jaaneman Tere Do Nayan (Lofi Flip)",
+   "artist": "Asha Bhosle",
+   "id": 3581118101,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1337265292": {
+   "rank": 18635,
+   "title": "Na Bole Tum Na Maine Kuchh Kaha",
+   "artist": "Asha Bhosle",
+   "id": 2216249447,
+   "popularity": 6,
+   "decade": 1950
+  },
+  "it1770299518": {
+   "rank": 100000,
+   "title": "Suhana Safar Aur Yeh Mausam (LoFi)",
+   "artist": "Mukesh",
+   "id": 3397188321,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1274602956": {
+   "rank": 100000,
+   "title": "Yeh Raaten Yeh Mausam (Lofi)",
+   "artist": "Asha Bhosle",
+   "id": 3365008581,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1352485479": {
+   "rank": 233827,
+   "title": "Zara Sa Jhoom Loon Main",
+   "artist": "Asha Bhosle",
+   "id": 464492192,
+   "popularity": 100,
+   "decade": 1950
+  },
+  "it1366584611": {
+   "rank": 100000,
+   "title": "Main Zindagi Ka Saath Nibhata Chala Gaya (Jhankar Beats)",
+   "artist": "Mohammed Rafi",
+   "id": 2595838372,
+   "popularity": 91,
+   "decade": 1950
+  },
+  "it1368272257": {
+   "rank": 47292,
+   "title": "Suhani Chandni Raaten",
+   "artist": "Mukesh",
+   "id": 482506772,
+   "popularity": 31,
+   "decade": 1950
+  },
+  "it1338701137": {
+   "rank": 78175,
+   "title": "Sun Mere Bandhu Re Sun Mere Mitwa",
+   "artist": "S. D. Burman",
+   "id": 451891032,
+   "popularity": 43,
+   "decade": 1950
+  },
+  "it1791905189": {
+   "rank": 62974,
+   "title": "Ajeeb Dastan Hai Yeh (From \"Dil Apna Aur Preet Parai\")",
+   "artist": "Lata Mangeshkar",
+   "id": 3197330861,
+   "popularity": 32,
+   "decade": 1960
+  },
+  "it1366589371": {
+   "rank": 100000,
+   "title": "Ajib Dastan Hai Yeh",
+   "artist": "Lata Mangeshkar",
+   "id": 2533791481,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1794114541": {
+   "rank": 4315,
+   "title": "Deewana Mastana Hua Dil (From \"Bombai Ka Babu\")",
+   "artist": "Asha Bhosle",
+   "id": 3214940621,
+   "popularity": 0,
+   "decade": 1960
+  },
+  "it1474084044": {
+   "rank": 29881,
+   "title": "Na To Caravan Ki Talash Hai",
+   "artist": "Manna Dey",
+   "id": 718282752,
+   "popularity": 23,
+   "decade": 1960
+  },
+  "it1346367292": {
+   "rank": 76453,
+   "title": "Piya Tu Ab To Aaja (From \"Caravan\")",
+   "artist": "Asha Bhosle",
+   "id": 468603902,
+   "popularity": 34,
+   "decade": 1960
+  },
+  "it1360816514": {
+   "rank": 37069,
+   "title": "Teri Mehfil Mein Kismat Azmakar, Pt. 1",
+   "artist": "Lata Mangeshkar",
+   "id": 474373082,
+   "popularity": 29,
+   "decade": 1960
+  },
+  "it1338713224": {
+   "rank": 100000,
+   "title": "Ehsan Tera Hoga Mujh Par (Jhankar Beats)",
+   "artist": "Mohammed Rafi",
+   "id": 2724472612,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1366584615": {
+   "rank": 134677,
+   "title": "Jahan Mein Aesa Kaun Hai",
+   "artist": "Asha Bhosle",
+   "id": 480380732,
+   "popularity": 94,
+   "decade": 1960
+  },
+  "it1790872940": {
+   "rank": null
+  },
+  "it1790872632": {
+   "rank": 32836,
+   "title": "Aye Gulbadan",
+   "artist": "Mohammed Rafi",
+   "id": 480732952,
+   "popularity": 24,
+   "decade": 1960
+  },
+  "it1790873431": {
+   "rank": null
+  },
+  "it1790872939": {
+   "rank": 26224,
+   "title": "Khuli Palak Mein Jhoota Gussa",
+   "artist": "Mohammed Rafi",
+   "id": 480733002,
+   "popularity": 19,
+   "decade": 1960
+  },
+  "it1790873441": {
+   "rank": 100000,
+   "title": "Mujhe Kitna Pyar Hai Tumse",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2682837072,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1424322033": {
+   "rank": 117032,
+   "title": "Tera Mera Pyar Amar",
+   "artist": "Lata Mangeshkar",
+   "id": 539477712,
+   "popularity": 92,
+   "decade": 1960
+  },
+  "it1790872049": {
+   "rank": null
+  },
+  "it1624447709": {
+   "rank": 151355,
+   "title": "Ham Tere Pyar Mein",
+   "artist": "Lata Mangeshkar",
+   "id": 1752581307,
+   "popularity": 97,
+   "decade": 1960
+  },
+  "it1344221766": {
+   "rank": 43968,
+   "title": "Jo Wada Kiya Woh Nibhana Padega, Pt. 1",
+   "artist": "Mohammed Rafi",
+   "id": 457896262,
+   "popularity": 31,
+   "decade": 1960
+  },
+  "it1337291290": {
+   "rank": 6888,
+   "title": "O Mere Majhi Mere Sajan Hai",
+   "artist": "S. D. Burman",
+   "id": 451336692,
+   "popularity": 2,
+   "decade": 1960
+  },
+  "it1337277362": {
+   "rank": 100000,
+   "title": "Tere Ghar Ke Samne (Trap Mix)",
+   "artist": "Lata Mangeshkar",
+   "id": 2453867785,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1790872047": {
+   "rank": 15409,
+   "title": "Tum Sab Ko Chhod Ka (from \"Dil Ek Mandir Hai\") (Original)",
+   "artist": "Mohd. Rafi",
+   "id": 3188236391,
+   "popularity": 8,
+   "decade": 1960
+  },
+  "it1327773329": {
+   "rank": 11715,
+   "title": "Baad Muddat Ke Ye Ghadi Aayee",
+   "artist": "Suman Kalyanpur",
+   "id": 425336972,
+   "popularity": 3,
+   "decade": 1960
+  },
+  "it1281352014": {
+   "rank": 100000,
+   "title": "Chahoonga Main Tujhe (LoFi Mix)",
+   "artist": "Mohammed Rafi",
+   "id": 2785404422,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1337256771": {
+   "rank": 148040,
+   "title": "Diwana Hua Badal",
+   "artist": "Asha Bhosle",
+   "id": 450616242,
+   "popularity": 95,
+   "decade": 1960
+  },
+  "it1337257306": {
+   "rank": 100000,
+   "title": "Isharon Isharon Men Dil Lenewale (Lofi)",
+   "artist": "Asha Bhosle",
+   "id": 3366733151,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1337291956": {
+   "rank": 100000,
+   "title": "Aage Bhi Jane Na Tu (Dialogue)",
+   "artist": "Asha Bhosle",
+   "id": 3104050811,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338699568": {
+   "rank": 100000,
+   "title": "Allah Megh De Paani De Re",
+   "artist": "S. D. Burman",
+   "id": 3649146642,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1368236689": {
+   "rank": 100000,
+   "title": "Chand Si Mehbooba Ho Meri (Rap Mix)",
+   "artist": "Mukesh",
+   "id": 2836881602,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338699518": {
+   "rank": 100000,
+   "title": "Din Dhal Jaye Haye",
+   "artist": "Dr. Mohammed Afroz",
+   "id": 2654490382,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338699554": {
+   "rank": 100000,
+   "title": "Gaata Rahe Mera Dil (Retro Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2043686077,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338726657": {
+   "rank": 153338,
+   "title": "LIKHE JO KHAT TUJHE",
+   "artist": "Mohammed Rafi",
+   "id": 2222418107,
+   "popularity": 98,
+   "decade": 1960
+  },
+  "it1281286413": {
+   "rank": 100000,
+   "title": "Na Na Karte Pyar Tumhin Se (Remix)",
+   "artist": "Suman Kalyanpur",
+   "id": 2175544837,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338698749": {
+   "rank": 25347,
+   "title": "Piya Tose Naina Laage Re (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2410356745,
+   "popularity": 15,
+   "decade": 1960
+  },
+  "it1340740907": {
+   "rank": 100000,
+   "title": "Pukarta Chala Hoon Main (Lofi)",
+   "artist": "Mohammed Rafi",
+   "id": 3395654881,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338699504": {
+   "rank": 25355,
+   "title": "Tere Mere Sapne Ab Ek Rang Hain (Jhankar Beats)",
+   "artist": "Mohammed Rafi",
+   "id": 2410356765,
+   "popularity": 16,
+   "decade": 1960
+  },
+  "it1338713342": {
+   "rank": 102527,
+   "title": "Tumhin Meri Mandir",
+   "artist": "Lata Mangeshkar",
+   "id": 451885022,
+   "popularity": 87,
+   "decade": 1960
+  },
+  "it1338699559": {
+   "rank": 22382,
+   "title": "Wahan Kaun Hai Tera Musafir",
+   "artist": "S. D. Burman",
+   "id": 451798272,
+   "popularity": 11,
+   "decade": 1960
+  },
+  "it1344202851": {
+   "rank": 100000,
+   "title": "Aaja Aaja Main Hoon Pyar Tera (Chill LoFi)",
+   "artist": "Asha Bhosle",
+   "id": 2925046011,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1366589439": {
+   "rank": 100000,
+   "title": "Aaja Piya Tohe Pyar Doon (Knockwell Trip Hop Mix)",
+   "artist": "Lata Mangeshkar",
+   "id": 2372649345,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1344202860": {
+   "rank": 100000,
+   "title": "Deewana Mujhsa Nahin (Indian Trap Mix)",
+   "artist": "Mohammed Rafi",
+   "id": 2863368002,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338714374": {
+   "rank": 26190,
+   "title": "Duniya Bananewale",
+   "artist": "Mukesh",
+   "id": 451795422,
+   "popularity": 18,
+   "decade": 1960
+  },
+  "it1344202848": {
+   "rank": null
+  },
+  "it1344202847": {
+   "rank": 104779,
+   "title": "O Mere Sona Re Sona",
+   "artist": "Asha Bhosle",
+   "id": 2216247017,
+   "popularity": 90,
+   "decade": 1960
+  },
+  "it1344202850": {
+   "rank": 100000,
+   "title": "Tumne Mujhe Dekha Hokar Meherban (Jhankar Beats)",
+   "artist": "Mohammed Rafi",
+   "id": 2692983162,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1328745576": {
+   "rank": 100000,
+   "title": "Aajkal Tere Mere Pyar Ke Charche (Remix)",
+   "artist": "Suman Kalyanpur",
+   "id": 4130560841,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338730088": {
+   "rank": 100000,
+   "title": "Chandan Sa Badan Chanchal Chitwan (Lofi Mix)",
+   "artist": "Mukesh",
+   "id": 2914470791,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338700569": {
+   "rank": 100000,
+   "title": "Tumse O Haseena (Jhankar Beats)",
+   "artist": "Suman Kalyanpur",
+   "id": 3418941341,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1282109436": {
+   "rank": 100000,
+   "title": "Kajra Mohabbat Wala (Lofi)",
+   "artist": "Asha Bhosle",
+   "id": 3418851641,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1337337822": {
+   "rank": 100000,
+   "title": "Main Chali Main Chali (Chill Mix)",
+   "artist": "Asha Bhosle",
+   "id": 3366733771,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1337336544": {
+   "rank": 100000,
+   "title": "Mere Samnewali Khidki Mein (Trap)",
+   "artist": "Kishore Kumar",
+   "id": 2075971477,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1328956667": {
+   "rank": 24944,
+   "title": "Na Ja Kahin Ab Na Ja",
+   "artist": "Mohammed Rafi",
+   "id": 425990002,
+   "popularity": 13,
+   "decade": 1960
+  },
+  "it1368224880": {
+   "rank": 100000,
+   "title": "Woh Hai Zara Khafa Khafa (Party Hits)",
+   "artist": "Lata Mangeshkar",
+   "id": 3366332381,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338742056": {
+   "rank": 100000,
+   "title": "Ye Dil Tum Bin Lagta Nahin (Lofi Beat)",
+   "artist": "Lata Mangeshkar",
+   "id": 2737112381,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338717841": {
+   "rank": 33004,
+   "title": "Baghon Mein Bahar Hai",
+   "artist": "Lata Mangeshkar",
+   "id": 452276282,
+   "popularity": 26,
+   "decade": 1960
+  },
+  "it1338718013": {
+   "rank": 35637,
+   "title": "Chanda Hai Tu Mera Suraj Hai Tu",
+   "artist": "Lata Mangeshkar",
+   "id": 2641648252,
+   "popularity": 27,
+   "decade": 1960
+  },
+  "it1281286287": {
+   "rank": 100000,
+   "title": "Chup Gaye Sare Nazare (From \"Do Raaste\") (Trap Mix)",
+   "artist": "Lata Mangeshkar",
+   "id": 2330722395,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338718018": {
+   "rank": 100000,
+   "title": "Gun Guna Rahe Hai Bhanvare (Jhankar Beats)",
+   "artist": "Asha Bhosle",
+   "id": 2081098637,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338717508": {
+   "rank": 100000,
+   "title": "Kora Kagaz Tha Yeh Man Mera (Lofi Beat)",
+   "artist": "Lata Mangeshkar",
+   "id": 2732072141,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1338718015": {
+   "rank": 100000,
+   "title": "Mere Sapnon Ki Rani (Club Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2448488655,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1274602630": {
+   "rank": 100000,
+   "title": "Parda Hata Do (Hip Hop Mix)",
+   "artist": "Asha Bhosle",
+   "id": 2448260795,
+   "popularity": 85,
+   "decade": 1960
+  },
+  "it1368278324": {
+   "rank": null
+  },
+  "it1338717505": {
+   "rank": 22355,
+   "title": "Saphal Hogi Teri Aradhana",
+   "artist": "S. D. Burman",
+   "id": 452276252,
+   "popularity": 10,
+   "decade": 1960
+  },
+  "it1281286212": {
+   "rank": 100000,
+   "title": "Achha To Hum Chalte Hain (Drill Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2882569742,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442895235": {
+   "rank": 55728,
+   "title": "Gulabi Ankhen (From \"The Train\")",
+   "artist": "Mohammed Rafi",
+   "id": 78479839,
+   "popularity": 23,
+   "decade": 1970
+  },
+  "it1344827622": {
+   "rank": 100000,
+   "title": "Jane Kahan Gaye Woh Din (Remix)",
+   "artist": "Mukesh",
+   "id": 3395651761,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1368220159": {
+   "rank": 100000,
+   "title": "Jhilmil Sitaron Ka Angan Hoga (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2644770782,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442492005": {
+   "rank": 53169,
+   "title": "Yunhi Tum Mujhse (From \"Sachaa Jhutha\")",
+   "artist": "Mohammed Rafi",
+   "id": 2836098682,
+   "popularity": 22,
+   "decade": 1970
+  },
+  "it1327953477": {
+   "rank": 45087,
+   "title": "Zindagi Pyar Ka Geet Hai (Female Vocals)",
+   "artist": "Lata Mangeshkar",
+   "id": 428482002,
+   "popularity": 15,
+   "decade": 1970
+  },
+  "it1442401767": {
+   "rank": 21926,
+   "title": "Churi Nahin Yeh Mera Dil Hai (From \"Gambler\")",
+   "artist": "Kishore Kumar",
+   "id": 7320238,
+   "popularity": 4,
+   "decade": 1970
+  },
+  "it1360772118": {
+   "rank": 2008,
+   "title": "Doli Mein Beethaye Ke",
+   "artist": "S. D. Burman",
+   "id": 471213042,
+   "popularity": 0,
+   "decade": 1970
+  },
+  "it1347319290": {
+   "rank": 100000,
+   "title": "Jis Gali Mein Tera Ghar (Lofi)",
+   "artist": "Mukesh",
+   "id": 3038485801,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1340799830": {
+   "rank": 119603,
+   "title": "Kahin Door Jab Din Dhal Jaye",
+   "artist": "Mukesh",
+   "id": 453599932,
+   "popularity": 92,
+   "decade": 1970
+  },
+  "it1346367299": {
+   "rank": 100000,
+   "title": "Kitna Pyara Wada Hai (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2628732752,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1360772075": {
+   "rank": 100000,
+   "title": "Kuchh To Log Kahenge",
+   "artist": "Saurabh Kumar Jha",
+   "id": 2454113855,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1340799836": {
+   "rank": 100000,
+   "title": "Maine Tere Liye",
+   "artist": "Mukesh Chopra",
+   "id": 2453462035,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1329107050": {
+   "rank": 100000,
+   "title": "Mujhe Teri Mohabbat Ka Sahara (Chill Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2953628901,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1281352321": {
+   "rank": 100000,
+   "title": "Raat Kali Ek Khwab Men Aai (Analogue Mix)",
+   "artist": "Kishore Kumar",
+   "id": 3785093262,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1347319288": {
+   "rank": 100000,
+   "title": "Yeh Jo Mohabbat Hai",
+   "artist": "Prasanta Kumar Sethy",
+   "id": 2724831011,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1347319756": {
+   "rank": 100000,
+   "title": "Yeh Sham Mastani (Amapiano Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2881016222,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1274614035": {
+   "rank": 115623,
+   "title": "Ek Pyar Ka Naghma Hai (Happy)",
+   "artist": "Lata Mangeshkar",
+   "id": 398033962,
+   "popularity": 90,
+   "decade": 1970
+  },
+  "it1331405442": {
+   "rank": 100000,
+   "title": "Goom Hai Kisi Ke Pyar Mein (Lofi Beat)",
+   "artist": "Kishore Kumar",
+   "id": 2724663941,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442237703": {
+   "rank": 100000,
+   "title": "Jaane Jaan Dhoondata (Lofi Flip)",
+   "artist": "Kishore Kumar",
+   "id": 3137063831,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442237695": {
+   "rank": 100000,
+   "title": "Nahin Nahin Abhi Nahin (From \"Jawani Diwani\")",
+   "artist": "Kishore Kumar",
+   "id": 4476815372,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442237690": {
+   "rank": 100000,
+   "title": "Samne Ye Kaun Aya (From \"Jawani Diwani\")",
+   "artist": "Kishore Kumar",
+   "id": 4476815362,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1355010929": {
+   "rank": 100000,
+   "title": "Tum Jo Mil Gaye Ho (Lofi)",
+   "artist": "Mohammed Rafi",
+   "id": 2231050797,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442237706": {
+   "rank": 100000,
+   "title": "Ye Jawani Hai Diwani",
+   "artist": "Kishore Kumar",
+   "id": 3542594491,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337335251": {
+   "rank": 32748,
+   "title": "Aap Ke Kamre Mein",
+   "artist": "Asha Bhosle",
+   "id": 451572722,
+   "popularity": 10,
+   "decade": 1970
+  },
+  "it1337270047": {
+   "rank": 100000,
+   "title": "Bahon Mein Chale Aao (Lofi)",
+   "artist": "Lata Mangeshkar",
+   "id": 2081093147,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338704397": {
+   "rank": 100000,
+   "title": "Chala Jata Hoon (SRT Trap Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2224544907,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337334623": {
+   "rank": 167653,
+   "title": "Chura Liya Hai Tumne Jo Dil Ko",
+   "artist": "Asha Bhosle",
+   "id": 451572682,
+   "popularity": 100,
+   "decade": 1970
+  },
+  "it1327953105": {
+   "rank": 100000,
+   "title": "Haal Kya Hai Dilon Ka (Lofi)",
+   "artist": "Kishore Kumar",
+   "id": 3775212792,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337334630": {
+   "rank": 100000,
+   "title": "Lekar Hum Diwana Dil (Dance Mix)",
+   "artist": "Asha Bhosle",
+   "id": 3365006671,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337270048": {
+   "rank": 100000,
+   "title": "Meri Bheegi Bheegi Si (Analogue Mix)",
+   "artist": "Kishore Kumar",
+   "id": 3712531852,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338704938": {
+   "rank": 120976,
+   "title": "O Mere Dil Ke Chain (From \"Mere Jeevan Saathi\")",
+   "artist": "Kishore Kumar",
+   "id": 509795182,
+   "popularity": 94,
+   "decade": 1970
+  },
+  "it1337335250": {
+   "rank": 100000,
+   "title": "O Meri Soni Meri Tamanna (Trap)",
+   "artist": "Asha Bhosle",
+   "id": 2075971487,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443458534": {
+   "rank": 126914,
+   "title": "Pal Pal Dil Ke Paas (From \"Blackmail\")",
+   "artist": "Kishore Kumar",
+   "id": 53334351,
+   "popularity": 95,
+   "decade": 1970
+  },
+  "it1443458544": {
+   "rank": 100000,
+   "title": "Pal Pal Dil Ke Pas (From \"Blackmail\")",
+   "artist": "Kalyanji Anandji",
+   "id": 4294976292,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338707161": {
+   "rank": 100000,
+   "title": "Panna Ki Tamanna Hai (Hiphop Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2815621342,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443537975": {
+   "rank": 100000,
+   "title": "Tera Mujhse (From \u201cAa Gale Lag Jaa\u201d)",
+   "artist": "Kishore Kumar",
+   "id": 4476738322,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337280075": {
+   "rank": 100000,
+   "title": "Teri Bindiya Re (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2081184937,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443537726": {
+   "rank": 100000,
+   "title": "Wada Karo (From \"Aa Gale Lag Jaa\")",
+   "artist": "Kishore Kumar",
+   "id": 4476738302,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337334640": {
+   "rank": 92299,
+   "title": "Yaadon Ki Baaraat, Pt. 1",
+   "artist": "Kishore Kumar",
+   "id": 451572702,
+   "popularity": 27,
+   "decade": 1970
+  },
+  "it1357699889": {
+   "rank": 100000,
+   "title": "Bheegi Bheegi Raaton Mein (Brazilian Funk)",
+   "artist": "Kishore Kumar",
+   "id": 3771251842,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1357700472": {
+   "rank": 100000,
+   "title": "Ek Ajnabee Haseena Se (Afro)",
+   "artist": "Kishore Kumar",
+   "id": 3762468602,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1357700473": {
+   "rank": 100000,
+   "title": "Hum Dono Do Premi (Lofi)",
+   "artist": "Kishore Kumar",
+   "id": 3698416132,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338711462": {
+   "rank": 22927,
+   "title": "Ek Din Bik Jayega Mati Ke Mol, Pt. 2",
+   "artist": "Mukesh",
+   "id": 451890862,
+   "popularity": 6,
+   "decade": 1970
+  },
+  "it1337318867": {
+   "rank": 37073,
+   "title": "Ek Main Aur Ek Tu",
+   "artist": "Asha Bhosle",
+   "id": 450638792,
+   "popularity": 11,
+   "decade": 1970
+  },
+  "it1443635636": {
+   "rank": 48807,
+   "title": "Kehdoon Tumhen (From \"Deewaar\")",
+   "artist": "Kishore Kumar",
+   "id": 7320966,
+   "popularity": 19,
+   "decade": 1970
+  },
+  "it1443485694": {
+   "rank": 100000,
+   "title": "Koi Haseena (Lofi Flip)",
+   "artist": "Kishore Kumar",
+   "id": 3137063851,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1371496539": {
+   "rank": 107426,
+   "title": "Kya Khoob Lagti Ho",
+   "artist": "Mukesh",
+   "id": 485581092,
+   "popularity": 85,
+   "decade": 1970
+  },
+  "it1443485697": {
+   "rank": 100000,
+   "title": "Mehbooba Mehbooba (From \"Sholay\" / Remix)",
+   "artist": "R. D. Burman",
+   "id": 4491676331,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443485683": {
+   "rank": null
+  },
+  "it1337283285": {
+   "rank": 111055,
+   "title": "TERE BINA ZINDAGI SE",
+   "artist": "Lata Mangeshkar",
+   "id": 2417454755,
+   "popularity": 86,
+   "decade": 1970
+  },
+  "it1337261416": {
+   "rank": 100000,
+   "title": "Tere Chehre Se Nazar Nahin (Super Jhankar Beats)",
+   "artist": "Kishore Kumar",
+   "id": 2553651952,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337283927": {
+   "rank": 100000,
+   "title": "Tum Aa Gaye Ho Noor Aa Gaya (Lofi)",
+   "artist": "Kishore Kumar",
+   "id": 3807871662,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443485685": {
+   "rank": 115850,
+   "title": "Yeh Dosti Hum Nahin (Happy Version / From \"Sholay\")",
+   "artist": "Kishore Kumar",
+   "id": 2547136,
+   "popularity": 91,
+   "decade": 1970
+  },
+  "it1282126989": {
+   "rank": 100000,
+   "title": "Bade Achhe Lagte Hain (From \"Balika Badhu\") (Unplugged)",
+   "artist": "Jaan Kumar Sanu",
+   "id": 2303769505,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1443470276": {
+   "rank": 111384,
+   "title": "Chalte Chalte (From \"Chalte Chalte\")",
+   "artist": "Kishore Kumar",
+   "id": 53334231,
+   "popularity": 87,
+   "decade": 1970
+  },
+  "it1337260917": {
+   "rank": null
+  },
+  "it1337261256": {
+   "rank": 112137,
+   "title": "Kabhi Kabhi Mere Dil Mein",
+   "artist": "Mukesh",
+   "id": 451414082,
+   "popularity": 89,
+   "decade": 1970
+  },
+  "it1337261473": {
+   "rank": 21326,
+   "title": "Main Har Ek Pal Ka Shair Hoon",
+   "artist": "Mukesh",
+   "id": 451414162,
+   "popularity": 3,
+   "decade": 1970
+  },
+  "it1337261452": {
+   "rank": 147579,
+   "title": "Main Pal Do Pal Ka Shair Hoon",
+   "artist": "Mukesh",
+   "id": 451414122,
+   "popularity": 99,
+   "decade": 1970
+  },
+  "it1442238968": {
+   "rank": 51829,
+   "title": "Amar Akbar Anthony (From \"Amar Akbar Anthony\")",
+   "artist": "Kishore Kumar",
+   "id": 7291883,
+   "popularity": 20,
+   "decade": 1970
+  },
+  "it1329114410": {
+   "rank": 100000,
+   "title": "Chal Kahin Door Nikal Jayen (Lofi)",
+   "artist": "Kishore Kumar",
+   "id": 3807871752,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338707231": {
+   "rank": 44674,
+   "title": "Chand Mera Dil Chandni Ho Tum, Pt. 1",
+   "artist": "Mohammed Rafi",
+   "id": 452271632,
+   "popularity": 14,
+   "decade": 1970
+  },
+  "it1338707242": {
+   "rank": 48022,
+   "title": "Chand Mera Dil Chandni Ho Tum, Pt. 2",
+   "artist": "Mohammed Rafi",
+   "id": 452271652,
+   "popularity": 16,
+   "decade": 1970
+  },
+  "it1442239091": {
+   "rank": 69453,
+   "title": "Humko Tumse Ho Gaya Hai Pyar (From \"Amar Akbar Anthony\")",
+   "artist": "Kishore Kumar",
+   "id": 4108199791,
+   "popularity": 24,
+   "decade": 1970
+  },
+  "it1338707353": {
+   "rank": 140703,
+   "title": "Kya Hua Tera Vada",
+   "artist": "Sushma Shrestha",
+   "id": 452271672,
+   "popularity": 96,
+   "decade": 1970
+  },
+  "it1338707243": {
+   "rank": 100000,
+   "title": "Mil Gaya Humko Saathi Mil Gaya (Remix)",
+   "artist": "Asha Bhosle",
+   "id": 2485650481,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442239108": {
+   "rank": 31115,
+   "title": "My Name Is Anthony Gonsalves (From \"Amar Akbar Anthony\")",
+   "artist": "Kishore Kumar",
+   "id": 7291888,
+   "popularity": 9,
+   "decade": 1970
+  },
+  "it1282376205": {
+   "rank": 100000,
+   "title": "Naam Goom Jayega",
+   "artist": "Vishal Singh Bhati",
+   "id": 2463207235,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442239097": {
+   "rank": 25293,
+   "title": "Pardah Hai Pardah (From \"Amar Akbar Anthony\")",
+   "artist": "Mohammed Rafi",
+   "id": 7291886,
+   "popularity": 8,
+   "decade": 1970
+  },
+  "it1281286072": {
+   "rank": 100000,
+   "title": "Rimjhim Gire Sawan",
+   "artist": "Ajay Kumar Tanwar",
+   "id": 2410198805,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1442239103": {
+   "rank": 42261,
+   "title": "Shirdi Wale Sai Baba (Amar Akbar Anthony / Soundtrack Version)",
+   "artist": "Mohammed Rafi",
+   "id": 7291887,
+   "popularity": 13,
+   "decade": 1970
+  },
+  "it1443554341": {
+   "rank": 48495,
+   "title": "Thoda Hai (From \"Khatta Meetha\")",
+   "artist": "Lata Mangeshkar",
+   "id": 101254002,
+   "popularity": 18,
+   "decade": 1970
+  },
+  "it1338706984": {
+   "rank": 100000,
+   "title": "Tum Kya Jano Mohabbat Kya Hai (IQQANVE Remix)",
+   "artist": "R. D. Burman",
+   "id": 4466870642,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1338707417": {
+   "rank": 100000,
+   "title": "Ye Ladka Hay Allah Kaisa Hai Diwana (Hip Hop)",
+   "artist": "Asha Bhosle",
+   "id": 2389579515,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337278768": {
+   "rank": 22309,
+   "title": "Aajkal Paon Zaamin Par Nahin Padte",
+   "artist": "Lata Mangeshkar",
+   "id": 450620972,
+   "popularity": 5,
+   "decade": 1970
+  },
+  "it1337278769": {
+   "rank": 100000,
+   "title": "Aap Ki Ankhon Mein Kuch (Lofi Beat)",
+   "artist": "Kishore Kumar",
+   "id": 2687967342,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337278767": {
+   "rank": 100000,
+   "title": "Tere Bina Jiya Jaye Naa (Melodic Lofi)",
+   "artist": "Lata Mangeshkar",
+   "id": 2724670291,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1376546967": {
+   "rank": 100000,
+   "title": "Aanewala Pal Janewala Hai",
+   "artist": "Jitendra Kumar Lautrey",
+   "id": 2688246732,
+   "popularity": 84,
+   "decade": 1970
+  },
+  "it1337254357": {
+   "rank": 140946,
+   "title": "Do Lafzon Ki Hai Dil Ki Kahani",
+   "artist": "Amitabh Bachchan",
+   "id": 3131237711,
+   "popularity": 97,
+   "decade": 1970
+  },
+  "it1576163785": {
+   "rank": 100000,
+   "title": "Dard-E-Dil Dard-E-Jigar",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2815538072,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1442223611": {
+   "rank": 69123,
+   "title": "Dillagi Ne Di Hawa (From \"Dostana\")",
+   "artist": "Kishore Kumar",
+   "id": 4141543161,
+   "popularity": 38,
+   "decade": 1980
+  },
+  "it1338708206": {
+   "rank": 100000,
+   "title": "Ek Hasina Thi Ek Diwana Tha (Jhankar Beats)",
+   "artist": "Asha Bhosle",
+   "id": 3366733681,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443137925": {
+   "rank": 49626,
+   "title": "Janu Meri Jaan (From \"Shaan\")",
+   "artist": "Mohammed Rafi",
+   "id": 2722236712,
+   "popularity": 28,
+   "decade": 1980
+  },
+  "it1443457661": {
+   "rank": 100000,
+   "title": "Kya Dekhte Ho (From \"Qurbani\")",
+   "artist": "Asha Bhosle",
+   "id": 4230707632,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443814098": {
+   "rank": 100000,
+   "title": "Maine Poochha Chand Se (Lofi Flip)",
+   "artist": "Mohammed Rafi",
+   "id": 3137063811,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1337265293": {
+   "rank": 7769,
+   "title": "Suniye Kahiye Kahiye (Lofi Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2871289862,
+   "popularity": 1,
+   "decade": 1980
+  },
+  "it1327944330": {
+   "rank": 100000,
+   "title": "Tu Is Tarah Se Mere Zindagi Main (Lofi)",
+   "artist": "Mohammed Rafi",
+   "id": 3768920132,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443137846": {
+   "rank": 25610,
+   "title": "Yamma Yamma (From \"Shaan\")",
+   "artist": "Mohammed Rafi",
+   "id": 67625246,
+   "popularity": 9,
+   "decade": 1980
+  },
+  "it1442894071": {
+   "rank": null
+  },
+  "it1443630484": {
+   "rank": 146982,
+   "title": "Chhu Kar Mere Manko (From \"Yaarana\")",
+   "artist": "Kishore Kumar",
+   "id": 53334241,
+   "popularity": 91,
+   "decade": 1980
+  },
+  "it1355015845": {
+   "rank": 100000,
+   "title": "Dekha Ek Khwab (Amapiano Mix)",
+   "artist": "Kishore Kumar",
+   "id": 2938262851,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1365575777": {
+   "rank": 119802,
+   "title": "Dekha Ek Khwab, Pt. 2",
+   "artist": "Lata Mangeshkar",
+   "id": 479835962,
+   "popularity": 89,
+   "decade": 1980
+  },
+  "it1338742016": {
+   "rank": 140896,
+   "title": "Dil Cheez Kya Hai",
+   "artist": "Asha Bhosle",
+   "id": 451892482,
+   "popularity": 90,
+   "decade": 1980
+  },
+  "it1443464879": {
+   "rank": 59516,
+   "title": "Dilbar Mere (From \"Satte Pe Satta\")",
+   "artist": "Kishore Kumar",
+   "id": 2547144,
+   "popularity": 32,
+   "decade": 1980
+  },
+  "it1443765854": {
+   "rank": 86148,
+   "title": "Hothon Se Chhu Lo Tum (From \"Prem Geet\")",
+   "artist": "Jagjit Singh",
+   "id": 3777210582,
+   "popularity": 41,
+   "decade": 1980
+  },
+  "it1573441421": {
+   "rank": 100000,
+   "title": "Hum Tum Dono Jab Mil Jayen (LoFi Flip)",
+   "artist": "S.P. Balasubrahmanyam",
+   "id": 3026984031,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1338742019": {
+   "rank": 115534,
+   "title": "In Ankhon Ki Masti",
+   "artist": "Asha Bhosle",
+   "id": 451892492,
+   "popularity": 88,
+   "decade": 1980
+  },
+  "it1442655968": {
+   "rank": 32429,
+   "title": "Jahan Teri Yeh Nazar Hai (From \"Kaalia\")",
+   "artist": "Kishore Kumar",
+   "id": 2547102,
+   "popularity": 19,
+   "decade": 1980
+  },
+  "it1338742020": {
+   "rank": 59216,
+   "title": "Justuju Jiski Thi",
+   "artist": "Asha Bhosle",
+   "id": 451892502,
+   "popularity": 31,
+   "decade": 1980
+  },
+  "it1443630907": {
+   "rank": 100000,
+   "title": "Tere Jaisa Yaar Kahan",
+   "artist": "Anmol Kumar",
+   "id": 4196162302,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443462498": {
+   "rank": 113003,
+   "title": "Tum Saath Ho Jab Apne (From \"Kaalia\")",
+   "artist": "Asha Bhosle",
+   "id": 2533464961,
+   "popularity": 85,
+   "decade": 1980
+  },
+  "it1365575773": {
+   "rank": 100000,
+   "title": "Yeh Kahan Aa Gaye Hum (Jhankar Beats)",
+   "artist": "Amitabh Bachchan",
+   "id": 2968375581,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1338742022": {
+   "rank": 105106,
+   "title": "Yeh Kya Jagah Hai Doston",
+   "artist": "Asha Bhosle",
+   "id": 451892512,
+   "popularity": 79,
+   "decade": 1980
+  },
+  "it1337268104": {
+   "rank": 36523,
+   "title": "Are Jane Kaise Kab Kahan Iqrar (From \"Shakti\")",
+   "artist": "Kishore Kumar",
+   "id": 492289372,
+   "popularity": 20,
+   "decade": 1980
+  },
+  "it1443802487": {
+   "rank": null
+  },
+  "it1443802484": {
+   "rank": 100000,
+   "title": "Kitne Bhi Tu Karle Sitam (Lofi Flip)",
+   "artist": "Kishore Kumar",
+   "id": 2626431502,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443802495": {
+   "rank": 17850,
+   "title": "Kitne Bhi Tu Karle Sitam (Lofi Flip)",
+   "artist": "Asha Bhosle",
+   "id": 2610980812,
+   "popularity": 5,
+   "decade": 1980
+  },
+  "it1442235007": {
+   "rank": 70890,
+   "title": "Maine Tujhe Kabhi (From \"Yeh Vaada Raha\")",
+   "artist": "Kishore Kumar",
+   "id": 2560251,
+   "popularity": 40,
+   "decade": 1980
+  },
+  "it1443465022": {
+   "rank": 100000,
+   "title": "Pyar Hamen Kis Mod Pe (Lofi Flip)",
+   "artist": "Kishore Kumar",
+   "id": 3137063861,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1338698331": {
+   "rank": 100000,
+   "title": "Raat Baaqi Baat Baaqi (Remix)",
+   "artist": "Asha Bhosle",
+   "id": 3395651031,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1364954997": {
+   "rank": 179143,
+   "title": "Yaad Aa Raha Hai",
+   "artist": "Bappi Lahiri",
+   "id": 479281012,
+   "popularity": 98,
+   "decade": 1980
+  },
+  "it1442234484": {
+   "rank": 203059,
+   "title": "Yeh Vaada Raha (Tu Tu Hai Wahi / From \u201cYeh Vaada Raha\u201d)",
+   "artist": "Kishore Kumar",
+   "id": 2560247,
+   "popularity": 99,
+   "decade": 1980
+  },
+  "it1443464890": {
+   "rank": 38712,
+   "title": "Zindagi Milke Bitayenge (Sad Version / From \"Satte Pe Satta\")",
+   "artist": "Kishore Kumar",
+   "id": 2547149,
+   "popularity": 21,
+   "decade": 1980
+  },
+  "it1103776527": {
+   "rank": 101816,
+   "title": "Agar Tum Na Hote (Female Version)",
+   "artist": "R.D. Burman",
+   "id": 124992932,
+   "popularity": 75,
+   "decade": 1980
+  },
+  "it1103779867": {
+   "rank": 63471,
+   "title": "Aisa Sama Na Hota",
+   "artist": "R.D. Burman",
+   "id": 124992992,
+   "popularity": 33,
+   "decade": 1980
+  },
+  "it1442590187": {
+   "rank": 100000,
+   "title": "Bachke Rehna Re Baba (Jhankar Beats)",
+   "artist": "Kishore Kumar",
+   "id": 2870735832,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1103773153": {
+   "rank": 48503,
+   "title": "Khoye Khoye Rahe Teri",
+   "artist": "Kalyanji - Anandji",
+   "id": 126368489,
+   "popularity": 27,
+   "decade": 1980
+  },
+  "it1103773087": {
+   "rank": 169518,
+   "title": "Neele Neele Ambar Par (Male Version)",
+   "artist": "Kalyanji - Anandji",
+   "id": 126368487,
+   "popularity": 96,
+   "decade": 1980
+  },
+  "it1338728334": {
+   "rank": 100000,
+   "title": "Tujhse Naraz Nahin Zindagi",
+   "artist": "Lata Mangeshkar",
+   "id": 2533791511,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1103760296": {
+   "rank": 18542,
+   "title": "Aur Kya Ahede Wafa (Female Version)",
+   "artist": "R.D. Burman",
+   "id": 125513554,
+   "popularity": 6,
+   "decade": 1980
+  },
+  "it1338726785": {
+   "rank": 166295,
+   "title": "Intaha Ho Gai Intezar Ki",
+   "artist": "Kishore Kumar",
+   "id": 451800562,
+   "popularity": 95,
+   "decade": 1980
+  },
+  "it1103760307": {
+   "rank": 40699,
+   "title": "Jaane Kya Baat Hai",
+   "artist": "R.D. Burman",
+   "id": 125513556,
+   "popularity": 25,
+   "decade": 1980
+  },
+  "it1103775553": {
+   "rank": 88148,
+   "title": "Man Kyoon Behka Re Behka Aadhi Raat Ko",
+   "artist": "Laxmikant - Pyarelal",
+   "id": 126368435,
+   "popularity": 43,
+   "decade": 1980
+  },
+  "it1103775573": {
+   "rank": 11759,
+   "title": "Neelam Ke Nabh Chhayee Pukharaji Janki",
+   "artist": "Laxmikant - Pyarelal",
+   "id": 126368437,
+   "popularity": 2,
+   "decade": 1980
+  },
+  "it1126832922": {
+   "rank": 21289,
+   "title": "Chot Lagi Kahan",
+   "artist": "Asha Bhosle",
+   "id": 144834536,
+   "popularity": 7,
+   "decade": 1980
+  },
+  "it1126832580": {
+   "rank": 13405,
+   "title": "Hum Tujh Per Shaida Huye",
+   "artist": "Asha Bhosle",
+   "id": 127544545,
+   "popularity": 4,
+   "decade": 1980
+  },
+  "it1443477490": {
+   "rank": 100000,
+   "title": "Saagar Jaisi Aankhonwali (From \"Saagar\" / Remix)",
+   "artist": "Kishore Kumar",
+   "id": 4491676491,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1443477485": {
+   "rank": 100000,
+   "title": "Saagar Kinare (Sad) (From \"Saagar\" / Studio Version)",
+   "artist": "Lata Mangeshkar",
+   "id": 4270353032,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1340744913": {
+   "rank": 38961,
+   "title": "Chhoti Si Kahani Se",
+   "artist": "Asha Bhosle",
+   "id": 454333932,
+   "popularity": 23,
+   "decade": 1980
+  },
+  "it1103760017": {
+   "rank": 32311,
+   "title": "Roj Roj Aankhon Tale",
+   "artist": "R.D. Burman",
+   "id": 126846071,
+   "popularity": 17,
+   "decade": 1980
+  },
+  "it1338716748": {
+   "rank": 100000,
+   "title": "Aur Is Dil Mein(Duet)",
+   "artist": "Suresh Wadkar",
+   "id": 3064325371,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1151334522": {
+   "rank": 25625,
+   "title": "DIL MEIN HO TUM",
+   "artist": "Bappi Lahiri",
+   "id": 2612565202,
+   "popularity": 10,
+   "decade": 1980
+  },
+  "it1121076618": {
+   "rank": 154480,
+   "title": "Ae Mere Humsafar (From \"Qayamat Se Qayamat Tak\")",
+   "artist": "Alka Yagnik",
+   "id": 3174453441,
+   "popularity": 93,
+   "decade": 1980
+  },
+  "it1121076615": {
+   "rank": 98014,
+   "title": "Akele Hain To Kya Gam Hai",
+   "artist": "Alka Yagnik",
+   "id": 3201377881,
+   "popularity": 44,
+   "decade": 1980
+  },
+  "it1126438909": {
+   "rank": 30002,
+   "title": "Chori Chori Yoon Jab",
+   "artist": "Kishore Kumar",
+   "id": 127142863,
+   "popularity": 15,
+   "decade": 1980
+  },
+  "it1121076617": {
+   "rank": 42376,
+   "title": "Gazab Ka Hai Din",
+   "artist": "Alka Yagnik",
+   "id": 3201377901,
+   "popularity": 26,
+   "decade": 1980
+  },
+  "it1390563729": {
+   "rank": 29174,
+   "title": "My Name Is Lakhan",
+   "artist": "Dr Mohammed Afroz",
+   "id": 2679601972,
+   "popularity": 14,
+   "decade": 1980
+  },
+  "it1121076614": {
+   "rank": 87166,
+   "title": "Papa Kahte Hain",
+   "artist": "Udit Narayan",
+   "id": 3201377871,
+   "popularity": 42,
+   "decade": 1980
+  },
+  "it1148019347": {
+   "rank": 67424,
+   "title": "Pyar Kabhi Kam Nahi Karna (From \"Prem Pratigyaa\")",
+   "artist": "Bappi Lahiri",
+   "id": 3558643461,
+   "popularity": 36,
+   "decade": 1980
+  },
+  "it1117379338": {
+   "rank": 52905,
+   "title": "So Gaya Yeh Jahan",
+   "artist": "Nitin Mukesh",
+   "id": 3166599141,
+   "popularity": 30,
+   "decade": 1980
+  },
+  "it1337351030": {
+   "rank": 102527,
+   "title": "Aaja Shaam Hone Aaee (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2078902897,
+   "popularity": 77,
+   "decade": 1980
+  },
+  "it1337350604": {
+   "rank": 100000,
+   "title": "Aate Jaate Hanste Gaate (Remix)",
+   "artist": "Lata Mangeshkar",
+   "id": 2144983867,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1337350036": {
+   "rank": 98449,
+   "title": "Aaya Mausam Dosti Ka (Jhankar Beats)",
+   "artist": "Lata Mangeshkar",
+   "id": 2075977767,
+   "popularity": 46,
+   "decade": 1980
+  },
+  "it1205635152": {
+   "rank": 250857,
+   "title": "Dheere Dheere Se Meri Zindagi Mein Aana",
+   "artist": "Anuradha Paudwal",
+   "id": 3173863751,
+   "popularity": 100,
+   "decade": 1980
+  },
+  "it1073377447": {
+   "rank": 27400,
+   "title": "Dheere Dhheere Se Meri Zindagi Mein Aana",
+   "artist": "Anuradha Paudwal",
+   "id": 3200926351,
+   "popularity": 12,
+   "decade": 1980
+  },
+  "it1337350673": {
+   "rank": 38857,
+   "title": "DIL DEEWANA",
+   "artist": "Lata Mangeshkar",
+   "id": 2223545477,
+   "popularity": 22,
+   "decade": 1980
+  },
+  "it1337350674": {
+   "rank": 67513,
+   "title": "Dil Deewana (Male Vocals)",
+   "artist": "S. P. Balasubrahmanyam",
+   "id": 451576982,
+   "popularity": 37,
+   "decade": 1980
+  },
+  "it1073377454": {
+   "rank": 106152,
+   "title": "Dil Ka Aalam (From \"Aashiqui\")",
+   "artist": "Kumar Sanu",
+   "id": 3202298801,
+   "popularity": 81,
+   "decade": 1980
+  },
+  "it1073377445": {
+   "rank": 66899,
+   "title": "Ek Sanam Chahiye Aashiqui Ke Liye",
+   "artist": "Kumar Sanu",
+   "id": 3173806101,
+   "popularity": 35,
+   "decade": 1980
+  },
+  "it1073377441": {
+   "rank": 100000,
+   "title": "Jaan - E - Jigar Jaaneman",
+   "artist": "Anuradha Paudwal",
+   "id": 3200926401,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1073377444": {
+   "rank": 162414,
+   "title": "Main Duniya Bhula Doonga",
+   "artist": "Anuradha Paudwal",
+   "id": 3201316641,
+   "popularity": 94,
+   "decade": 1980
+  },
+  "it1217871945": {
+   "rank": 1457,
+   "title": "Mann Kare Yaad Woh Din",
+   "artist": "Salil Choudhury",
+   "id": 144946274,
+   "popularity": 0,
+   "decade": 1980
+  },
+  "it1073377450": {
+   "rank": 100000,
+   "title": "Mera Dil Tere Liye",
+   "artist": "Anuradha Paudwal",
+   "id": 3200926411,
+   "popularity": 74,
+   "decade": 1980
+  },
+  "it1337350833": {
+   "rank": 104033,
+   "title": "Mere Rang Mein Rangne Wali",
+   "artist": "S. P. Balasubrahmanyam",
+   "id": 451576992,
+   "popularity": 78,
+   "decade": 1980
+  },
+  "it1073377446": {
+   "rank": 112987,
+   "title": "Nazar Ke Samne",
+   "artist": "Anuradha Paudwal",
+   "id": 3201316661,
+   "popularity": 84,
+   "decade": 1980
+  },
+  "it1217871946": {
+   "rank": 26019,
+   "title": "O Mere Saathi Re",
+   "artist": "Salil Choudhury",
+   "id": 144946276,
+   "popularity": 11,
+   "decade": 1980
+  },
+  "it1148209210": {
+   "rank": 105685,
+   "title": "Tamma Tamma Loge",
+   "artist": "Bappi Lahiri",
+   "id": 3201247251,
+   "popularity": 80,
+   "decade": 1980
+  },
+  "it1073377453": {
+   "rank": 114680,
+   "title": "Tu Meri Zindagi Hai",
+   "artist": "Anuradha Paudwal",
+   "id": 3201316701,
+   "popularity": 86,
+   "decade": 1980
+  },
+  "it1536507644": {
+   "rank": 110851,
+   "title": "Tumse Milke",
+   "artist": "Asha Bhosle",
+   "id": 1114535262,
+   "popularity": 83,
+   "decade": 1980
+  },
+  "it1073377457": {
+   "rank": 100000,
+   "title": "Ab Tere Bin",
+   "artist": "Pintu Kumar Rajak",
+   "id": 4174130312,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1124402574": {
+   "rank": 158012,
+   "title": "Dil Kehta Hai (From \"Akele Hum Akele Tum\")",
+   "artist": "Kumar Sanu",
+   "id": 126699063,
+   "popularity": 69,
+   "decade": 1990
+  },
+  "it1124402832": {
+   "rank": 41657,
+   "title": "Dil Mera Churaya Kyun (From \"Akele Hum Akele Tum\")",
+   "artist": "Kumar Sanu",
+   "id": 126764121,
+   "popularity": 18,
+   "decade": 1990
+  },
+  "it1366555239": {
+   "rank": 171791,
+   "title": "Jaadu Teri Nazar",
+   "artist": "Udit Narayan",
+   "id": 480380802,
+   "popularity": 78,
+   "decade": 1990
+  },
+  "it1124402412": {
+   "rank": 72054,
+   "title": "Raja KO Rani Se",
+   "artist": "Udit Narayan",
+   "id": 126777401,
+   "popularity": 30,
+   "decade": 1990
+  },
+  "it1128764725": {
+   "rank": 108602,
+   "title": "Sandese Aate Hai",
+   "artist": "Sonu Nigam",
+   "id": 127543911,
+   "popularity": 57,
+   "decade": 1990
+  },
+  "it1141555016": {
+   "rank": 59290,
+   "title": "Adayein Bhi Hain Mohabbat Bhi Hai",
+   "artist": "Anuradha Paudwal",
+   "id": 3173863841,
+   "popularity": 24,
+   "decade": 1990
+  },
+  "it1141555027": {
+   "rank": null
+  },
+  "it1128776441": {
+   "rank": 117934,
+   "title": "Jab Koi Baat Bigad Jaye (From \"Jurm\")",
+   "artist": "Kumar Sanu",
+   "id": 127254317,
+   "popularity": 60,
+   "decade": 1990
+  },
+  "it1337292186": {
+   "rank": 100000,
+   "title": "Kabhi Main Kahoon (Remix)",
+   "artist": "Hariharan",
+   "id": 3607086742,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1536819574": {
+   "rank": 100000,
+   "title": "Maine Pyar Tumhi Se Kiya Hai",
+   "artist": "Jaydev kumar music",
+   "id": 3889533541,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1388885586": {
+   "rank": 147066,
+   "title": "Saat Samundar Paar, Pt. 1",
+   "artist": "Sadhana Sargam",
+   "id": 504382392,
+   "popularity": 66,
+   "decade": 1990
+  },
+  "it1536509153": {
+   "rank": 8891,
+   "title": "Tip Tip Tip Tip Baarish",
+   "artist": "Bappi Lahiri",
+   "id": 1114474072,
+   "popularity": 1,
+   "decade": 1990
+  },
+  "it1141555018": {
+   "rank": 100000,
+   "title": "Tu Pyar Hai Kisi Aur Ka",
+   "artist": "Ravi Kumar",
+   "id": 4234428942,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1141609924": {
+   "rank": null
+  },
+  "it1128760727": {
+   "rank": 163597,
+   "title": "Waada Raha Sanam",
+   "artist": "Abhijeet",
+   "id": 127544001,
+   "popularity": 74,
+   "decade": 1990
+  },
+  "it1128727057": {
+   "rank": 30129,
+   "title": "Chandni Raat Hai (From \"Baaghi\")",
+   "artist": "Kavita Krishnamurthy",
+   "id": 127188419,
+   "popularity": 12,
+   "decade": 1990
+  },
+  "it1129829578": {
+   "rank": 147852,
+   "title": "Dil Ne Yeh Kaha Hain Dil Se (From \"Dhadkan\")",
+   "artist": "Udit Narayan",
+   "id": 127101131,
+   "popularity": 67,
+   "decade": 1990
+  },
+  "it1536818440": {
+   "rank": 200610,
+   "title": "Hum Laakh Chupaye",
+   "artist": "Asha Bhosle",
+   "id": 1115774982,
+   "popularity": 83,
+   "decade": 1990
+  },
+  "it1233064373": {
+   "rank": 11151,
+   "title": "Jaanam, Jaanam, Jaanam (From \"Virodhi\")",
+   "artist": "Anu Malik",
+   "id": 357397741,
+   "popularity": 3,
+   "decade": 1990
+  },
+  "it1536818444": {
+   "rank": 33107,
+   "title": "Maine Yeh Dil Tumko Diya",
+   "artist": "Alka Yagnik",
+   "id": 1115775022,
+   "popularity": 16,
+   "decade": 1990
+  },
+  "it1128665306": {
+   "rank": 95966,
+   "title": "Na Kajare Ki Dhar (With Jhankar Beats)",
+   "artist": "Pankaj Udhas",
+   "id": 127523301,
+   "popularity": 40,
+   "decade": 1990
+  },
+  "it1340749968": {
+   "rank": 227084,
+   "title": "Pehla Nasha",
+   "artist": "Udit Narayan",
+   "id": 453858372,
+   "popularity": 90,
+   "decade": 1990
+  },
+  "it1129810470": {
+   "rank": 64790,
+   "title": "Sochenge Tumhe Pyar (From \"Deewana\")",
+   "artist": "Kumar Sanu",
+   "id": 499383122,
+   "popularity": 25,
+   "decade": 1990
+  },
+  "it1129810576": {
+   "rank": 31895,
+   "title": "Teri Isi Ada Pe Sanam (From \"Deewana\")",
+   "artist": "Kumar Sanu",
+   "id": 126698927,
+   "popularity": 14,
+   "decade": 1990
+  },
+  "it1340749971": {
+   "rank": 100000,
+   "title": "Yahan Ke Hum Sikandar (LoFi)",
+   "artist": "Sadhana Sargam",
+   "id": 3366639081,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1209504216": {
+   "rank": 18178,
+   "title": "Aap Ko Dekh Kar",
+   "artist": "Kumar Sanu",
+   "id": 144391882,
+   "popularity": 4,
+   "decade": 1990
+  },
+  "it1127722638": {
+   "rank": 54760,
+   "title": "Bahut Pyar Karte Hai (Female Version)",
+   "artist": "Anuradha Paudwal",
+   "id": 127258087,
+   "popularity": 22,
+   "decade": 1990
+  },
+  "it1126293590": {
+   "rank": 56689,
+   "title": "Bin Tere Sanam",
+   "artist": "Udit Narayan",
+   "id": 127104795,
+   "popularity": 23,
+   "decade": 1990
+  },
+  "it1123608027": {
+   "rank": 94173,
+   "title": "Jeeta Tha Jiske Liye",
+   "artist": "Kumar Sanu",
+   "id": 126614281,
+   "popularity": 39,
+   "decade": 1990
+  },
+  "it1126859340": {
+   "rank": 139158,
+   "title": "Kay Sera Sera",
+   "artist": "Shankar Mahadevan",
+   "id": 127195591,
+   "popularity": 64,
+   "decade": 1990
+  },
+  "it1123608166": {
+   "rank": 28246,
+   "title": "Saaton Janam Main Tere (From \"Dilwale\")",
+   "artist": "Kumar Sanu",
+   "id": 126686017,
+   "popularity": 10,
+   "decade": 1990
+  },
+  "it1536516018": {
+   "rank": 102035,
+   "title": "Tere Dar Par Sanam (Male Version)",
+   "artist": "Kumar Sanu",
+   "id": 1114532132,
+   "popularity": 54,
+   "decade": 1990
+  },
+  "it1125937054": {
+   "rank": 115544,
+   "title": "Ye Kaali Kaali Aankhen",
+   "artist": "Kumar Sanu",
+   "id": 127051993,
+   "popularity": 59,
+   "decade": 1990
+  },
+  "it587001062": {
+   "rank": null
+  },
+  "it1128728590": {
+   "rank": 163393,
+   "title": "Chura Ke Dil Mera (From \"Main Khiladi Tu Anari\")",
+   "artist": "Kumar Sanu",
+   "id": 126699061,
+   "popularity": 73,
+   "decade": 1990
+  },
+  "it1576163653": {
+   "rank": 129542,
+   "title": "Ek Ladki Ko Dekha",
+   "artist": "Kumar Sanu",
+   "id": 624287462,
+   "popularity": 61,
+   "decade": 1990
+  },
+  "it1536509481": {
+   "rank": 100000,
+   "title": "Honthon Pe Bas (Jhankar)",
+   "artist": "Lata Mangeshkar",
+   "id": 1155688732,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1128729497": {
+   "rank": 67725,
+   "title": "Main Khiladi Tu Anari",
+   "artist": "Abhijeet",
+   "id": 127538873,
+   "popularity": 28,
+   "decade": 1990
+  },
+  "it1536518241": {
+   "rank": 87386,
+   "title": "Raah Mein Unse Mulaqat",
+   "artist": "Kumar Sanu",
+   "id": 1114515792,
+   "popularity": 37,
+   "decade": 1990
+  },
+  "it1450857523": {
+   "rank": 100216,
+   "title": "Rim Jhim Rim Jhim",
+   "artist": "Kumar Sanu",
+   "id": 624287502,
+   "popularity": 53,
+   "decade": 1990
+  },
+  "it1536820755": {
+   "rank": 107751,
+   "title": "Sambhala Hai Maine",
+   "artist": "Kumar Sanu",
+   "id": 1116267252,
+   "popularity": 56,
+   "decade": 1990
+  },
+  "it1128665304": {
+   "rank": 215614,
+   "title": "Tip Tip Barsa Paani",
+   "artist": "Udit Narayan",
+   "id": 127522627,
+   "popularity": 88,
+   "decade": 1990
+  },
+  "it1338736845": {
+   "rank": 100000,
+   "title": "Tu Mile Dil Khile (Jhankar Beats) (Male Vocals)",
+   "artist": "Kumar Sanu",
+   "id": 2133576927,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it6848566910": {
+   "rank": 47500,
+   "title": "Gup Chup Gup Chup",
+   "artist": "Ila Arun",
+   "id": 1114533182,
+   "popularity": 19,
+   "decade": 1990
+  },
+  "it1550793662": {
+   "rank": 21455,
+   "title": "Hai Rama (Remix)",
+   "artist": "Hariharan",
+   "id": 2787785932,
+   "popularity": 8,
+   "decade": 1990
+  },
+  "it1536516739": {
+   "rank": 66330,
+   "title": "Humko Sirf Tumse",
+   "artist": "Kumar Sanu",
+   "id": 1114569572,
+   "popularity": 27,
+   "decade": 1990
+  },
+  "it1536511641": {
+   "rank": 74783,
+   "title": "Jaati Hoon Main",
+   "artist": "Kumar Sanu",
+   "id": 1114533192,
+   "popularity": 33,
+   "decade": 1990
+  },
+  "it1536516745": {
+   "rank": 37602,
+   "title": "Love Tujhe Love Main Karta",
+   "artist": "Kumar Sanu",
+   "id": 1114569612,
+   "popularity": 17,
+   "decade": 1990
+  },
+  "it1550793906": {
+   "rank": 18456,
+   "title": "Rangeela Re (Lofi Mix)",
+   "artist": "Asha Bhosle",
+   "id": 3867302771,
+   "popularity": 5,
+   "decade": 1990
+  },
+  "it1550793908": {
+   "rank": 100000,
+   "title": "Tanha Tanha Yahan Pe Jeena (Lofi Mix)",
+   "artist": "Asha Bhosle",
+   "id": 3681858382,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1442935093": {
+   "rank": 32997,
+   "title": "Tu Hi Re",
+   "artist": "Hariharan",
+   "id": 65372624,
+   "popularity": 15,
+   "decade": 1990
+  },
+  "it1443529898": {
+   "rank": 100000,
+   "title": "Aaj Main Upar (Afro Mix)",
+   "artist": "Kavita Krishnamurthy",
+   "id": 4471919732,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it1536509759": {
+   "rank": 148684,
+   "title": "Aaye Ho Meri Zindagi Mein (Male Version)",
+   "artist": "Udit Narayan",
+   "id": 1114574222,
+   "popularity": 68,
+   "decade": 1990
+  },
+  "it1443529890": {
+   "rank": 100000,
+   "title": "Bahon Ke Darmiyan (Acoustic Version)",
+   "artist": "Alka Yagnik",
+   "id": 4338138382,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it673575197": {
+   "rank": 177243,
+   "title": "Are Re Are",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804332,
+   "popularity": 80,
+   "decade": 1990
+  },
+  "it673575209": {
+   "rank": null
+  },
+  "it673575198": {
+   "rank": 159984,
+   "title": "Bholi Si Surat",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804342,
+   "popularity": 71,
+   "decade": 1990
+  },
+  "it1130320645": {
+   "rank": 93206,
+   "title": "Chaand Taare",
+   "artist": "Abhijeet",
+   "id": 127772827,
+   "popularity": 38,
+   "decade": 1990
+  },
+  "it1338702171": {
+   "rank": 7889,
+   "title": "Chanda Re Chanda Re",
+   "artist": "Hariharan",
+   "id": 451892152,
+   "popularity": 0,
+   "decade": 1990
+  },
+  "it673575199": {
+   "rank": 213428,
+   "title": "Dholna",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804352,
+   "popularity": 86,
+   "decade": 1990
+  },
+  "it673575193": {
+   "rank": 226397,
+   "title": "Dil To Pagal Hai",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804322,
+   "popularity": 89,
+   "decade": 1990
+  },
+  "it1550794910": {
+   "rank": 159061,
+   "title": "Do Dil Mil Rahe Hai",
+   "artist": "Kumar Sanu",
+   "id": 1222380682,
+   "popularity": 70,
+   "decade": 1990
+  },
+  "it1130320761": {
+   "rank": 98789,
+   "title": "Ek Din Aap",
+   "artist": "Kumar Sanu",
+   "id": 127772831,
+   "popularity": 41,
+   "decade": 1990
+  },
+  "it673575203": {
+   "rank": 164158,
+   "title": "Ek Duje Ke Vaaste",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804392,
+   "popularity": 75,
+   "decade": 1990
+  },
+  "it673575202": {
+   "rank": 174339,
+   "title": "Koi Ladki Hai",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804382,
+   "popularity": 79,
+   "decade": 1990
+  },
+  "it673575206": {
+   "rank": 194906,
+   "title": "Le Gayi",
+   "artist": "Asha Bhosle",
+   "id": 1203804402,
+   "popularity": 82,
+   "decade": 1990
+  },
+  "it1130320632": {
+   "rank": 133110,
+   "title": "Main Koi Aisa Geet Gaoon",
+   "artist": "Abhijeet",
+   "id": 127772823,
+   "popularity": 62,
+   "decade": 1990
+  },
+  "it1537463590": {
+   "rank": 77504,
+   "title": "Mere Khwabon Mein Tu",
+   "artist": "Alka Yagnik",
+   "id": 1121153992,
+   "popularity": 34,
+   "decade": 1990
+  },
+  "it1550794918": {
+   "rank": 162254,
+   "title": "Meri Mehbooba",
+   "artist": "Kumar Sanu",
+   "id": 1222380722,
+   "popularity": 72,
+   "decade": 1990
+  },
+  "it1537463600": {
+   "rank": 87005,
+   "title": "Mushkil Bada Yeh Pyaar Hai",
+   "artist": "Alka Yagnik",
+   "id": 1121154032,
+   "popularity": 36,
+   "decade": 1990
+  },
+  "it673575201": {
+   "rank": 144250,
+   "title": "Pyar Kar",
+   "artist": "Lata Mangeshkar",
+   "id": 1203804372,
+   "popularity": 65,
+   "decade": 1990
+  },
+  "it1536513931": {
+   "rank": null
+  },
+  "it1550794922": {
+   "rank": 165158,
+   "title": "Yeh Dil Deewana",
+   "artist": "Sonu Nigam",
+   "id": 1222380762,
+   "popularity": 76,
+   "decade": 1990
+  },
+  "it1541319751": {
+   "rank": 18149,
+   "title": "Aankhon Se Tune Kya Keh Diya (Lofi Mix)",
+   "artist": "Kumar Sanu",
+   "id": 1824945597,
+   "popularity": 3,
+   "decade": 1990
+  },
+  "it212790571": {
+   "rank": null
+  },
+  "it1130322151": {
+   "rank": 426970,
+   "title": "Chaiyya Chaiyya",
+   "artist": "Sukhwinder Singh",
+   "id": 127772709,
+   "popularity": 100,
+   "decade": 1990
+  },
+  "it1130322222": {
+   "rank": 228951,
+   "title": "Dil Se Re",
+   "artist": "A.R. Rahman",
+   "id": 127772713,
+   "popularity": 90,
+   "decade": 1990
+  },
+  "it212790561": {
+   "rank": 83176,
+   "title": "Jab Kisiki Taraf Dil",
+   "artist": "Jatin-Lalit",
+   "id": 69318861,
+   "popularity": 35,
+   "decade": 1990
+  },
+  "it1130322192": {
+   "rank": 241681,
+   "title": "Jiya Jale",
+   "artist": "Lata Mangeshkar",
+   "id": 127772711,
+   "popularity": 96,
+   "decade": 1990
+  },
+  "it6848566380": {
+   "rank": 100000,
+   "title": "Kisi Disco Mein Jaaye",
+   "artist": "Alka Yagnik",
+   "id": 4497069221,
+   "popularity": 51,
+   "decade": 1990
+  },
+  "it300388432": {
+   "rank": 266465,
+   "title": "Koi Mil Gaya",
+   "artist": "Jatin-Lalit",
+   "id": 69318864,
+   "popularity": 97,
+   "decade": 1990
+  },
+  "it300388376": {
+   "rank": 355457,
+   "title": "Kuch Kuch Hota Hai",
+   "artist": "Jatin-Lalit",
+   "id": 69318863,
+   "popularity": 99,
+   "decade": 1990
+  },
+  "it300388590": {
+   "rank": 237950,
+   "title": "Ladki Badi Anjani Hai",
+   "artist": "Jatin-Lalit",
+   "id": 67928629,
+   "popularity": 94,
+   "decade": 1990
+  },
+  "it1537488034": {
+   "rank": 30798,
+   "title": "Madhosh Dil Ki Dhadkan",
+   "artist": "Lata Mangeshkar",
+   "id": 1121161712,
+   "popularity": 13,
+   "decade": 1990
+  },
+  "it1537488368": {
+   "rank": 72329,
+   "title": "O Jaana Na Jaana, Pt. 1",
+   "artist": "Kumar Sanu",
+   "id": 1121161732,
+   "popularity": 30,
+   "decade": 1990
+  },
+  "it1140246746": {
+   "rank": 40917,
+   "title": "O O Jaane Jaana",
+   "artist": "Kamaal Khan",
+   "id": 3198714661,
+   "popularity": 17,
+   "decade": 1990
+  },
+  "it1140377823": {
+   "rank": 134280,
+   "title": "Pyar Kiya To Nibhana (From \"Major Saab\")",
+   "artist": "Anuradha Paudwal",
+   "id": 3173772781,
+   "popularity": 63,
+   "decade": 1990
+  },
+  "it300388561": {
+   "rank": 239442,
+   "title": "Raghupati Raghav",
+   "artist": "Jatin-Lalit",
+   "id": 67928628,
+   "popularity": 95,
+   "decade": 1990
+  },
+  "it300388449": {
+   "rank": 276301,
+   "title": "Saajanji Ghar Aaye",
+   "artist": "Jatin-Lalit",
+   "id": 69318865,
+   "popularity": 97,
+   "decade": 1990
+  },
+  "it1416769321": {
+   "rank": 233692,
+   "title": "Satarangi Re",
+   "artist": "Sonu Nigam",
+   "id": 127772719,
+   "popularity": 93,
+   "decade": 1990
+  },
+  "it6848565909": {
+   "rank": 66187,
+   "title": "Soldier Soldier Meethi Baaten (Remix)",
+   "artist": "Kumar Sanu",
+   "id": 1121153802,
+   "popularity": 26,
+   "decade": 1990
+  },
+  "it300388509": {
+   "rank": 209764,
+   "title": "Tujhe Yaad Na Meri Aayee",
+   "artist": "Jatin-Lalit",
+   "id": 67928627,
+   "popularity": 85,
+   "decade": 1990
+  },
+  "it300388476": {
+   "rank": 213650,
+   "title": "Yeh Ladka Hai Deewana",
+   "artist": "Jatin-Lalit",
+   "id": 69318867,
+   "popularity": 87,
+   "decade": 1990
+  },
+  "it274118169": {
+   "rank": 28818,
+   "title": "Aana Mere Pyar Ko (From \"Kabhi Haan Kabhi Naa\")",
+   "artist": "Jatin-Lalit",
+   "id": 357397731,
+   "popularity": 10,
+   "decade": 1990
+  },
+  "it1120781026": {
+   "rank": 232717,
+   "title": "Aankhon Ki Gustakhiyan",
+   "artist": "Kumar Sanu",
+   "id": 3198727661,
+   "popularity": 92,
+   "decade": 1990
+  },
+  "it274118154": {
+   "rank": 50131,
+   "title": "Ae Kash Ke Hum",
+   "artist": "Jatin-Lalit",
+   "id": 72047680,
+   "popularity": 21,
+   "decade": 1990
+  },
+  "it302381536": {
+   "rank": 108554,
+   "title": "Aur Kya",
+   "artist": "Jatin-Lalit",
+   "id": 342265931,
+   "popularity": 57,
+   "decade": 1990
+  },
+  "it1125939191": {
+   "rank": 109438,
+   "title": "Baadshah O Baadshah",
+   "artist": "Abhijeet",
+   "id": 127052081,
+   "popularity": 58,
+   "decade": 1990
+  },
+  "it302381533": {
+   "rank": 159787,
+   "title": "Banke Tera Jogi",
+   "artist": "Jatin-Lalit",
+   "id": 69318876,
+   "popularity": 70,
+   "decade": 1990
+  },
+  "it1537414437": {
+   "rank": 183952,
+   "title": "Chaaha Hai Tujhko",
+   "artist": "Udit Narayan",
+   "id": 1120766862,
+   "popularity": 81,
+   "decade": 1990
+  },
+  "it895067718": {
+   "rank": 58627,
+   "title": "Chote Chote Bhaiyon Ke Bade Bhaiya",
+   "artist": "Udit Narayan",
+   "id": 80587556,
+   "popularity": 23,
+   "decade": 1990
+  },
+  "it1537415197": {
+   "rank": 73172,
+   "title": "Chunnari Chunnari (Remix)",
+   "artist": "Anuradha Sriram",
+   "id": 2782729272,
+   "popularity": 31,
+   "decade": 1990
+  },
+  "it274118260": {
+   "rank": 21291,
+   "title": "Deewana Dil Deewana",
+   "artist": "Jatin-Lalit",
+   "id": 72047684,
+   "popularity": 7,
+   "decade": 1990
+  },
+  "it1541081885": {
+   "rank": 10291,
+   "title": "Hoshwalon Ko Khabar Kya (Lofi Mix)",
+   "artist": "Jagjit Singh",
+   "id": 1734892127,
+   "popularity": 2,
+   "decade": 1990
+  },
+  "it1222903680": {
+   "rank": 68819,
+   "title": "Hum Nahin (From \"Hungama\")",
+   "artist": "Abhijeet",
+   "id": 127101017,
+   "popularity": 29,
+   "decade": 1990
+  },
+  "it302381535": {
+   "rank": 48745,
+   "title": "I Am the Best",
+   "artist": "Jatin-Lalit",
+   "id": 69318877,
+   "popularity": 20,
+   "decade": 1990
+  },
+  "it1536519640": {
+   "rank": 205641,
+   "title": "Ishq Bina",
+   "artist": "Anuradha Sriram",
+   "id": 1114525622,
+   "popularity": 84,
+   "decade": 1990
+  },
+  "it1547275802": {
+   "rank": 74650,
+   "title": "Jaanam Samjha Karo",
+   "artist": "Anu Malik",
+   "id": 1195998612,
+   "popularity": 32,
+   "decade": 1990
+  },
+  "it1120781044": {
+   "rank": 100019,
+   "title": "Jhonka Hawa Ka",
+   "artist": "Hariharan",
+   "id": 3198727721,
+   "popularity": 52,
+   "decade": 1990
+  },
+  "it1541082163": {
+   "rank": 26225,
+   "title": "Jo Haal Dil Ka (Lofi Mix)",
+   "artist": "Kumar Sanu",
+   "id": 1721523637,
+   "popularity": 9,
+   "decade": 1990
+  },
+  "it895067725": {
+   "rank": 28879,
+   "title": "Mhare Hiwra Main Nache Mor (From \"Hum Saath Saath Hain\")",
+   "artist": "Hariharan",
+   "id": 458760692,
+   "popularity": 11,
+   "decade": 1990
+  },
+  "it1536519878": {
+   "rank": 167292,
+   "title": "Nahin Saamne Tu",
+   "artist": "Hariharan",
+   "id": 1114525672,
+   "popularity": 77,
+   "decade": 1990
+  },
+  "it302381531": {
+   "rank": 91458,
+   "title": "Phir Bhi Dil Hai Hindustani",
+   "artist": "Jatin-Lalit",
+   "id": 342265801,
+   "popularity": 37,
+   "decade": 1990
+  },
+  "it1536519896": {
+   "rank": 197417,
+   "title": "Ramta Jogi",
+   "artist": "Sukhwinder Singh",
+   "id": 1114525702,
+   "popularity": 83,
+   "decade": 1990
+  },
+  "it1536519898": {
+   "rank": 304934,
+   "title": "Taal Se Taal",
+   "artist": "Alka Yagnik",
+   "id": 1114525712,
+   "popularity": 98,
+   "decade": 1990
+  },
+  "it1536519902": {
+   "rank": 229569,
+   "title": "Taal Se Taal (Western Version)",
+   "artist": "Sukhwinder Singh",
+   "id": 1114525722,
+   "popularity": 91,
+   "decade": 1990
+  },
+  "it6848566296": {
+   "rank": 168992,
+   "title": "Teri Chunnariya",
+   "artist": "Kumar Sanu",
+   "id": 1115432362,
+   "popularity": 77,
+   "decade": 1990
+  },
+  "it1125939126": {
+   "rank": 135372,
+   "title": "Woh Ladki Jo",
+   "artist": "Abhijeet",
+   "id": 127052079,
+   "popularity": 63,
+   "decade": 1990
+  },
+  "it294532490": {
+   "rank": 105063,
+   "title": "Woh Pehli Baar",
+   "artist": "Vishal Dadlani",
+   "id": 2245461,
+   "popularity": 55,
+   "decade": 1990
+  },
+  "it274118267": {
+   "rank": 18850,
+   "title": "Woh To Hai Albela",
+   "artist": "Jatin-Lalit",
+   "id": 72047685,
+   "popularity": 6,
+   "decade": 1990
+  },
+  "it673690047": {
+   "rank": 233132,
+   "title": "Aankhein Khuli",
+   "artist": "Lata Mangeshkar",
+   "id": 1203797652,
+   "popularity": 75,
+   "decade": 2000
+  },
+  "it1129831333": {
+   "rank": 200542,
+   "title": "Aksar Is Duniya Mein",
+   "artist": "Alka Yagnik",
+   "id": 127692107,
+   "popularity": 65,
+   "decade": 2000
+  },
+  "it673594550": {
+   "rank": 173692,
+   "title": "Chupke Se",
+   "artist": "Sadhana Sargam",
+   "id": 1203804452,
+   "popularity": 57,
+   "decade": 2000
+  },
+  "it1129830294": {
+   "rank": 150881,
+   "title": "Dulhe Ka Sehra (Male Version)",
+   "artist": "Nusrat Fateh Ali Khan",
+   "id": 127692099,
+   "popularity": 45,
+   "decade": 2000
+  },
+  "it1138918971": {
+   "rank": 69099,
+   "title": "Ek Garam Chai Ki Pyali",
+   "artist": "Anu Malik",
+   "id": 3202267451,
+   "popularity": 15,
+   "decade": 2000
+  },
+  "it673690042": {
+   "rank": 265950,
+   "title": "Humko Humise Chura Lo",
+   "artist": "Lata Mangeshkar",
+   "id": 1203797622,
+   "popularity": 85,
+   "decade": 2000
+  },
+  "it267285400": {
+   "rank": 32174,
+   "title": "Mr. Lova Lova",
+   "artist": "Anu Malik",
+   "id": 72240127,
+   "popularity": 7,
+   "decade": 2000
+  },
+  "it267285488": {
+   "rank": 79526,
+   "title": "Neend Churayee Meri",
+   "artist": "Anu Malik",
+   "id": 72240128,
+   "popularity": 18,
+   "decade": 2000
+  },
+  "it6848567162": {
+   "rank": 150821,
+   "title": "Pyar Dilon Ka Mela Hai",
+   "artist": "Alka Yagnik",
+   "id": 1116290872,
+   "popularity": 45,
+   "decade": 2000
+  },
+  "it300388195": {
+   "rank": 447871,
+   "title": "Bole Chudiyan",
+   "artist": "Jatin-Lalit",
+   "id": 69318890,
+   "popularity": 99,
+   "decade": 2000
+  },
+  "it501263468": {
+   "rank": 162665,
+   "title": "Chaahat (From \"Blood Money\")",
+   "artist": "Jeet Gannguli",
+   "id": 128951000,
+   "popularity": 53,
+   "decade": 2000
+  },
+  "it1075196821": {
+   "rank": 24935,
+   "title": "Chhoti Chhoti Raatein",
+   "artist": "Sonu Nigam",
+   "id": 3196383461,
+   "popularity": 4,
+   "decade": 2000
+  },
+  "it300388228": {
+   "rank": 344018,
+   "title": "Deewana Hai Dekho",
+   "artist": "Sandesh Shandilya",
+   "id": 69318951,
+   "popularity": 96,
+   "decade": 2000
+  },
+  "it1138970381": {
+   "rank": 100761,
+   "title": "Dil Chahta Hai",
+   "artist": "Shankar Mahadevan",
+   "id": 3194865591,
+   "popularity": 27,
+   "decade": 2000
+  },
+  "it305751199": {
+   "rank": 258142,
+   "title": "Ghanan Ghanan",
+   "artist": "A.R. Rahman",
+   "id": 13175615,
+   "popularity": 83,
+   "decade": 2000
+  },
+  "it1138970382": {
+   "rank": null
+  },
+  "it1550796236": {
+   "rank": 192046,
+   "title": "Jab Dil Mile",
+   "artist": "Asha Bhosle",
+   "id": 1222385442,
+   "popularity": 62,
+   "decade": 2000
+  },
+  "it300388192": {
+   "rank": 349933,
+   "title": "Kabhi Khushi Kabhie Gham",
+   "artist": "Jatin-Lalit",
+   "id": 69318889,
+   "popularity": 98,
+   "decade": 2000
+  },
+  "it300388229": {
+   "rank": null
+  },
+  "it1138970389": {
+   "rank": 60419,
+   "title": "Kaisi Hai Ye Rut",
+   "artist": "Srinivas",
+   "id": 3194865621,
+   "popularity": 12,
+   "decade": 2000
+  },
+  "it1138970390": {
+   "rank": 116309,
+   "title": "Koi Kahe Kehta Rahe",
+   "artist": "Shankar Mahadevan",
+   "id": 3194865631,
+   "popularity": 34,
+   "decade": 2000
+  },
+  "it1551664452": {
+   "rank": 70289,
+   "title": "Meri Zindagi Mein Ajnabee",
+   "artist": "Kumar Sanu",
+   "id": 1227414052,
+   "popularity": 15,
+   "decade": 2000
+  },
+  "it305751200": {
+   "rank": 271640,
+   "title": "Mitwa",
+   "artist": "A.R. Rahman",
+   "id": 13175608,
+   "popularity": 88,
+   "decade": 2000
+  },
+  "it305751217": {
+   "rank": 231165,
+   "title": "O Paalanhaare",
+   "artist": "Lata Mangeshkar",
+   "id": 13175613,
+   "popularity": 74,
+   "decade": 2000
+  },
+  "it305751207": {
+   "rank": 246355,
+   "title": "O Rey Chhori",
+   "artist": "A.R. Rahman",
+   "id": 13175610,
+   "popularity": 80,
+   "decade": 2000
+  },
+  "it305751202": {
+   "rank": 254124,
+   "title": "Radha Kaise Na Jale",
+   "artist": "Asha Bhosle",
+   "id": 13175609,
+   "popularity": 82,
+   "decade": 2000
+  },
+  "it1340760563": {
+   "rank": 100000,
+   "title": "Rehnaa Hai Tere Dil Mein (Lofi)",
+   "artist": "Kavita Krishnamurthy",
+   "id": 2711339882,
+   "popularity": 26,
+   "decade": 2000
+  },
+  "it300388220": {
+   "rank": 313186,
+   "title": "Say \"Shava Shava\"",
+   "artist": "Aadesh Shrivastava",
+   "id": 69318948,
+   "popularity": 94,
+   "decade": 2000
+  },
+  "it1340760576": {
+   "rank": null
+  },
+  "it300388205": {
+   "rank": 337028,
+   "title": "Suraj Hua Maddham",
+   "artist": "Sandesh Shandilya",
+   "id": 69318892,
+   "popularity": 95,
+   "decade": 2000
+  },
+  "it1138970392": {
+   "rank": 132902,
+   "title": "Tanhayee",
+   "artist": "Sonu Nigam",
+   "id": 3194865651,
+   "popularity": 39,
+   "decade": 2000
+  },
+  "it514419704": {
+   "rank": 111841,
+   "title": "Tera Deedar Hua",
+   "artist": "Pritam",
+   "id": 17616465,
+   "popularity": 31,
+   "decade": 2000
+  },
+  "it1258601659": {
+   "rank": 312608,
+   "title": "Teri Ore",
+   "artist": "Pritam",
+   "id": 382905611,
+   "popularity": 93,
+   "decade": 2000
+  },
+  "it1138970388": {
+   "rank": 62772,
+   "title": "Woh Ladki Hai Kahan",
+   "artist": "Shaan",
+   "id": 3194865611,
+   "popularity": 14,
+   "decade": 2000
+  },
+  "it300388222": {
+   "rank": 345528,
+   "title": "Yeh Ladka Hai Allah",
+   "artist": "Jatin-Lalit",
+   "id": 69318949,
+   "popularity": 97,
+   "decade": 2000
+  },
+  "it300388198": {
+   "rank": 312641,
+   "title": "You Are My Soniya",
+   "artist": "Sandesh Shandilya",
+   "id": 69318891,
+   "popularity": 93,
+   "decade": 2000
+  },
+  "it1340760572": {
+   "rank": 185745,
+   "title": "Zara Zara",
+   "artist": "Bombay Jayashri",
+   "id": 453663932,
+   "popularity": 61,
+   "decade": 2000
+  },
+  "it1545677140": {
+   "rank": 61881,
+   "title": "Aapke Pyaar Mein Hum (Jhankar)",
+   "artist": "Alka Yagnik",
+   "id": 1155680682,
+   "popularity": 13,
+   "decade": 2000
+  },
+  "it673594507": {
+   "rank": 119830,
+   "title": "Aye Udi Udi Udi",
+   "artist": "Adnan Sami",
+   "id": 1203804442,
+   "popularity": 37,
+   "decade": 2000
+  },
+  "it1536510730": {
+   "rank": 8896,
+   "title": "Dil Hai Tumhaara (Lofi Mix)",
+   "artist": "Alka Yagnik",
+   "id": 3226275891,
+   "popularity": 2,
+   "decade": 2000
+  },
+  "it673612298": {
+   "rank": 185288,
+   "title": "Jaane Dil Mein",
+   "artist": "Lata Mangeshkar",
+   "id": 1203798362,
+   "popularity": 60,
+   "decade": 2000
+  },
+  "it1545677151": {
+   "rank": 22463,
+   "title": "Jo Bhi Kasmein (Lofi Mix)",
+   "artist": "Alka Yagnik",
+   "id": 1720314537,
+   "popularity": 4,
+   "decade": 2000
+  },
+  "it1139112229": {
+   "rank": 29273,
+   "title": "Maahi Ve",
+   "artist": "Sukhwinder Singh",
+   "id": 3192982851,
+   "popularity": 6,
+   "decade": 2000
+  },
+  "it673594553": {
+   "rank": null
+  },
+  "it673594503": {
+   "rank": 172271,
+   "title": "Saathiya",
+   "artist": "Sonu Nigam",
+   "id": 1203804422,
+   "popularity": 56,
+   "decade": 2000
+  },
+  "it1120888161": {
+   "rank": null
+  },
+  "it673612582": {
+   "rank": 154214,
+   "title": "Sharara",
+   "artist": "Asha Bhosle",
+   "id": 1203797722,
+   "popularity": 49,
+   "decade": 2000
+  },
+  "it1331773159": {
+   "rank": 266602,
+   "title": "Achchi Lagti Ho",
+   "artist": "Udit Narayan",
+   "id": 436185932,
+   "popularity": 87,
+   "decade": 2000
+  },
+  "it1139142576": {
+   "rank": 151343,
+   "title": "Chalte Chalte",
+   "artist": "Abhijeet",
+   "id": 3195450921,
+   "popularity": 47,
+   "decade": 2000
+  },
+  "it274036026": {
+   "rank": 72911,
+   "title": "Chura Liyaa Hai Tumne",
+   "artist": "Himesh Reshammiya",
+   "id": 562228,
+   "popularity": 16,
+   "decade": 2000
+  },
+  "it1545675583": {
+   "rank": 26236,
+   "title": "Dil Ka Rishta (Jhankar)",
+   "artist": "Alka Yagnik",
+   "id": 1152093972,
+   "popularity": 6,
+   "decade": 2000
+  },
+  "it300388929": {
+   "rank": 220694,
+   "title": "It's the Time to Disco",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 69318927,
+   "popularity": 72,
+   "decade": 2000
+  },
+  "it300388792": {
+   "rank": 247188,
+   "title": "Kal Ho Naa Ho",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 69318939,
+   "popularity": 81,
+   "decade": 2000
+  },
+  "it300388930": {
+   "rank": 116582,
+   "title": "Kuch To Hua Hai",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 69318940,
+   "popularity": 34,
+   "decade": 2000
+  },
+  "it1115786561": {
+   "rank": 100000,
+   "title": "Lagan Lagi (Bulle Shah)",
+   "artist": "Madhusudan Singh Solanki",
+   "id": 1037085292,
+   "popularity": 26,
+   "decade": 2000
+  },
+  "it300388928": {
+   "rank": 290304,
+   "title": "Maahi Ve",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 69318924,
+   "popularity": 90,
+   "decade": 2000
+  },
+  "it1337317377": {
+   "rank": 162104,
+   "title": "Mann Ki Lagan",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 451475442,
+   "popularity": 53,
+   "decade": 2000
+  },
+  "it300388932": {
+   "rank": 214029,
+   "title": "Pretty Woman",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 67928650,
+   "popularity": 70,
+   "decade": 2000
+  },
+  "it1536515651": {
+   "rank": 39828,
+   "title": "Saari Raat Teri Yaad",
+   "artist": "Nadeem-Shravan",
+   "id": 1114490692,
+   "popularity": 10,
+   "decade": 2000
+  },
+  "it1139142575": {
+   "rank": 141526,
+   "title": "Suno Na Suno Na",
+   "artist": "Abhijeet",
+   "id": 3195450911,
+   "popularity": 40,
+   "decade": 2000
+  },
+  "it1139142574": {
+   "rank": null
+  },
+  "it1103753484": {
+   "rank": 107627,
+   "title": "Tu Aashiqui Hai",
+   "artist": "Vishal & Shekhar",
+   "id": 124185354,
+   "popularity": 29,
+   "decade": 2000
+  },
+  "it1352484512": {
+   "rank": 337939,
+   "title": "Tujhe Dekha To",
+   "artist": "Lata Mangeshkar",
+   "id": 464492152,
+   "popularity": 96,
+   "decade": 2000
+  },
+  "it1888494912": {
+   "rank": 117162,
+   "title": "Aadat",
+   "artist": "Atif Aslam",
+   "id": 3925432421,
+   "popularity": 36,
+   "decade": 2000
+  },
+  "it1545086262": {
+   "rank": 183964,
+   "title": "Aao Naa",
+   "artist": "Sadhana Sargam",
+   "id": 1179605052,
+   "popularity": 60,
+   "decade": 2000
+  },
+  "it469263365": {
+   "rank": 79719,
+   "title": "Agar Main Kahoon",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 72230657,
+   "popularity": 18,
+   "decade": 2000
+  },
+  "it673583146": {
+   "rank": 172984,
+   "title": "Aisa Des Hai Mera",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802342,
+   "popularity": 56,
+   "decade": 2000
+  },
+  "it673583190": {
+   "rank": 263627,
+   "title": "Do Pal",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802362,
+   "popularity": 85,
+   "decade": 2000
+  },
+  "it1120934449": {
+   "rank": null
+  },
+  "it673587367": {
+   "rank": 2648,
+   "title": "Introduction By Late Madan Mohan & The Making Of Tere Liye",
+   "artist": "Lata Mangeshkar",
+   "id": 1203805182,
+   "popularity": 1,
+   "decade": 2000
+  },
+  "it673583210": {
+   "rank": 112423,
+   "title": "Jaane Kyon",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802422,
+   "popularity": 31,
+   "decade": 2000
+  },
+  "it1888503245": {
+   "rank": 232356,
+   "title": "Kaho Na Kaho",
+   "artist": "Anu Malik",
+   "id": 3925436661,
+   "popularity": 74,
+   "decade": 2000
+  },
+  "it469263366": {
+   "rank": 34439,
+   "title": "Kitni Baatein",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 72230658,
+   "popularity": 9,
+   "decade": 2000
+  },
+  "it673583193": {
+   "rank": 176749,
+   "title": "Kyon Hawa",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802372,
+   "popularity": 58,
+   "decade": 2000
+  },
+  "it1120934442": {
+   "rank": 206808,
+   "title": "Main Hoon Na",
+   "artist": "Sonu Nigam",
+   "id": 3192755311,
+   "popularity": 66,
+   "decade": 2000
+  },
+  "it673583145": {
+   "rank": 292662,
+   "title": "Main Yahaan Hoon",
+   "artist": "Udit Narayan",
+   "id": 1203802332,
+   "popularity": 90,
+   "decade": 2000
+  },
+  "it1536515898": {
+   "rank": 1071,
+   "title": "Maine Jisko Chaaha",
+   "artist": "Alisha Chinai",
+   "id": 1114561022,
+   "popularity": 0,
+   "decade": 2000
+  },
+  "it273966578": {
+   "rank": 49183,
+   "title": "Mohabbat Se (From \"Gumnaam\")",
+   "artist": "Nadeem Shravan",
+   "id": 128098787,
+   "popularity": 12,
+   "decade": 2000
+  },
+  "it273966649": {
+   "rank": 21327,
+   "title": "Mohabbat Se Zyada",
+   "artist": "Nadeem Shravan",
+   "id": 569530,
+   "popularity": 3,
+   "decade": 2000
+  },
+  "it1116180563": {
+   "rank": 124783,
+   "title": "Mujhse Shaadi Karogi",
+   "artist": "Sonu Nigam",
+   "id": 3192709931,
+   "popularity": 38,
+   "decade": 2000
+  },
+  "it1139398594": {
+   "rank": 61035,
+   "title": "Saaki (From \"Musafir\")",
+   "artist": "Sukhwinder Singh",
+   "id": 3228929411,
+   "popularity": 13,
+   "decade": 2000
+  },
+  "it673583141": {
+   "rank": 310139,
+   "title": "Tere Liye",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802322,
+   "popularity": 92,
+   "decade": 2000
+  },
+  "it673587700": {
+   "rank": 25038,
+   "title": "The Making Of Do Pal",
+   "artist": "Lata Mangeshkar",
+   "id": 1203805222,
+   "popularity": 5,
+   "decade": 2000
+  },
+  "it673587705": {
+   "rank": 18241,
+   "title": "The Making Of Main Yahaan Hoon",
+   "artist": "Udit Narayan",
+   "id": 1203805242,
+   "popularity": 2,
+   "decade": 2000
+  },
+  "it673583206": {
+   "rank": 151062,
+   "title": "Tum Paas Aa Rahe Ho",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802412,
+   "popularity": 46,
+   "decade": 2000
+  },
+  "it1120934443": {
+   "rank": 207824,
+   "title": "Tumhe Jo Maine Dekha",
+   "artist": "Abhijeet",
+   "id": 3192755321,
+   "popularity": 67,
+   "decade": 2000
+  },
+  "it1120934453": {
+   "rank": 258432,
+   "title": "Tumse Milke Dil Ka",
+   "artist": "Sonu Nigam",
+   "id": 3192755381,
+   "popularity": 83,
+   "decade": 2000
+  },
+  "it1647133978": {
+   "rank": 137600,
+   "title": "Yeh Hum Aa Gaye Hain Kahaan",
+   "artist": "Lata Mangeshkar",
+   "id": 1203802352,
+   "popularity": 39,
+   "decade": 2000
+  },
+  "it1120951324": {
+   "rank": 86797,
+   "title": "Yeh Jo Des Hai Tera",
+   "artist": "A.R. Rahman",
+   "id": 3192109611,
+   "popularity": 20,
+   "decade": 2000
+  },
+  "it1120951296": {
+   "rank": 112645,
+   "title": "Yun Hi Chala Chal",
+   "artist": "Udit Narayan",
+   "id": 3192109561,
+   "popularity": 32,
+   "decade": 2000
+  },
+  "it1138158327": {
+   "rank": 85278,
+   "title": "Aap Ki Kashish",
+   "artist": "Himesh Reshammiya",
+   "id": 3186123261,
+   "popularity": 19,
+   "decade": 2000
+  },
+  "it1138158297": {
+   "rank": 146727,
+   "title": "Aashiq Banaya Aapne (From \"Hate Story Iv\")",
+   "artist": "Himesh Reshammiya",
+   "id": 3180097351,
+   "popularity": 44,
+   "decade": 2000
+  },
+  "it1888495037": {
+   "rank": 197612,
+   "title": "Agar Tum Mil Jao",
+   "artist": "Roop Kumar Rathod",
+   "id": 3925370551,
+   "popularity": 64,
+   "decade": 2000
+  },
+  "it1071079478": {
+   "rank": 237699,
+   "title": "Ajab Si",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317601,
+   "popularity": 77,
+   "decade": 2000
+  },
+  "it1134735768": {
+   "rank": 104486,
+   "title": "Billo Rani",
+   "artist": "Pritam",
+   "id": 3185519411,
+   "popularity": 28,
+   "decade": 2000
+  },
+  "it673539805": {
+   "rank": null
+  },
+  "it1071079631": {
+   "rank": 215424,
+   "title": "Dard - E - Disco",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317611,
+   "popularity": 71,
+   "decade": 2000
+  },
+  "it1071079640": {
+   "rank": 263579,
+   "title": "Deewangi Deewangi",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317621,
+   "popularity": 84,
+   "decade": 2000
+  },
+  "it1138205144": {
+   "rank": 36344,
+   "title": "Dus Bahane (From \"Dus\")",
+   "artist": "Shaan",
+   "id": 3107045941,
+   "popularity": 9,
+   "decade": 2000
+  },
+  "it1540747564": {
+   "rank": 6881,
+   "title": "Ek Dilruba Hai (Lofi Mix)",
+   "artist": "Udit Narayan",
+   "id": 1824976427,
+   "popularity": 1,
+   "decade": 2000
+  },
+  "it673591115": {
+   "rank": 169083,
+   "title": "Hey Shona",
+   "artist": "Sunidhi Chauhan",
+   "id": 1198283022,
+   "popularity": 55,
+   "decade": 2000
+  },
+  "it1136155157": {
+   "rank": 33355,
+   "title": "Jhalak Dikhlaja",
+   "artist": "Himesh Reshammiya",
+   "id": 3184938821,
+   "popularity": 8,
+   "decade": 2000
+  },
+  "it673539855": {
+   "rank": 396240,
+   "title": "Kajra Re",
+   "artist": "Shankar-Ehsaan-Loy",
+   "id": 1203804582,
+   "popularity": 99,
+   "decade": 2000
+  },
+  "it316981890": {
+   "rank": 121471,
+   "title": "Luka Chuppi",
+   "artist": "A.R. Rahman",
+   "id": 72239874,
+   "popularity": 37,
+   "decade": 2000
+  },
+  "it1134609814": {
+   "rank": 181351,
+   "title": "Mast Kalandar",
+   "artist": "Saleem Shahzada",
+   "id": 3185381501,
+   "popularity": 59,
+   "decade": 2000
+  },
+  "it316981881": {
+   "rank": 97161,
+   "title": "Masti Ki Paathshala",
+   "artist": "A.R. Rahman",
+   "id": 72239869,
+   "popularity": 23,
+   "decade": 2000
+  },
+  "it673686210": {
+   "rank": 266255,
+   "title": "My Dil Goes Mmmm",
+   "artist": "Vishal and Shekhar",
+   "id": 1198283372,
+   "popularity": 86,
+   "decade": 2000
+  },
+  "it316981880": {
+   "rank": 145573,
+   "title": "Rang De Basanti",
+   "artist": "A.R. Rahman",
+   "id": 16543858,
+   "popularity": 43,
+   "decade": 2000
+  },
+  "it316981894": {
+   "rank": 88654,
+   "title": "Roobaroo",
+   "artist": "A.R. Rahman",
+   "id": 72239876,
+   "popularity": 23,
+   "decade": 2000
+  },
+  "it1627254807": {
+   "rank": null
+  },
+  "it1138049879": {
+   "rank": 41173,
+   "title": "Tinka Tinka (From \"Karam\")",
+   "artist": "Alisha Chinai",
+   "id": 3107046251,
+   "popularity": 11,
+   "decade": 2000
+  },
+  "it1536603246": {
+   "rank": 107678,
+   "title": "Woh Kisna Hai",
+   "artist": "Sukhwinder Singh",
+   "id": 1115448972,
+   "popularity": 30,
+   "decade": 2000
+  },
+  "it1888495036": {
+   "rank": 105776,
+   "title": "Woh Lamhe Woh Baatein",
+   "artist": "Atif Aslam",
+   "id": 3925477871,
+   "popularity": 28,
+   "decade": 2000
+  },
+  "it1275639470": {
+   "rank": 245885,
+   "title": "Aaj Ki Raat",
+   "artist": "Alisha Chinai",
+   "id": 3185137481,
+   "popularity": 79,
+   "decade": 2000
+  },
+  "it1536515234": {
+   "rank": 141877,
+   "title": "Aashiqui Mein Teri",
+   "artist": "Himesh Reshammiya",
+   "id": 1114474122,
+   "popularity": 42,
+   "decade": 2000
+  },
+  "it1136337131": {
+   "rank": null
+  },
+  "it630680339": {
+   "rank": 87739,
+   "title": "Ay Hairathe",
+   "artist": "A.R. Rahman",
+   "id": 13203862,
+   "popularity": 21,
+   "decade": 2000
+  },
+  "it264849909": {
+   "rank": 210462,
+   "title": "Barso Re",
+   "artist": "A.R. Rahman",
+   "id": 13203861,
+   "popularity": 68,
+   "decade": 2000
+  },
+  "it1842071144": {
+   "rank": 211456,
+   "title": "Beedi",
+   "artist": "Vishal Bhardwaj",
+   "id": 3572205941,
+   "popularity": 69,
+   "decade": 2000
+  },
+  "it673576188": {
+   "rank": 272257,
+   "title": "Chand Sifarish",
+   "artist": "Kailash Kher",
+   "id": 1203801102,
+   "popularity": 88,
+   "decade": 2000
+  },
+  "it673572927": {
+   "rank": 248005,
+   "title": "Crazy Kiya Re",
+   "artist": "Sunidhi Chauhan",
+   "id": 1203800902,
+   "popularity": 82,
+   "decade": 2000
+  },
+  "it264849994": {
+   "rank": null
+  },
+  "it305752290": {
+   "rank": 246111,
+   "title": "Kabhi Alvida Naa Kehna",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 13188593,
+   "popularity": 80,
+   "decade": 2000
+  },
+  "it1136363098": {
+   "rank": null
+  },
+  "it1627254797": {
+   "rank": null
+  },
+  "it1340774328": {
+   "rank": 476356,
+   "title": "Maula Mere Maula",
+   "artist": "Roop Kumar Rathod",
+   "id": 453458762,
+   "popularity": 100,
+   "decade": 2000
+  },
+  "it305752291": {
+   "rank": 212419,
+   "title": "Mitwa (From \"Kabhi Alvida Naa Kehna\")",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 6580859,
+   "popularity": 69,
+   "decade": 2000
+  },
+  "it1136212141": {
+   "rank": 107347,
+   "title": "Mujhko Yaad Sataye Teri",
+   "artist": "Himesh Reshammiya",
+   "id": 3191667761,
+   "popularity": 29,
+   "decade": 2000
+  },
+  "it1134568764": {
+   "rank": 305191,
+   "title": "Salaam-E-Ishq",
+   "artist": "Sonu Nigam",
+   "id": 3185342751,
+   "popularity": 91,
+   "decade": 2000
+  },
+  "it264849919": {
+   "rank": 316043,
+   "title": "Tere Bina\u00a0",
+   "artist": "A.R. Rahman",
+   "id": 2103807,
+   "popularity": 94,
+   "decade": 2000
+  },
+  "it1140029502": {
+   "rank": null
+  },
+  "it673572928": {
+   "rank": null
+  },
+  "it1888494363": {
+   "rank": 119408,
+   "title": "Tu Hi Meri Shab Hai",
+   "artist": "Pritam",
+   "id": 3925362061,
+   "popularity": 36,
+   "decade": 2000
+  },
+  "it305752293": {
+   "rank": 216771,
+   "title": "Tumhi Dekho Naa",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 13188596,
+   "popularity": 72,
+   "decade": 2000
+  },
+  "it305752292": {
+   "rank": 169767,
+   "title": "Where's the Party Tonight",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 13188595,
+   "popularity": 55,
+   "decade": 2000
+  },
+  "it1134725382": {
+   "rank": 159463,
+   "title": "Aao Milo Chalo",
+   "artist": "Pritam",
+   "id": 3185543181,
+   "popularity": 51,
+   "decade": 2000
+  },
+  "it1824453546": {
+   "rank": 75558,
+   "title": "Alvida (From \"Life in a Metro\")",
+   "artist": "Pritam",
+   "id": 98296092,
+   "popularity": 17,
+   "decade": 2000
+  },
+  "it1134701724": {
+   "rank": 158309,
+   "title": "Bhool Bhulaiyaa",
+   "artist": "Pritam",
+   "id": 3185245771,
+   "popularity": 50,
+   "decade": 2000
+  },
+  "it1071079666": {
+   "rank": 237638,
+   "title": "Dastaan - E - Om Shanti Om",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317661,
+   "popularity": 77,
+   "decade": 2000
+  },
+  "it1071079663": {
+   "rank": 238768,
+   "title": "Dhoom Taana",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317651,
+   "popularity": 78,
+   "decade": 2000
+  },
+  "it1071079655": {
+   "rank": 195888,
+   "title": "Jag Soona Soona Lage",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317641,
+   "popularity": 63,
+   "decade": 2000
+  },
+  "it1134701727": {
+   "rank": 192311,
+   "title": "Labon Ko",
+   "artist": "Pritam",
+   "id": 3185245781,
+   "popularity": 63,
+   "decade": 2000
+  },
+  "it1071079652": {
+   "rank": 360817,
+   "title": "Main Agar Kahoon",
+   "artist": "Vishal-Shekhar",
+   "id": 3185317631,
+   "popularity": 98,
+   "decade": 2000
+  },
+  "it1842111837": {
+   "rank": 137828,
+   "title": "Main Jahaan Rahoon",
+   "artist": "Himesh Reshammiya",
+   "id": 3572486141,
+   "popularity": 40,
+   "decade": 2000
+  },
+  "it1136768972": {
+   "rank": null
+  },
+  "it323073094": {
+   "rank": null
+  },
+  "it1136696521": {
+   "rank": 100000,
+   "title": "Tera Mera Milna",
+   "artist": "Shreya Rai",
+   "id": 3923467051,
+   "popularity": 26,
+   "decade": 2000
+  },
+  "it1134725347": {
+   "rank": 244367,
+   "title": "Tum Se Hi",
+   "artist": "Pritam",
+   "id": 3185543151,
+   "popularity": 79,
+   "decade": 2000
+  },
+  "it1136653628": {
+   "rank": 152256,
+   "title": "Wo Ajnabee",
+   "artist": "Mithoon",
+   "id": 3185570071,
+   "popularity": 48,
+   "decade": 2000
+  },
+  "it293939865": {
+   "rank": 300351,
+   "title": "Desi Girl",
+   "artist": "Vishal & Shekhar",
+   "id": 13182129,
+   "popularity": 91,
+   "decade": 2000
+  },
+  "it673588931": {
+   "rank": 88325,
+   "title": "Dil Dance Maare",
+   "artist": "Sunidhi Chauhan",
+   "id": 2087538867,
+   "popularity": 22,
+   "decade": 2000
+  },
+  "it673588780": {
+   "rank": 146446,
+   "title": "Dil Haara (From \"Tashan\")",
+   "artist": "Vishal-Shekhar",
+   "id": 2403523155,
+   "popularity": 44,
+   "decade": 2000
+  },
+  "it1133344521": {
+   "rank": 266592,
+   "title": "Guzarish",
+   "artist": "Javed Ali",
+   "id": 3185062091,
+   "popularity": 87,
+   "decade": 2000
+  },
+  "it299583030": {
+   "rank": 88241,
+   "title": "Haan Tu Hain",
+   "artist": "Pritam",
+   "id": 13190195,
+   "popularity": 21,
+   "decade": 2000
+  },
+  "it1537027354": {
+   "rank": null
+  },
+  "it299583028": {
+   "rank": 166548,
+   "title": "Judai",
+   "artist": "Pritam",
+   "id": 13190194,
+   "popularity": 54,
+   "decade": 2000
+  },
+  "it1121136870": {
+   "rank": 214982,
+   "title": "Kabhi Kabhi Aditi",
+   "artist": "Rashid Ali",
+   "id": 3184611151,
+   "popularity": 71,
+   "decade": 2000
+  },
+  "it673521359": {
+   "rank": 236507,
+   "title": "Khuda Jaane",
+   "artist": "Shilpa Rao",
+   "id": 1198283292,
+   "popularity": 76,
+   "decade": 2000
+  },
+  "it1537031094": {
+   "rank": 284271,
+   "title": "Pehli Nazar Mein",
+   "artist": "Pritam",
+   "id": 1118062602,
+   "popularity": 89,
+   "decade": 2000
+  },
+  "it299122166": {
+   "rank": 210282,
+   "title": "Soniyo (From \"RAAZ - The Mystery Continues\")",
+   "artist": "Raju Singh",
+   "id": 64927380,
+   "popularity": 67,
+   "decade": 2000
+  },
+  "it1133350965": {
+   "rank": 180727,
+   "title": "Tere Naina",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 1386552732,
+   "popularity": 58,
+   "decade": 2000
+  },
+  "it673596462": {
+   "rank": 76348,
+   "title": "Tujh Mein Rab Dikhta Hai (Official Remix)",
+   "artist": "Jay Kadn, Roop Kumar Rathod",
+   "id": 122803644,
+   "popularity": 17,
+   "decade": 2000
+  },
+  "it299583026": {
+   "rank": 197924,
+   "title": "Zara Sa",
+   "artist": "Pritam",
+   "id": 13190193,
+   "popularity": 64,
+   "decade": 2000
+  },
+  "it1562303432": {
+   "rank": 157468,
+   "title": "Aal Izz Well",
+   "artist": "Sonu Nigam",
+   "id": 3846706741,
+   "popularity": 50,
+   "decade": 2000
+  },
+  "it1842069638": {
+   "rank": 161710,
+   "title": "Ajj Din Chadheya",
+   "artist": "Pritam",
+   "id": 3572222471,
+   "popularity": 52,
+   "decade": 2000
+  },
+  "it1842063732": {
+   "rank": 141622,
+   "title": "Bebo",
+   "artist": "Anu Malik",
+   "id": 3572211531,
+   "popularity": 41,
+   "decade": 2000
+  },
+  "it1842069635": {
+   "rank": 116123,
+   "title": "Chor Bazaari",
+   "artist": "Pritam",
+   "id": 3572222431,
+   "popularity": 33,
+   "decade": 2000
+  },
+  "it1131043354": {
+   "rank": 116841,
+   "title": "Dil To Bachcha Hai",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 3166757391,
+   "popularity": 35,
+   "decade": 2000
+  },
+  "it1842069636": {
+   "rank": 142242,
+   "title": "Dooriyan",
+   "artist": "Pritam",
+   "id": 3572222451,
+   "popularity": 42,
+   "decade": 2000
+  },
+  "it1131620269": {
+   "rank": 100000,
+   "title": "Emosanal Attyachaar (Remix)",
+   "artist": "Band Master Rangeela",
+   "id": 3185299461,
+   "popularity": 26,
+   "decade": 2000
+  },
+  "it1562303435": {
+   "rank": 151955,
+   "title": "Give Me Some Sunshine",
+   "artist": "Suraj Jagan",
+   "id": 3846706771,
+   "popularity": 48,
+   "decade": 2000
+  },
+  "it327458459": {
+   "rank": null
+  },
+  "it673687915": {
+   "rank": 30715,
+   "title": "Kaise Kategi Zindagi",
+   "artist": "Mohd. Rafi",
+   "id": 1203802592,
+   "popularity": 7,
+   "decade": 2000
+  },
+  "it1842066681": {
+   "rank": 97768,
+   "title": "Kanha - Thumri",
+   "artist": "Sajid Wajid",
+   "id": 3572210961,
+   "popularity": 24,
+   "decade": 2000
+  },
+  "it1131670104": {
+   "rank": 233373,
+   "title": "Marjaani",
+   "artist": "Pritam",
+   "id": 3184132011,
+   "popularity": 75,
+   "decade": 2000
+  },
+  "it1131692261": {
+   "rank": 37268,
+   "title": "Masakali (From \"Delhi-6\")",
+   "artist": "Mohit Chauhan",
+   "id": 3271891071,
+   "popularity": 10,
+   "decade": 2000
+  },
+  "it1842066678": {
+   "rank": 86723,
+   "title": "Salaam Aaya",
+   "artist": "Sajid Wajid",
+   "id": 3572210941,
+   "popularity": 20,
+   "decade": 2000
+  },
+  "it333294971": {
+   "rank": 187184,
+   "title": "Shukran Allah (From \"Kurbaan\")",
+   "artist": "Salim-Sulaiman",
+   "id": 64927381,
+   "popularity": 61,
+   "decade": 2000
+  },
+  "it1842066677": {
+   "rank": 160206,
+   "title": "Surili Akhiyon Wale",
+   "artist": "Sajid Wajid",
+   "id": 3572210931,
+   "popularity": 52,
+   "decade": 2000
+  },
+  "it1537030225": {
+   "rank": 206599,
+   "title": "Tera Hone Laga Hoon",
+   "artist": "Pritam",
+   "id": 1118023762,
+   "popularity": 66,
+   "decade": 2000
+  },
+  "it1537030272": {
+   "rank": 224103,
+   "title": "Tu Jaane Na",
+   "artist": "Pritam",
+   "id": 2248463347,
+   "popularity": 73,
+   "decade": 2000
+  },
+  "it673602145": {
+   "rank": 151121,
+   "title": "Tune Jo Na Kaha",
+   "artist": "Mohit Chauhan",
+   "id": 1203801542,
+   "popularity": 47,
+   "decade": 2000
+  },
+  "it1562303433": {
+   "rank": 113308,
+   "title": "Zoobi Doobi",
+   "artist": "Sonu Nigam",
+   "id": 3846706751,
+   "popularity": 33,
+   "decade": 2000
+  },
+  "it1122053176": {
+   "rank": 121918,
+   "title": "Abhi Kuch Dino Se",
+   "artist": "Mohit Chauhan",
+   "id": 3166862161,
+   "popularity": 31,
+   "decade": 2010
+  },
+  "it1123097829": {
+   "rank": 120390,
+   "title": "Adhoore",
+   "artist": "Vishal-Shekhar",
+   "id": 3183764351,
+   "popularity": 28,
+   "decade": 2010
+  },
+  "it797516739": {
+   "rank": 195485,
+   "title": "Ainvayi Ainvayi",
+   "artist": "Sunidhi Chauhan",
+   "id": 1203798262,
+   "popularity": 64,
+   "decade": 2010
+  },
+  "it1333532030": {
+   "rank": 121902,
+   "title": "Bheegi Si Bhaagi Si",
+   "artist": "Pritam",
+   "id": 6121176,
+   "popularity": 30,
+   "decade": 2010
+  },
+  "it372906478": {
+   "rank": 138013,
+   "title": "Bin Tere",
+   "artist": "Vishal & Shekhar",
+   "id": 6123086,
+   "popularity": 36,
+   "decade": 2010
+  },
+  "it1123346657": {
+   "rank": 73170,
+   "title": "Chori Kiya Re Jiya (From \"Dabangg\")",
+   "artist": "Sonu Nigam",
+   "id": 3106962421,
+   "popularity": 8,
+   "decade": 2010
+  },
+  "it1536600360": {
+   "rank": 275581,
+   "title": "Jeene Laga Hoon (From \"Ramaiya Vastavaiya\") (Jhankar)",
+   "artist": "Atif Aslam",
+   "id": 1177369972,
+   "popularity": 91,
+   "decade": 2010
+  },
+  "it1130423391": {
+   "rank": 70772,
+   "title": "Oh Girl You're Mine .",
+   "artist": "Tarun Sagar",
+   "id": 3180863901,
+   "popularity": 7,
+   "decade": 2010
+  },
+  "it1123340746": {
+   "rank": 254397,
+   "title": "Pee Loon",
+   "artist": "Mohit Chauhan",
+   "id": 3180744061,
+   "popularity": 88,
+   "decade": 2010
+  },
+  "it1123140184": {
+   "rank": 228170,
+   "title": "Sheila Ki Jawani (From \"Tees Maar Khan\")",
+   "artist": "Sunidhi Chauhan",
+   "id": 3173763541,
+   "popularity": 79,
+   "decade": 2010
+  },
+  "it1537035416": {
+   "rank": 143229,
+   "title": "Tere Liye",
+   "artist": "Atif Aslam",
+   "id": 4271067112,
+   "popularity": 38,
+   "decade": 2010
+  },
+  "it1123355620": {
+   "rank": 283110,
+   "title": "Tujhe Bhula Diya",
+   "artist": "Vishal-Shekhar",
+   "id": 3166749951,
+   "popularity": 92,
+   "decade": 2010
+  },
+  "it1123340747": {
+   "rank": 211089,
+   "title": "Tum Jo Aaye",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 3180744071,
+   "popularity": 70,
+   "decade": 2010
+  },
+  "it1116333465": {
+   "rank": 137678,
+   "title": "Aa Zara (From \"Murder 2\")",
+   "artist": "Sunidhi Chauhan",
+   "id": 3130646501,
+   "popularity": 36,
+   "decade": 2010
+  },
+  "it486353435": {
+   "rank": 146917,
+   "title": "Abhi Mujh Mein Kahin",
+   "artist": "Ajay-Atul",
+   "id": 15079096,
+   "popularity": 41,
+   "decade": 2010
+  },
+  "it1121194908": {
+   "rank": 147566,
+   "title": "Allah Maaf Kare",
+   "artist": "Sonu Nigam",
+   "id": 3183605321,
+   "popularity": 42,
+   "decade": 2010
+  },
+  "it1116333467": {
+   "rank": 79450,
+   "title": "Aye Khuda",
+   "artist": "Kshitij Tarey",
+   "id": 3183709011,
+   "popularity": 12,
+   "decade": 2010
+  },
+  "it1123225125": {
+   "rank": 434034,
+   "title": "Chammak Challo",
+   "artist": "Akon",
+   "id": 3183628501,
+   "popularity": 99,
+   "decade": 2010
+  },
+  "it1117306458": {
+   "rank": 75457,
+   "title": "Dil Ye Bekarar Kyun Hai",
+   "artist": "Mohit Chauhan",
+   "id": 3183628131,
+   "popularity": 11,
+   "decade": 2010
+  },
+  "it1547267814": {
+   "rank": 105347,
+   "title": "Hona Tha Pyar",
+   "artist": "Atif Aslam",
+   "id": 4271067172,
+   "popularity": 21,
+   "decade": 2010
+  },
+  "it1123241859": {
+   "rank": 88397,
+   "title": "Jo Bhi Main (From \"Rockstar\")",
+   "artist": "Mohit Chauhan",
+   "id": 3271891141,
+   "popularity": 15,
+   "decade": 2010
+  },
+  "it1116365491": {
+   "rank": 136941,
+   "title": "Khaabon Ke Parinday",
+   "artist": "Alyssa Mendonsa",
+   "id": 3183646421,
+   "popularity": 35,
+   "decade": 2010
+  },
+  "it1123241921": {
+   "rank": 224938,
+   "title": "Kun Faya Kun",
+   "artist": "A.R. Rahman",
+   "id": 3183626641,
+   "popularity": 76,
+   "decade": 2010
+  },
+  "it1123241928": {
+   "rank": 111604,
+   "title": "Nadaan Parinde",
+   "artist": "A.R. Rahman",
+   "id": 3183626801,
+   "popularity": 24,
+   "decade": 2010
+  },
+  "it1121786582": {
+   "rank": null
+  },
+  "it1193069193": {
+   "rank": 151714,
+   "title": "Phir Mohabbat (From \"Murder 2\")",
+   "artist": "Mohammed Irfan",
+   "id": 3130800131,
+   "popularity": 44,
+   "decade": 2010
+  },
+  "it1123241858": {
+   "rank": 97454,
+   "title": "Phir Se Ud Chala",
+   "artist": "Mohit Chauhan",
+   "id": 3183626571,
+   "popularity": 17,
+   "decade": 2010
+  },
+  "it1123241930": {
+   "rank": 162184,
+   "title": "Saadda Haq",
+   "artist": "Mohit Chauhan",
+   "id": 3183626841,
+   "popularity": 49,
+   "decade": 2010
+  },
+  "it1116365499": {
+   "rank": 121900,
+   "title": "Sooraj Ki Baahon Mein",
+   "artist": "Dominique Cerejo",
+   "id": 3183646471,
+   "popularity": 30,
+   "decade": 2010
+  },
+  "it1121194888": {
+   "rank": 259186,
+   "title": "Subha Hone Na De",
+   "artist": "Mika Singh",
+   "id": 3183605301,
+   "popularity": 89,
+   "decade": 2010
+  },
+  "it1123241929": {
+   "rank": 127532,
+   "title": "Tum Ho (From \"Rockstar\")",
+   "artist": "Mohit Chauhan",
+   "id": 3271891041,
+   "popularity": 34,
+   "decade": 2010
+  },
+  "it579961543": {
+   "rank": 213182,
+   "title": "Aa Re Pritam Pyaare",
+   "artist": "Sajid Wajid",
+   "id": 26924661,
+   "popularity": 71,
+   "decade": 2010
+  },
+  "it554641154": {
+   "rank": 114956,
+   "title": "Aashiyan",
+   "artist": "Pritam",
+   "id": 56897571,
+   "popularity": 26,
+   "decade": 2010
+  },
+  "it1180500185": {
+   "rank": 171908,
+   "title": "Balma",
+   "artist": "Shreya Ghoshal",
+   "id": 94586676,
+   "popularity": 53,
+   "decade": 2010
+  },
+  "it563292751": {
+   "rank": null
+  },
+  "it579961542": {
+   "rank": 165360,
+   "title": "Chinta Ta Ta Chita Chita",
+   "artist": "Sajid Wajid",
+   "id": 26924201,
+   "popularity": 51,
+   "decade": 2010
+  },
+  "it1116839789": {
+   "rank": 67726,
+   "title": "Dagabaaz Re (From \"Dabangg 2\")",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 3106961821,
+   "popularity": 6,
+   "decade": 2010
+  },
+  "it1116732876": {
+   "rank": 157766,
+   "title": "Deewana Kar Raha Hai",
+   "artist": "Javed Ali",
+   "id": 3166512881,
+   "popularity": 46,
+   "decade": 2010
+  },
+  "it579961541": {
+   "rank": 144158,
+   "title": "Dhadhang Dhang",
+   "artist": "Sajid Wajid",
+   "id": 26923771,
+   "popularity": 40,
+   "decade": 2010
+  },
+  "it501264230": {
+   "rank": 73723,
+   "title": "Gunaah",
+   "artist": "Jeet Gannguli",
+   "id": 16543902,
+   "popularity": 8,
+   "decade": 2010
+  },
+  "it556951504": {
+   "rank": 265739,
+   "title": "Ishq Wala Love",
+   "artist": "Vishal & Shekhar",
+   "id": 58074761,
+   "popularity": 90,
+   "decade": 2010
+  },
+  "it501264240": {
+   "rank": 118274,
+   "title": "Jo Tere Sang",
+   "artist": "Jeet Gannguli",
+   "id": 16543904,
+   "popularity": 27,
+   "decade": 2010
+  },
+  "it556951508": {
+   "rank": 176505,
+   "title": "Kukkad",
+   "artist": "Vishal & Shekhar",
+   "id": 58074781,
+   "popularity": 58,
+   "decade": 2010
+  },
+  "it554641048": {
+   "rank": 170845,
+   "title": "Kyon",
+   "artist": "Pritam",
+   "id": 56897551,
+   "popularity": 53,
+   "decade": 2010
+  },
+  "it1842072317": {
+   "rank": 100000,
+   "title": "Mukhtasar",
+   "artist": "Aurangzaib Khan",
+   "id": 3929753121,
+   "popularity": 19,
+   "decade": 2010
+  },
+  "it1842062692": {
+   "rank": 197538,
+   "title": "Navrai Maajhi",
+   "artist": "Amit Trivedi",
+   "id": 3572198291,
+   "popularity": 65,
+   "decade": 2010
+  },
+  "it554641151": {
+   "rank": 176253,
+   "title": "Phir Le Aya Dil (From \"Barfi\")",
+   "artist": "Pritam",
+   "id": 2043692137,
+   "popularity": 57,
+   "decade": 2010
+  },
+  "it1537027776": {
+   "rank": 229600,
+   "title": "Piya O Re Piya",
+   "artist": "Sachin-Jigar",
+   "id": 1118023252,
+   "popularity": 80,
+   "decade": 2010
+  },
+  "it1117420384": {
+   "rank": 167264,
+   "title": "Raabta",
+   "artist": "Arijit Singh",
+   "id": 3180641621,
+   "popularity": 52,
+   "decade": 2010
+  },
+  "it673999087": {
+   "rank": 201288,
+   "title": "Saans",
+   "artist": "Shreya Ghoshal",
+   "id": 1203800712,
+   "popularity": 66,
+   "decade": 2010
+  },
+  "it1842077300": {
+   "rank": 176314,
+   "title": "Second Hand Jawaani",
+   "artist": "Pritam",
+   "id": 3572233281,
+   "popularity": 57,
+   "decade": 2010
+  },
+  "it514419703": {
+   "rank": 227998,
+   "title": "Tu Hi Mera",
+   "artist": "Pritam",
+   "id": 17616456,
+   "popularity": 78,
+   "decade": 2010
+  },
+  "it514419708": {
+   "rank": 160500,
+   "title": "Tujhe Sochta Hoon",
+   "artist": "Pritam",
+   "id": 17616466,
+   "popularity": 47,
+   "decade": 2010
+  },
+  "it1842077297": {
+   "rank": 268256,
+   "title": "Tum Hi Ho Bandhu",
+   "artist": "Pritam",
+   "id": 3572233251,
+   "popularity": 90,
+   "decade": 2010
+  },
+  "it1071244638": {
+   "rank": 250545,
+   "title": "Ambarsariya",
+   "artist": "Sona Mohapatra\u00a0",
+   "id": 3180488061,
+   "popularity": 86,
+   "decade": 2010
+  },
+  "it1070912803": {
+   "rank": 299039,
+   "title": "Badtameez Dil",
+   "artist": "Benny Dayal",
+   "id": 3183576851,
+   "popularity": 95,
+   "decade": 2010
+  },
+  "it1536600361": {
+   "rank": 33921,
+   "title": "Bairiyaa",
+   "artist": "Sachin-Jigar",
+   "id": 1115370212,
+   "popularity": 2,
+   "decade": 2010
+  },
+  "it1536812178": {
+   "rank": 163088,
+   "title": "Be Intehaan",
+   "artist": "Pritam",
+   "id": 1116753622,
+   "popularity": 49,
+   "decade": 2010
+  },
+  "it1115987097": {
+   "rank": 143886,
+   "title": "Dil Kaa Jo Haal Hai",
+   "artist": "Abhijeet Bhattacharya",
+   "id": 3166512721,
+   "popularity": 39,
+   "decade": 2010
+  },
+  "it1116001606": {
+   "rank": 97197,
+   "title": "Dil Tu Hi Bataa",
+   "artist": "Alisha Chinai",
+   "id": 3183532201,
+   "popularity": 17,
+   "decade": 2010
+  },
+  "it1070912823": {
+   "rank": 223860,
+   "title": "Dilliwaali Girlfriend",
+   "artist": "Arijit Singh",
+   "id": 3183576891,
+   "popularity": 74,
+   "decade": 2010
+  },
+  "it1070912833": {
+   "rank": 174383,
+   "title": "Ghagra",
+   "artist": "Rekha Bhardwaj",
+   "id": 3183576911,
+   "popularity": 55,
+   "decade": 2010
+  },
+  "it1070912815": {
+   "rank": 167941,
+   "title": "Ilahi",
+   "artist": "Arijit Singh",
+   "id": 3183576871,
+   "popularity": 52,
+   "decade": 2010
+  },
+  "it1070912818": {
+   "rank": 239601,
+   "title": "Kabira",
+   "artist": "Tochi Raina",
+   "id": 3183576881,
+   "popularity": 83,
+   "decade": 2010
+  },
+  "it6848565596": {
+   "rank": 227839,
+   "title": "Lat Lag Gayee",
+   "artist": "Pritam",
+   "id": 1116753652,
+   "popularity": 77,
+   "decade": 2010
+  },
+  "it1536517341": {
+   "rank": 199885,
+   "title": "Main Rang Sharbaton Ka",
+   "artist": "Atif Aslam",
+   "id": 1114533352,
+   "popularity": 66,
+   "decade": 2010
+  },
+  "it1842063594": {
+   "rank": 553835,
+   "title": "Nagada Sang Dhol",
+   "artist": "Sanjay Leela Bhansali",
+   "id": 3572198171,
+   "popularity": 100,
+   "decade": 2010
+  },
+  "it660158693": {
+   "rank": 106228,
+   "title": "O Rangrez",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 68093860,
+   "popularity": 22,
+   "decade": 2010
+  },
+  "it1115995518": {
+   "rank": null
+  },
+  "it1073359666": {
+   "rank": 130554,
+   "title": "Piya Aaye Na",
+   "artist": "Tulsi Kumar",
+   "id": 3191972411,
+   "popularity": 34,
+   "decade": 2010
+  },
+  "it656015921": {
+   "rank": 207112,
+   "title": "Raanjhanaa",
+   "artist": "A.R. Rahman",
+   "id": 67578224,
+   "popularity": 68,
+   "decade": 2010
+  },
+  "it1113025925": {
+   "rank": 175453,
+   "title": "Sawaar Loon",
+   "artist": "Monali Thakur",
+   "id": 3166828681,
+   "popularity": 56,
+   "decade": 2010
+  },
+  "it598527959": {
+   "rank": 179336,
+   "title": "Shubhaarambh",
+   "artist": "Amit Trivedi",
+   "id": 64333861,
+   "popularity": 60,
+   "decade": 2010
+  },
+  "it598259080": {
+   "rank": 173273,
+   "title": "Teri Jhuki Nazar",
+   "artist": "Pritam",
+   "id": 64310969,
+   "popularity": 55,
+   "decade": 2010
+  },
+  "it1073359419": {
+   "rank": 447856,
+   "title": "Tum Hi Ho",
+   "artist": "Arijit Singh",
+   "id": 3191972361,
+   "popularity": 99,
+   "decade": 2010
+  },
+  "it656016091": {
+   "rank": 204938,
+   "title": "Tum Tak (From \"Raanjhanaa\")",
+   "artist": "A.R. Rahman",
+   "id": 67846366,
+   "popularity": 68,
+   "decade": 2010
+  },
+  "it1115953122": {
+   "rank": 250796,
+   "title": "Ye Tune Kya Kiya",
+   "artist": "Javed Bashir",
+   "id": 3180482641,
+   "popularity": 86,
+   "decade": 2010
+  },
+  "it660158686": {
+   "rank": 124529,
+   "title": "Zinda",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 67551521,
+   "popularity": 33,
+   "decade": 2010
+  },
+  "it1113025934": {
+   "rank": null
+  },
+  "it1111783498": {
+   "rank": 107139,
+   "title": "Abhi Toh Party Shuru Hui Hai",
+   "artist": "Badshah",
+   "id": 3183467941,
+   "popularity": 23,
+   "decade": 2010
+  },
+  "it953010620": {
+   "rank": 91268,
+   "title": "Baatein Ye Kabhi Na (From \"Khamoshiyan\")",
+   "artist": "Jeet Gannguli",
+   "id": 137725615,
+   "popularity": 15,
+   "decade": 2010
+  },
+  "it1534551261": {
+   "rank": null
+  },
+  "it1111741440": {
+   "rank": 213444,
+   "title": "Banjaara",
+   "artist": "Mohammed Irfan",
+   "id": 3183420071,
+   "popularity": 72,
+   "decade": 2010
+  },
+  "it1111817439": {
+   "rank": 71481,
+   "title": "Chaar Kadam",
+   "artist": "Shaan",
+   "id": 3180389561,
+   "popularity": 7,
+   "decade": 2010
+  },
+  "it1111741446": {
+   "rank": 226236,
+   "title": "Humdard",
+   "artist": "Arijit Singh",
+   "id": 3183420101,
+   "popularity": 76,
+   "decade": 2010
+  },
+  "it1743421408": {
+   "rank": 156148,
+   "title": "Khamoshiyan (From \"Khamoshiyan\")",
+   "artist": "Jeet Gannguli",
+   "id": 91634190,
+   "popularity": 46,
+   "decade": 2010
+  },
+  "it1116194835": {
+   "rank": 244647,
+   "title": "London Thumakda",
+   "artist": "Labh Janjua",
+   "id": 3183538241,
+   "popularity": 84,
+   "decade": 2010
+  },
+  "it1116181297": {
+   "rank": 113636,
+   "title": "Maahi Ve",
+   "artist": "A.R. Rahman",
+   "id": 3183497401,
+   "popularity": 25,
+   "decade": 2010
+  },
+  "it1529449996": {
+   "rank": 108886,
+   "title": "Manali Trance",
+   "artist": "Yo Yo Honey Singh",
+   "id": 3830573331,
+   "popularity": 24,
+   "decade": 2010
+  },
+  "it1111791037": {
+   "rank": 290109,
+   "title": "Manwa Laage",
+   "artist": "Shreya Ghoshal",
+   "id": 3180385621,
+   "popularity": 93,
+   "decade": 2010
+  },
+  "it1074829986": {
+   "rank": 240451,
+   "title": "Mast Magan",
+   "artist": "Arijit Singh",
+   "id": 3183467511,
+   "popularity": 84,
+   "decade": 2010
+  },
+  "it1534551260": {
+   "rank": 145005,
+   "title": "Meherbaan",
+   "artist": "Vishal-Shekhar",
+   "id": 3850288201,
+   "popularity": 40,
+   "decade": 2010
+  },
+  "it1111750563": {
+   "rank": 63752,
+   "title": "Pink Lips",
+   "artist": "Meet Bros Anjjan",
+   "id": 3183439331,
+   "popularity": 5,
+   "decade": 2010
+  },
+  "it887456975": {
+   "rank": 304190,
+   "title": "Samjhawan",
+   "artist": "Jawad Ahmed",
+   "id": 79022556,
+   "popularity": 96,
+   "decade": 2010
+  },
+  "it887456974": {
+   "rank": 177357,
+   "title": "Saturday Saturday",
+   "artist": "Sharib Toshi",
+   "id": 79022555,
+   "popularity": 58,
+   "decade": 2010
+  },
+  "it1534551264": {
+   "rank": 228704,
+   "title": "Tu Meri",
+   "artist": "Vishal-Shekhar",
+   "id": 3850288241,
+   "popularity": 79,
+   "decade": 2010
+  },
+  "it793083108": {
+   "rank": 235458,
+   "title": "Tune Maari Entriyaan",
+   "artist": "Bappi Lahiri",
+   "id": 1203797412,
+   "popularity": 82,
+   "decade": 2010
+  },
+  "it1789768965": {
+   "rank": 74570,
+   "title": "Aao Raja",
+   "artist": "Neha Kakkar",
+   "id": 3850279501,
+   "popularity": 9,
+   "decade": 2010
+  },
+  "it1071074558": {
+   "rank": 235572,
+   "title": "Agar Tum Saath Ho",
+   "artist": "Alka Yagnik",
+   "id": 3180290701,
+   "popularity": 83,
+   "decade": 2010
+  },
+  "it1272729075": {
+   "rank": 195011,
+   "title": "Chittiyaan Kalaiyaan (From \"Roy\")",
+   "artist": "Meet Bros Anjjan",
+   "id": 3173673721,
+   "popularity": 64,
+   "decade": 2010
+  },
+  "it965766878": {
+   "rank": null
+  },
+  "it1071192712": {
+   "rank": 281793,
+   "title": "Gallan Goodiyaan (From \"Dil Dhadakne Do\")",
+   "artist": "Yashita Sharma",
+   "id": 3106957211,
+   "popularity": 91,
+   "decade": 2010
+  },
+  "it1057567670": {
+   "rank": 263094,
+   "title": "Gerua",
+   "artist": "Pritam",
+   "id": 114415820,
+   "popularity": 89,
+   "decade": 2010
+  },
+  "it996456909": {
+   "rank": 208075,
+   "title": "Hamari Adhuri Kahani (Title Track) [From \"Hamari Adhuri Kahani\"]",
+   "artist": "Jeet Gannguli",
+   "id": 99674636,
+   "popularity": 69,
+   "decade": 2010
+  },
+  "it1189796915": {
+   "rank": 87779,
+   "title": "Main Rahoon Ya Na Rahoon",
+   "artist": "Amaal Mallik",
+   "id": 3183390141,
+   "popularity": 14,
+   "decade": 2010
+  },
+  "it1789769036": {
+   "rank": 250159,
+   "title": "Manohari",
+   "artist": "Divya Kumar",
+   "id": 3850179771,
+   "popularity": 85,
+   "decade": 2010
+  },
+  "it1110891637": {
+   "rank": 211368,
+   "title": "Sanam Re (From \"Sanam Re\")",
+   "artist": "Mithoon",
+   "id": 3173763601,
+   "popularity": 71,
+   "decade": 2010
+  },
+  "it1110859713": {
+   "rank": 172083,
+   "title": "Soch Na Sake (From \"Airlift\")",
+   "artist": "Amaal Mallik",
+   "id": 3130800061,
+   "popularity": 54,
+   "decade": 2010
+  },
+  "it1110848836": {
+   "rank": 122705,
+   "title": "Tere Bin (From \"Wazir\")",
+   "artist": "Sonu Nigam",
+   "id": 3201904011,
+   "popularity": 32,
+   "decade": 2010
+  },
+  "it1071855801": {
+   "rank": 145770,
+   "title": "Tu Chahiye",
+   "artist": "Atif Aslam",
+   "id": 3180340671,
+   "popularity": 41,
+   "decade": 2010
+  },
+  "it1110838005": {
+   "rank": 77558,
+   "title": "Wajah Tum Ho",
+   "artist": "Armaan Malik",
+   "id": 3180325421,
+   "popularity": 12,
+   "decade": 2010
+  },
+  "it996456915": {
+   "rank": 75058,
+   "title": "Yeh Kaisi Jagah",
+   "artist": "Jeet Gannguli",
+   "id": 100733166,
+   "popularity": 10,
+   "decade": 2010
+  },
+  "it1071855811": {
+   "rank": 85810,
+   "title": "Zindagi Kuch Toh Bata (Reprise)",
+   "artist": "Jubin Nautiyal",
+   "id": 3180340711,
+   "popularity": 13,
+   "decade": 2010
+  },
+  "it1174924381": {
+   "rank": 37859,
+   "title": "Ae Dil Hai Mushkil (Club Mix By DJ Kiran Kamath) [From \"Ae Dil Hai Mushkil\"]",
+   "artist": "Pritam",
+   "id": 136802978,
+   "popularity": 3,
+   "decade": 2010
+  },
+  "it1158884516": {
+   "rank": 31290,
+   "title": "Besabriyaan",
+   "artist": "Amaal Mallik",
+   "id": 3180271081,
+   "popularity": 2,
+   "decade": 2010
+  },
+  "it1157913729": {
+   "rank": 177888,
+   "title": "Bol Do Na Zara (From \"Azhar\")",
+   "artist": "Armaan Malik",
+   "id": 3173735271,
+   "popularity": 59,
+   "decade": 2010
+  },
+  "it1088788682": {
+   "rank": 226611,
+   "title": "Bolna (From \"Kapoor & Sons (Since 1921)\")",
+   "artist": "Tanishk Bagchi",
+   "id": 119938956,
+   "popularity": 77,
+   "decade": 2010
+  },
+  "it1174924385": {
+   "rank": 139620,
+   "title": "Bulleya",
+   "artist": "Pritam",
+   "id": 134863002,
+   "popularity": 38,
+   "decade": 2010
+  },
+  "it1119070393": {
+   "rank": 179274,
+   "title": "Bulleya",
+   "artist": "Papon",
+   "id": 1198282532,
+   "popularity": 59,
+   "decade": 2010
+  },
+  "it1167416565": {
+   "rank": 152086,
+   "title": "Darkhaast",
+   "artist": "Mithoon",
+   "id": 3180261091,
+   "popularity": 45,
+   "decade": 2010
+  },
+  "it1186428794": {
+   "rank": 30593,
+   "title": "Dil Ke Paas (Indian Version) [From \"Dil Ke Paas (Indian Version)\"]",
+   "artist": "Arijit Singh",
+   "id": 3174120461,
+   "popularity": 1,
+   "decade": 2010
+  },
+  "it1153101637": {
+   "rank": null
+  },
+  "it1189133564": {
+   "rank": 287876,
+   "title": "Enna Sona (From \"OK Jaanu\")",
+   "artist": "A.R. Rahman",
+   "id": 138812037,
+   "popularity": 92,
+   "decade": 2010
+  },
+  "it1107002694": {
+   "rank": 76488,
+   "title": "High Heels Te Nachche",
+   "artist": "Meet Bros",
+   "id": 3166617711,
+   "popularity": 11,
+   "decade": 2010
+  },
+  "it1110891671": {
+   "rank": 151676,
+   "title": "Hua Hain Aaj Pehli Baar",
+   "artist": "Amaal Mallik",
+   "id": 3180319831,
+   "popularity": 43,
+   "decade": 2010
+  },
+  "it1158884518": {
+   "rank": 51707,
+   "title": "Jab Tak",
+   "artist": "Amaal Mallik",
+   "id": 3180271101,
+   "popularity": 4,
+   "decade": 2010
+  },
+  "it1529568809": {
+   "rank": 418541,
+   "title": "Kala Chashma",
+   "artist": "Amar Arshi",
+   "id": 3816345472,
+   "popularity": 98,
+   "decade": 2010
+  },
+  "it1158884517": {
+   "rank": 164631,
+   "title": "Kaun Tujhe (From \"M.S.Dhoni - The Untold Story\")",
+   "artist": "Palak Muchhal",
+   "id": 3173718221,
+   "popularity": 51,
+   "decade": 2010
+  },
+  "it1842111676": {
+   "rank": 138549,
+   "title": "Kheech Meri Photo",
+   "artist": "Himesh Reshammiya",
+   "id": 3572484931,
+   "popularity": 37,
+   "decade": 2010
+  },
+  "it1529568804": {
+   "rank": 131784,
+   "title": "Kho Gaye Hum Kahan",
+   "artist": "Jasleen Royal",
+   "id": 3815690662,
+   "popularity": 35,
+   "decade": 2010
+  },
+  "it1789768951": {
+   "rank": 193246,
+   "title": "Laila Main Laila",
+   "artist": "Pawni Pandey",
+   "id": 3816365832,
+   "popularity": 63,
+   "decade": 2010
+  },
+  "it1158865502": {
+   "rank": 105755,
+   "title": "Luv Letter",
+   "artist": "Meet Bros",
+   "id": 3166884891,
+   "popularity": 22,
+   "decade": 2010
+  },
+  "it1106984088": {
+   "rank": 121447,
+   "title": "Main Woh Chaand (From \"Teraa Surroor\")",
+   "artist": "Darshan Raval",
+   "id": 3173664011,
+   "popularity": 29,
+   "decade": 2010
+  },
+  "it1158822797": {
+   "rank": 87674,
+   "title": "Nachange Saari Raat",
+   "artist": "Meet Bros",
+   "id": 3180320591,
+   "popularity": 14,
+   "decade": 2010
+  },
+  "it1181809040": {
+   "rank": 298407,
+   "title": "Nashe Si Chadh Gayi",
+   "artist": "Caralisa Monteiro",
+   "id": 1198282232,
+   "popularity": 94,
+   "decade": 2010
+  },
+  "it1529552888": {
+   "rank": 101094,
+   "title": "Pashmina",
+   "artist": "Amit Trivedi",
+   "id": 4259795971,
+   "popularity": 20,
+   "decade": 2010
+  },
+  "it1169015786": {
+   "rank": 230865,
+   "title": "The Breakup Song (From \"Ae Dil Hai Mushkil\")",
+   "artist": "Pritam",
+   "id": 134040548,
+   "popularity": 80,
+   "decade": 2010
+  },
+  "it1189134857": {
+   "rank": 213958,
+   "title": "The Humma Song (From \"OK Jaanu\")",
+   "artist": "A.R. Rahman",
+   "id": 138381359,
+   "popularity": 72,
+   "decade": 2010
+  },
+  "it1176102269": {
+   "rank": null
+  },
+  "it1529447366": {
+   "rank": 117483,
+   "title": "Ud-daa Punjab",
+   "artist": "Amit Trivedi",
+   "id": 3827072791,
+   "popularity": 26,
+   "decade": 2010
+  },
+  "it1181809041": {
+   "rank": 188748,
+   "title": "Ude Dil Befikre",
+   "artist": "Benny Dayal",
+   "id": 1198282242,
+   "popularity": 61,
+   "decade": 2010
+  },
+  "it1529552886": {
+   "rank": 120154,
+   "title": "Yeh Fitoor Mera",
+   "artist": "Arijit Singh",
+   "id": 3823420901,
+   "popularity": 27,
+   "decade": 2010
+  },
+  "it1281961471": {
+   "rank": null
+  },
+  "it1529528176": {
+   "rank": 198300,
+   "title": "Aaj Se Teri",
+   "artist": "Arijit Singh",
+   "id": 3825978311,
+   "popularity": 65,
+   "decade": 2010
+  },
+  "it1270555672": {
+   "rank": 99176,
+   "title": "Agar Tum Saath Ho-Maahi Ve",
+   "artist": "Jubin Nautiyal",
+   "id": 3166488271,
+   "popularity": 18,
+   "decade": 2010
+  },
+  "it1205913430": {
+   "rank": 192388,
+   "title": "Badri Ki Dulhania (Title Track) [From \"Badrinath Ki Dulhania\"]",
+   "artist": "Dev Negi",
+   "id": 3174436631,
+   "popularity": 62,
+   "decade": 2010
+  },
+  "it1272689219": {
+   "rank": 64190,
+   "title": "Bandook Meri Laila",
+   "artist": "Ash King",
+   "id": 3166788361,
+   "popularity": 5,
+   "decade": 2010
+  },
+  "it1348996908": {
+   "rank": 124544,
+   "title": "Dil Chori (From \"Sonu Ke Titu Ki Sweety\")",
+   "artist": "Yo Yo Honey Singh",
+   "id": 3183260711,
+   "popularity": 33,
+   "decade": 2010
+  },
+  "it1212020456": {
+   "rank": 123794,
+   "title": "Din Shagna Da",
+   "artist": "Jasleen Royal",
+   "id": 3180266501,
+   "popularity": 32,
+   "decade": 2010
+  },
+  "it1267390213": {
+   "rank": 295691,
+   "title": "Hawayein (From \"Jab Harry Met Sejal\")",
+   "artist": "Pritam",
+   "id": 388198041,
+   "popularity": 93,
+   "decade": 2010
+  },
+  "it1205913429": {
+   "rank": 163619,
+   "title": "Humsafar (From \"Badrinath Ki Dulhania\")",
+   "artist": "Akhil Sachdeva",
+   "id": 3174060061,
+   "popularity": 50,
+   "decade": 2010
+  },
+  "it1244430611": {
+   "rank": 161520,
+   "title": "Ik Vaari Aa",
+   "artist": "Arijit Singh",
+   "id": 3166617391,
+   "popularity": 48,
+   "decade": 2010
+  },
+  "it1272729074": {
+   "rank": 221427,
+   "title": "Main Tera Boyfriend (From \"Raabta\")",
+   "artist": "Arijit Singh",
+   "id": 3192180201,
+   "popularity": 74,
+   "decade": 2010
+  },
+  "it1789769038": {
+   "rank": null
+  },
+  "it1810439755": {
+   "rank": 216087,
+   "title": "Phir Bhi Tumko Chaahunga",
+   "artist": "Mithoon",
+   "id": 3844548831,
+   "popularity": 73,
+   "decade": 2010
+  },
+  "it1257753672": {
+   "rank": 92059,
+   "title": "Safar (From \"Jab Harry Met Sejal\")",
+   "artist": "Pritam",
+   "id": 2043692217,
+   "popularity": 16,
+   "decade": 2010
+  },
+  "it1205913431": {
+   "rank": 30857,
+   "title": "Tamma Tamma Again",
+   "artist": "Bappi Lahiri",
+   "id": 3183384431,
+   "popularity": 1,
+   "decade": 2010
+  },
+  "it1529525315": {
+   "rank": 332017,
+   "title": "Zaalima",
+   "artist": "Arijit Singh",
+   "id": 3825722021,
+   "popularity": 97,
+   "decade": 2010
+  },
+  "it1447936149": {
+   "rank": 216118,
+   "title": "Aankh Marey (From \"Simmba\")",
+   "artist": "Neha Kakkar",
+   "id": 3174520521,
+   "popularity": 73,
+   "decade": 2010
+  },
+  "it1364955000": {
+   "rank": 161555,
+   "title": "Auva Auva Koi Yahan Nache",
+   "artist": "Usha Uthup",
+   "id": 479281032,
+   "popularity": 48,
+   "decade": 2010
+  },
+  "it1348996914": {
+   "rank": 250977,
+   "title": "Bom Diggy Diggy",
+   "artist": "Zack Knight",
+   "id": 3180097401,
+   "popularity": 87,
+   "decade": 2010
+  },
+  "it1426251482": {
+   "rank": 202222,
+   "title": "Chogada (From \"Loveyatri\")",
+   "artist": "Darshan Raval",
+   "id": 3179887331,
+   "popularity": 67,
+   "decade": 2010
+  },
+  "it1842070949": {
+   "rank": null
+  },
+  "it1374348181": {
+   "rank": 26446,
+   "title": "Ek Do Teen (Palak Muchhal Version) [From \"Ek Do Teen (Palak Muchhal Version)\"]",
+   "artist": "Palak Muchhal",
+   "id": 3173773211,
+   "popularity": 0,
+   "decade": 2010
+  },
+  "it1340653363": {
+   "rank": 105072,
+   "title": "Gazab Ka Hai Din (From \"Dil Juunglee\")",
+   "artist": "Jubin Nautiyal",
+   "id": 3425382221,
+   "popularity": 21,
+   "decade": 2010
+  },
+  "it1406340645": {
+   "rank": 227868,
+   "title": "Ishq Di Baajiyaan",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 522239152,
+   "popularity": 78,
+   "decade": 2010
+  },
+  "it1529544908": {
+   "rank": 246470,
+   "title": "Kalank (Title Track)",
+   "artist": "Pritam",
+   "id": 3849873581,
+   "popularity": 85,
+   "decade": 2010
+  },
+  "it1434394473": {
+   "rank": 224679,
+   "title": "Kamariya",
+   "artist": "Lijo George",
+   "id": 2303377035,
+   "popularity": 75,
+   "decade": 2010
+  },
+  "it1529564096": {
+   "rank": 148180,
+   "title": "Naina Da Kya Kasoor",
+   "artist": "Amit Trivedi",
+   "id": 3850077501,
+   "popularity": 42,
+   "decade": 2010
+  },
+  "it1529543281": {
+   "rank": null
+  },
+  "it1361492499": {
+   "rank": 185088,
+   "title": "O Saathi",
+   "artist": "Atif Aslam",
+   "id": 3179987171,
+   "popularity": 60,
+   "decade": 2010
+  },
+  "it1529539691": {
+   "rank": 75090,
+   "title": "O Meri Laila",
+   "artist": "Jyotica Tangri",
+   "id": 3850130351,
+   "popularity": 10,
+   "decade": 2010
+  },
+  "it1435917781": {
+   "rank": null
+  },
+  "it1437792066": {
+   "rank": 233283,
+   "title": "Proper Patola",
+   "artist": "Badshah",
+   "id": 563391902,
+   "popularity": 82,
+   "decade": 2010
+  },
+  "it1529543285": {
+   "rank": 37094,
+   "title": "Qaafirana",
+   "artist": "Arijit Singh",
+   "id": 3816454272,
+   "popularity": 3,
+   "decade": 2010
+  },
+  "it1354401658": {
+   "rank": 151138,
+   "title": "Sanu Ek Pal Chain (From \"Raid\")",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 3183238711,
+   "popularity": 43,
+   "decade": 2010
+  },
+  "it1348996917": {
+   "rank": 108073,
+   "title": "Tera Yaar Hoon Main (From \"Sonu Ke Titu Ki Sweety\")",
+   "artist": "Arijit Singh",
+   "id": 3130800081,
+   "popularity": 23,
+   "decade": 2010
+  },
+  "it1447936150": {
+   "rank": 143485,
+   "title": "Tere Bin (From \"Simmba\")",
+   "artist": "Rahat Fateh Ali Khan",
+   "id": 3174552231,
+   "popularity": 39,
+   "decade": 2010
+  },
+  "it1529557008": {
+   "rank": 202933,
+   "title": "Zingaat",
+   "artist": "Ajay Atul",
+   "id": 3823770021,
+   "popularity": 67,
+   "decade": 2010
+  },
+  "it1468448738": {
+   "rank": 211254,
+   "title": "Bekhayali (From \"Kabir Singh\")",
+   "artist": "Sachet Tandon",
+   "id": 3174298991,
+   "popularity": 70,
+   "decade": 2010
+  },
+  "it1463583086": {
+   "rank": 100000,
+   "title": "Chale Aana",
+   "artist": "Aajam Malik",
+   "id": 4161575032,
+   "popularity": 19,
+   "decade": 2010
+  },
+  "it1529555519": {
+   "rank": 49884,
+   "title": "Dil Ka Telephone",
+   "artist": "Meet Bros",
+   "id": 3850302861,
+   "popularity": 4,
+   "decade": 2010
+  },
+  "it1453984033": {
+   "rank": 304797,
+   "title": "Duniyaa (From \"Luka Chuppi\")",
+   "artist": "Akhil",
+   "id": 3145970111,
+   "popularity": 97,
+   "decade": 2010
+  },
+  "it1448696060": {
+   "rank": 187500,
+   "title": "Ek Ladki Ko Dekha Toh Aisa Laga (From \"Ek Ladki Ko Dekha Toh Aisa Laga\")",
+   "artist": "Darshan Raval",
+   "id": 612928932,
+   "popularity": 61,
+   "decade": 2010
+  },
+  "it1529463370": {
+   "rank": 153375,
+   "title": "Fakira",
+   "artist": "Vishal-Shekhar",
+   "id": 3850064471,
+   "popularity": 45,
+   "decade": 2010
+  },
+  "it1481956481": {
+   "rank": 298759,
+   "title": "Ghungroo",
+   "artist": "Shilpa Rao",
+   "id": 1539383452,
+   "popularity": 95,
+   "decade": 2010
+  },
+  "it1468448741": {
+   "rank": 173229,
+   "title": "Kaise Hua (From \"Kabir Singh\")",
+   "artist": "Vishal Mishra",
+   "id": 3174262761,
+   "popularity": 54,
+   "decade": 2010
+  },
+  "it1529555769": {
+   "rank": 190558,
+   "title": "Makhna",
+   "artist": "Tanishk Bagchi",
+   "id": 3850317001,
+   "popularity": 62,
+   "decade": 2010
+  },
+  "it1468448743": {
+   "rank": 159683,
+   "title": "Mere Sohneya",
+   "artist": "Sachet Tandon",
+   "id": 3174245451,
+   "popularity": 47,
+   "decade": 2010
+  },
+  "it1476658854": {
+   "rank": 302159,
+   "title": "O Saki Saki (From \"Batla House\")",
+   "artist": "Neha Kakkar",
+   "id": 3223495971,
+   "popularity": 96,
+   "decade": 2010
+  },
+  "it1468448746": {
+   "rank": 121744,
+   "title": "Pehla Pyaar (From \"Kabir Singh\")",
+   "artist": "Armaan Malik",
+   "id": 3173722551,
+   "popularity": 29,
+   "decade": 2010
+  },
+  "it1478087525": {
+   "rank": 103824,
+   "title": "Psycho Saiyaan (From \"Saaho\")",
+   "artist": "Sachet Tandon",
+   "id": 3130609651,
+   "popularity": 20,
+   "decade": 2010
+  },
+  "it1529521094": {
+   "rank": 120561,
+   "title": "Sauda Khara Khara",
+   "artist": "Diljit Dosanjh",
+   "id": 3823770031,
+   "popularity": 28,
+   "decade": 2010
+  },
+  "it1468448744": {
+   "rank": 232459,
+   "title": "Tera Ban Jaunga (From \"Kabir Singh\")",
+   "artist": "Akhil Sachdeva",
+   "id": 3174060071,
+   "popularity": 81,
+   "decade": 2010
+  },
+  "it1529462945": {
+   "rank": 74405,
+   "title": "The Jawaani Song",
+   "artist": "Vishal-Shekhar",
+   "id": 3850064441,
+   "popularity": 9,
+   "decade": 2010
+  },
+  "it1468448748": {
+   "rank": 93626,
+   "title": "Tujhe Kitna Chahein Aur (Film Version) [From \"Kabir Singh\"]",
+   "artist": "Jubin Nautiyal",
+   "id": 3130617141,
+   "popularity": 16,
+   "decade": 2010
+  },
+  "it1468448742": {
+   "rank": 399987,
+   "title": "Tujhe Kitna Chahne Lage (From \"Kabir Singh\")",
+   "artist": "Arijit Singh",
+   "id": 3174235311,
+   "popularity": 98,
+   "decade": 2010
+  },
+  "it1482235392": {
+   "rank": 257143,
+   "title": "Tum Hi Aana (From \"Marjaavaan\")",
+   "artist": "Payal Dev",
+   "id": 3174152661,
+   "popularity": 88,
+   "decade": 2010
+  },
+  "it1540255874": {
+   "rank": 56636,
+   "title": "Aabaad Barbaad (From \"Ludo\")",
+   "artist": "Arijit Singh",
+   "id": 3173148391,
+   "popularity": 4,
+   "decade": 2020
+  },
+  "it1529557833": {
+   "rank": 182452,
+   "title": "Channa Ve",
+   "artist": "Akhil Sachdeva",
+   "id": 3831735131,
+   "popularity": 38,
+   "decade": 2020
+  },
+  "it1525169525": {
+   "rank": 156724,
+   "title": "Chedkhaniyaan",
+   "artist": "Shankar Ehsaan Loy",
+   "id": 1033640772,
+   "popularity": 28,
+   "decade": 2020
+  },
+  "it1492700054": {
+   "rank": 75388,
+   "title": "Garmi",
+   "artist": "Badshah",
+   "id": 3173935821,
+   "popularity": 8,
+   "decade": 2020
+  },
+  "it1493527102": {
+   "rank": 179813,
+   "title": "Illegal Weapon 2.0 (From \"Street Dancer 3D\")",
+   "artist": "Jasmine Sandlas",
+   "id": 3173847971,
+   "popularity": 36,
+   "decade": 2020
+  },
+  "it1499107793": {
+   "rank": 174005,
+   "title": "Mehrama (From \"Love Aaj Kal\")",
+   "artist": "Pritam",
+   "id": 871372872,
+   "popularity": 35,
+   "decade": 2020
+  },
+  "it1495947509": {
+   "rank": 207727,
+   "title": "Shayad (From \"Love Aaj Kal\")",
+   "artist": "Pritam",
+   "id": 858187862,
+   "popularity": 51,
+   "decade": 2020
+  },
+  "it1580956030": {
+   "rank": 123530,
+   "title": "Kabhii Tumhhe",
+   "artist": "Javed - Mohsin",
+   "id": 1465251742,
+   "popularity": 21,
+   "decade": 2020
+  },
+  "it1594371605": {
+   "rank": 241356,
+   "title": "Kusu Kusu (From \"Satyameva Jayate 2\")",
+   "artist": "Zahrah S Khan",
+   "id": 3223495991,
+   "popularity": 62,
+   "decade": 2020
+  },
+  "it1599228320": {
+   "rank": 88238,
+   "title": "Maiyya Mainu",
+   "artist": "Sachet Tandon",
+   "id": 3831737571,
+   "popularity": 11,
+   "decade": 2020
+  },
+  "it1556794050": {
+   "rank": 272799,
+   "title": "Nadiyon Paar (Let the Music Play Again) (From \"Roohi\")",
+   "artist": "Sachin-Jigar",
+   "id": 1261533282,
+   "popularity": 71,
+   "decade": 2020
+  },
+  "it1576395278": {
+   "rank": 261769,
+   "title": "Param Sundari",
+   "artist": "A.R. Rahman",
+   "id": 1435040132,
+   "popularity": 68,
+   "decade": 2020
+  },
+  "it1580955743": {
+   "rank": 332769,
+   "title": "Raataan Lambiyan (From \"Shershaah\")",
+   "artist": "Tanishk Bagchi",
+   "id": 1449573412,
+   "popularity": 93,
+   "decade": 2020
+  },
+  "it1579338277": {
+   "rank": 314587,
+   "title": "Ranjha (From \"Shershaah\")",
+   "artist": "Jasleen Royal",
+   "id": 1455094302,
+   "popularity": 87,
+   "decade": 2020
+  },
+  "it1709254581": {
+   "rank": 251579,
+   "title": "Apna Bana Le",
+   "artist": "Sachin-Jigar",
+   "id": 3831734961,
+   "popularity": 64,
+   "decade": 2020
+  },
+  "it1659644977": {
+   "rank": 257597,
+   "title": "Besharam Rang (From \"Pathaan\")",
+   "artist": "Vishal-Shekhar",
+   "id": 2064458737,
+   "popularity": 66,
+   "decade": 2020
+  },
+  "it1621845373": {
+   "rank": 152982,
+   "title": "Bhool Bhulaiyaa 2 Title Track (From \"Bhool Bhulaiyaa 2\")",
+   "artist": "Neeraj Shridhar",
+   "id": 3172600581,
+   "popularity": 27,
+   "decade": 2020
+  },
+  "it1638680267": {
+   "rank": 199142,
+   "title": "Deva Deva (From \"Brahmastra\")",
+   "artist": "Pritam",
+   "id": 1857545857,
+   "popularity": 44,
+   "decade": 2020
+  },
+  "it1604815955": {
+   "rank": 205976,
+   "title": "Doobey (From \"Gehraiyaan\")",
+   "artist": "OAFF",
+   "id": 1631136542,
+   "popularity": 49,
+   "decade": 2020
+  },
+  "it1659644978": {
+   "rank": 313159,
+   "title": "Jhoome Jo Pathaan",
+   "artist": "Vishal-Shekhar",
+   "id": 2079127347,
+   "popularity": 86,
+   "decade": 2020
+  },
+  "it1635014240": {
+   "rank": 312816,
+   "title": "Kesariya (From \"Brahmastra\")",
+   "artist": "Pritam",
+   "id": 1828361287,
+   "popularity": 85,
+   "decade": 2020
+  },
+  "it1644884740": {
+   "rank": 331404,
+   "title": "Manike (From \"Thank God\")",
+   "artist": "Yohani",
+   "id": 3165685441,
+   "popularity": 92,
+   "decade": 2020
+  },
+  "it1747708775": {
+   "rank": null
+  },
+  "it1637871631": {
+   "rank": 136201,
+   "title": "Tere Hawaale (From \"Laal Singh Chaddha\")",
+   "artist": "Arijit Singh",
+   "id": 3165651701,
+   "popularity": 22,
+   "decade": 2020
+  },
+  "it1718278228": {
+   "rank": 223296,
+   "title": "Arjan Vailly",
+   "artist": "Bhupinder Babbal",
+   "id": 3136515201,
+   "popularity": 56,
+   "decade": 2020
+  },
+  "it1702461667": {
+   "rank": 333194,
+   "title": "Chaleya (From \"Jawan\")",
+   "artist": "Arijit Singh",
+   "id": 3147542301,
+   "popularity": 94,
+   "decade": 2020
+  },
+  "it1717609478": {
+   "rank": 106356,
+   "title": "Hasta Hua Noorani Chehra (Qawwali Version)",
+   "artist": "Vylom",
+   "id": 2552262892,
+   "popularity": 15,
+   "decade": 2020
+  },
+  "it1718278230": {
+   "rank": 197803,
+   "title": "Hua Main (From \"Animal\")",
+   "artist": "Raghav Chaitanya",
+   "id": 3147206571,
+   "popularity": 42,
+   "decade": 2020
+  },
+  "it1720634557": {
+   "rank": 88543,
+   "title": "Ishq Nachaawe",
+   "artist": "Karan Kanchan",
+   "id": 3844576021,
+   "popularity": 12,
+   "decade": 2020
+  },
+  "it1706819341": {
+   "rank": 66816,
+   "title": "Jaane Jaan - Title Track (From \"Jaane Jaan\")",
+   "artist": "Neha Kakkar",
+   "id": 2444984055,
+   "popularity": 5,
+   "decade": 2020
+  },
+  "it1722326390": {
+   "rank": 190772,
+   "title": "Lutt Putt Gaya",
+   "artist": "Arijit Singh",
+   "id": 3146180581,
+   "popularity": 40,
+   "decade": 2020
+  },
+  "it1720723962": {
+   "rank": 278542,
+   "title": "O Maahi",
+   "artist": "Arijit Singh",
+   "id": 3146180601,
+   "popularity": 74,
+   "decade": 2020
+  },
+  "it1718278234": {
+   "rank": 281373,
+   "title": "Pehle Bhi Main",
+   "artist": "Vishal Mishra",
+   "id": 3136515241,
+   "popularity": 75,
+   "decade": 2020
+  },
+  "it1688186502": {
+   "rank": 202521,
+   "title": "Phir Aur Kya Chahiye (From \"Zara Hatke Zara Bachke\")",
+   "artist": "SACHIN - JIGAR",
+   "id": 2286733257,
+   "popularity": 46,
+   "decade": 2020
+  },
+  "it1671101415": {
+   "rank": 145498,
+   "title": "Pyaar Hota Kayi Baar Hai",
+   "artist": "Arijit Singh",
+   "id": 3156678081,
+   "popularity": 25,
+   "decade": 2020
+  },
+  "it1718278238": {
+   "rank": 213433,
+   "title": "Saari Duniya Jalaa Denge",
+   "artist": "B Praak",
+   "id": 3136515261,
+   "popularity": 53,
+   "decade": 2020
+  },
+  "it1718278231": {
+   "rank": 218037,
+   "title": "Satranga (From \"Animal\")",
+   "artist": "Arijit Singh",
+   "id": 3153249001,
+   "popularity": 55,
+   "decade": 2020
+  },
+  "it1669177015": {
+   "rank": 161623,
+   "title": "Tere Pyaar Mein",
+   "artist": "Arijit Singh",
+   "id": 3156678071,
+   "popularity": 31,
+   "decade": 2020
+  },
+  "it1688981130": {
+   "rank": 273217,
+   "title": "Tere Vaaste (From \"Zara Hatke Zara Bachke\")",
+   "artist": "SACHIN - JIGAR",
+   "id": 2293980975,
+   "popularity": 72,
+   "decade": 2020
+  },
+  "it1694486810": {
+   "rank": 170999,
+   "title": "Tum Kya Mile (From \"Rocky Aur Rani Kii Prem Kahaani\")",
+   "artist": "Pritam",
+   "id": 2344237845,
+   "popularity": 33,
+   "decade": 2020
+  },
+  "it1698183046": {
+   "rank": 202601,
+   "title": "Ve Kamleya",
+   "artist": "Pritam",
+   "id": 2802409212,
+   "popularity": 47,
+   "decade": 2020
+  },
+  "it1696969405": {
+   "rank": 273458,
+   "title": "What Jhumka ? (From \"Rocky Aur Rani Kii Prem Kahaani\")",
+   "artist": "Pritam",
+   "id": 2363521545,
+   "popularity": 73,
+   "decade": 2020
+  },
+  "it1701387973": {
+   "rank": 75643,
+   "title": "Zindagi Ek Safar Hai Suhana",
+   "artist": "Rahul Jain",
+   "id": 2399646085,
+   "popularity": 9,
+   "decade": 2020
+  },
+  "it1762171370": {
+   "rank": 319436,
+   "title": "Aaj Ki Raat (From \"Stree 2\")",
+   "artist": "Amitabh Bhattacharya",
+   "id": 2908180261,
+   "popularity": 89,
+   "decade": 2020
+  },
+  "it1762171380": {
+   "rank": 204677,
+   "title": "Aayi Nai",
+   "artist": "Pawan Singh",
+   "id": 2941754221,
+   "popularity": 48,
+   "decade": 2020
+  },
+  "it1726548488": {
+   "rank": 342359,
+   "title": "Akhiyaan Gulaab (From \"Teri Baaton Mein Aisa Uljha Jiya\")",
+   "artist": "Mitraz",
+   "id": 3136193911,
+   "popularity": 95,
+   "decade": 2020
+  },
+  "it1745696331": {
+   "rank": 296343,
+   "title": "Dekhha Tenu (From \"Mr. And Mrs. Mahi\")",
+   "artist": "Mohammad Faiz",
+   "id": 2800623712,
+   "popularity": 79,
+   "decade": 2020
+  },
+  "it1780661107": {
+   "rank": 231942,
+   "title": "Ishq Hai (This is Love) [From \"Mismatched, Season 3\"]",
+   "artist": "Anurag Saikia",
+   "id": 3518349411,
+   "popularity": 61,
+   "decade": 2020
+  },
+  "it1758957520": {
+   "rank": 7836,
+   "title": "Lambi Judaai (Echoes of Reshma)",
+   "artist": "Varsha Singh Dhanoa",
+   "id": 2906401131,
+   "popularity": 0,
+   "decade": 2020
+  },
+  "it1756920193": {
+   "rank": 229298,
+   "title": "Mere Mehboob Mere Sanam (From \"Bad Newz\")",
+   "artist": "Udit Narayan",
+   "id": 2888096832,
+   "popularity": 60,
+   "decade": 2020
+  },
+  "it1772246064": {
+   "rank": 261087,
+   "title": "Raanjhan (From \"Do Patti\")",
+   "artist": "Sachet-Parampara",
+   "id": 3130856631,
+   "popularity": 67,
+   "decade": 2020
+  },
+  "it1730725583": {
+   "rank": 152929,
+   "title": "Sajni (From \"Laapataa Ladies\")",
+   "artist": "Arijit Singh",
+   "id": 3130799961,
+   "popularity": 26,
+   "decade": 2020
+  },
+  "it1752427648": {
+   "rank": 71213,
+   "title": "Tainu Khabar Nahi",
+   "artist": "Sachin-Jigar",
+   "id": 3816454202,
+   "popularity": 7,
+   "decade": 2020
+  },
+  "it1789768948": {
+   "rank": 120012,
+   "title": "Taras",
+   "artist": "Sachin-Jigar",
+   "id": 3816489532,
+   "popularity": 20,
+   "decade": 2020
+  },
+  "it1754562159": {
+   "rank": 251839,
+   "title": "Tauba Tauba (From \"Bad Newz\")",
+   "artist": "Karan Aujla",
+   "id": 2868284482,
+   "popularity": 65,
+   "decade": 2020
+  },
+  "it1830151620": {
+   "rank": 183968,
+   "title": "Aavan Jaavan (From \"WAR 2\")",
+   "artist": "Pritam",
+   "id": 3484233711,
+   "popularity": 39,
+   "decade": 2020
+  },
+  "it1822266800": {
+   "rank": 107694,
+   "title": "Aur Mohabbat Kitni Karoon (From \"Metro ... In Dino\")",
+   "artist": "Pritam",
+   "id": 3424274081,
+   "popularity": 16,
+   "decade": 2020
+  },
+  "it1824400209": {
+   "rank": 358826,
+   "title": "Barbaad (From \"Saiyaara\")",
+   "artist": "The Rish",
+   "id": 3405278811,
+   "popularity": 98,
+   "decade": 2020
+  },
+  "it1852500180": {
+   "rank": 202369,
+   "title": "Deewaana Deewaana",
+   "artist": "A.R. Rahman",
+   "id": 3653440682,
+   "popularity": 45,
+   "decade": 2020
+  },
+  "it1824400213": {
+   "rank": 312722,
+   "title": "Dhun (From \"Saiyaara\")",
+   "artist": "Mithoon",
+   "id": 3437460391,
+   "popularity": 84,
+   "decade": 2020
+  },
+  "it1856547753": {
+   "rank": 325946,
+   "title": "Gehra Hua (From \"Dhurandhar\")",
+   "artist": "Shashwat Sachdev",
+   "id": 3681509082,
+   "popularity": 91,
+   "decade": 2020
+  },
+  "it1807786831": {
+   "rank": 100000,
+   "title": "Itna Na Mujhse Tu Pyar Badha (Instrumental)",
+   "artist": "Gautam Chowdhury",
+   "id": 3122075161,
+   "popularity": 14,
+   "decade": 2020
+  },
+  "it1827881382": {
+   "rank": 71117,
+   "title": "Preet Re",
+   "artist": "Darshan Raval",
+   "id": 3819772581,
+   "popularity": 6,
+   "decade": 2020
+  },
+  "it1863079845": {
+   "rank": 52323,
+   "title": "Saat Samundar Paar (From \"Tu Meri Main Tera Main Tera Tu Meri\")",
+   "artist": "Karan Nawani",
+   "id": 3730393992,
+   "popularity": 2,
+   "decade": 2020
+  },
+  "it1824400208": {
+   "rank": 396286,
+   "title": "Saiyaara (From \"Saiyaara\")",
+   "artist": "Irshad Kamil",
+   "id": 3393656581,
+   "popularity": 99,
+   "decade": 2020
+  },
+  "it1824400214": {
+   "rank": 318018,
+   "title": "Saiyaara Reprise - Female",
+   "artist": "Tanishk Bagchi",
+   "id": 3442813131,
+   "popularity": 88,
+   "decade": 2020
+  },
+  "it1858223161": {
+   "rank": 268612,
+   "title": "Sitaare (From \"Ikkis\")",
+   "artist": "Arijit Singh",
+   "id": 3693796662,
+   "popularity": 69,
+   "decade": 2020
+  },
+  "it1820715704": {
+   "rank": 285367,
+   "title": "Tum Ho Toh (From \"Saiyaara\")",
+   "artist": "Vishal Mishra",
+   "id": 3416211091,
+   "popularity": 78,
+   "decade": 2020
+  },
+  "it1789768943": {
+   "rank": 210193,
+   "title": "Uyi Amma",
+   "artist": "Amit Trivedi",
+   "id": 3831720471,
+   "popularity": 52,
+   "decade": 2020
+  },
+  "it1886408428": {
+   "rank": 161485,
+   "title": "Aakhri Ishq",
+   "artist": "Shashwat Sachdev",
+   "id": 3918650431,
+   "popularity": 29,
+   "decade": 2020
+  },
+  "it6795580909": {
+   "rank": 172042,
+   "title": "Aankhon Se Tune 2.0 (From \"Bhai Tera Star Hai\")",
+   "artist": "Lijo George",
+   "id": 4165977242,
+   "popularity": 34,
+   "decade": 2020
+  },
+  "it6781259904": {
+   "rank": 281634,
+   "title": "Bandhu 2.0 (From \"Cocktail 2\")",
+   "artist": "Pritam",
+   "id": 4093712011,
+   "popularity": 76,
+   "decade": 2020
+  },
+  "it6848566377": {
+   "rank": 97891,
+   "title": "Chamma Chamma Baaje Re",
+   "artist": "Alka Yagnik",
+   "id": 1120562892,
+   "popularity": 13,
+   "decade": 2020
+  },
+  "it6850304204": {
+   "rank": 348724,
+   "title": "Daddy Cool - KING Version (From \"KING\")",
+   "artist": "Sachin-Jigar",
+   "id": 4443424981,
+   "popularity": 96,
+   "decade": 2020
+  },
+  "it6848566397": {
+   "rank": 118276,
+   "title": "Dhating Naach",
+   "artist": "Pritam",
+   "id": 1114533302,
+   "popularity": 19,
+   "decade": 2020
+  },
+  "it6848565922": {
+   "rank": null
+  },
+  "it1886407746": {
+   "rank": 226575,
+   "title": "Hum Pyaar Karne Wale",
+   "artist": "Shashwat Sachdev",
+   "id": 3918650521,
+   "popularity": 59,
+   "decade": 2020
+  },
+  "it1885907879": {
+   "rank": 223585,
+   "title": "Jaan Se Guzarte Hain",
+   "artist": "Shashwat Sachdev",
+   "id": 3918650421,
+   "popularity": 58,
+   "decade": 2020
+  },
+  "it1885907881": {
+   "rank": 305790,
+   "title": "Jaiye Sajana",
+   "artist": "Shashwat Sachdev",
+   "id": 3908139981,
+   "popularity": 81,
+   "decade": 2020
+  },
+  "it6850304207": {
+   "rank": 197382,
+   "title": "Karo Swagat",
+   "artist": "Sachin-Jigar",
+   "id": 4492809591,
+   "popularity": 41,
+   "decade": 2020
+  },
+  "it6848567166": {
+   "rank": 23152,
+   "title": "Main Toh Raste Se Ja Raha Tha",
+   "artist": "Anand-Milind",
+   "id": 1114538662,
+   "popularity": 1,
+   "decade": 2020
+  },
+  "it6826737455": {
+   "rank": 309368,
+   "title": "Mangal Rang (From \"Ramayana\")",
+   "artist": "A.R. Rahman",
+   "id": 4369272561,
+   "popularity": 82,
+   "decade": 2020
+  },
+  "it1887524281": {
+   "rank": 139368,
+   "title": "Rang De Lal (Oye Oye)",
+   "artist": "Shashwat Sachdev",
+   "id": 3918650491,
+   "popularity": 24,
+   "decade": 2020
+  },
+  "it6850304208": {
+   "rank": 214547,
+   "title": "Ro Len De",
+   "artist": "Sachin-Jigar",
+   "id": 4492809601,
+   "popularity": 54,
+   "decade": 2020
+  },
+  "it1887062800": {
+   "rank": 166282,
+   "title": "Tamma Tamma (From \"Dhurandhar The Revenge\")",
+   "artist": "Bappi Lahiri",
+   "id": 3916108871,
+   "popularity": 32,
+   "decade": 2020
+  },
+  "it6850304205": {
+   "rank": 300183,
+   "title": "Tere Bina Piya",
+   "artist": "Sachin-Jigar",
+   "id": 4492809571,
+   "popularity": 80,
+   "decade": 2020
+  },
+  "it6800225150": {
+   "rank": 110200,
+   "title": "Toh Phir Aao - New Version (From \"Awarapan 2\")",
+   "artist": "Mithoon",
+   "id": 4216099172,
+   "popularity": 18,
+   "decade": 2020
+  },
+  "it6850304203": {
+   "rank": 621435,
+   "title": "Tu Mil Jaaye (Arabic Version) (From \"KING\")",
+   "artist": "Sachin-Jigar",
+   "id": 4482302882,
+   "popularity": 100,
+   "decade": 2020
+  }
+ }
+}

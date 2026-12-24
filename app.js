@@ -129,8 +129,10 @@ const state = {
   current: null,
   candidates: [],
   activeCandidate: -1,
+  categories: [],
   filters: {
     genres: [],
+    cats: [],
     artists: [],
     yearFrom: null,
     yearTo: null,
@@ -170,7 +172,7 @@ let YEAR_MAX = 2026;
 const GENRE_LABELS = {
   pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
   dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
-  bollywood: 'Bollywood',
+  bollywood: 'Bollywood', metal: 'Metal', latin: 'Latin', classical: 'Classical',
 };
 
 // ---------- boot ------------------------------------------------------------
@@ -189,6 +191,7 @@ async function boot() {
   }
 
   await loadPlaylists();
+  await loadCategories();
 
   const years = state.catalogue.map((s) => s.year).filter((y) => y > 0);
   if (years.length) {
@@ -198,9 +201,10 @@ async function boot() {
 
   const stored = loadJSON(STORE.settings, {}) || {};
   state.filters = Object.assign(
-    { genres: [], artists: [], yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
+    { genres: [], cats: [], artists: [], yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
     stored
   );
+  state.filters.cats = Array.isArray(state.filters.cats) ? state.filters.cats : [];
   state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
     ? state.filters.playlist
     : null;
@@ -269,6 +273,25 @@ async function loadPlaylists() {
     state.playlists = [];
   }
 }
+
+// The category index is written by scripts/build_categories.py. It carries the
+// name and the group of each category; the count shown on a chip is always
+// worked out from the pool that is loaded, never taken from the file.
+async function loadCategories() {
+  try {
+    const res = await fetch('categories.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    state.categories = (data.categories || []).filter((c) => c && c.slug);
+  } catch (_) {
+    state.categories = [];
+  }
+}
+
+// A category chip is only worth showing for the tags the Genres and Era
+// controls cannot already reach, so genres and decades stay in their own rows.
+const CAT_GROUPS = new Set(['core', 'theme']);
+const catName = (slug) => (state.categories.find((c) => c.slug === slug) || {}).name || slug;
 
 // Imported playlists stay on the device that imported them, in localStorage.
 // They used to go into a shared table; that filled up and, worse, a playlist
@@ -519,6 +542,7 @@ function buildFilters() {
 // only one genre to offer (a Bollywood or single-playlist pool).
 function renderGenres() {
   const base = state.base || state.catalogue;
+  renderCategories(base);
   const counts = new Map();
   for (const song of base) {
     const g = song.genre || 'other';
@@ -566,6 +590,48 @@ function renderGenres() {
       buildFilters();
       refreshPool();
     });
+  }
+}
+
+// Categories are the tags a song carries beyond its genre and year: Popular,
+// Classics, New Hits, and whatever theme is added to the index next. Picking
+// two narrows to songs in both, the way a filter is expected to behave.
+function renderCategories(base) {
+  const block = $('catBlock');
+  const box = $('cats');
+  if (!block || !box) return;
+  const counts = new Map();
+  for (const song of base) {
+    for (const c of song.cats || []) counts.set(c, (counts.get(c) || 0) + 1);
+  }
+  const shown = state.categories
+    .filter((c) => CAT_GROUPS.has(c.group) && counts.get(c.slug))
+    .sort((a, b) => (a.group === b.group ? 0 : a.group === 'core' ? -1 : 1));
+
+  box.innerHTML = '';
+  block.classList.toggle('hidden', shown.length === 0);
+  if (!shown.length) return;
+
+  for (const cat of shown) {
+    const on = state.filters.cats.includes(cat.slug);
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.setAttribute('aria-pressed', String(on));
+    const name = document.createElement('span');
+    name.textContent = cat.name;
+    const n = document.createElement('span');
+    n.className = 'chip-count';
+    n.textContent = counts.get(cat.slug);
+    btn.append(name, n);
+    btn.addEventListener('click', () => {
+      state.filters.cats = on
+        ? state.filters.cats.filter((x) => x !== cat.slug)
+        : [...state.filters.cats, cat.slug];
+      persistFilters();
+      buildFilters();
+      refreshPool();
+    });
+    box.appendChild(btn);
   }
 }
 
@@ -743,6 +809,7 @@ function wireOptions() {
 const persistFilters = () =>
   saveJSON(STORE.settings, {
     genres: state.filters.genres,
+    cats: state.filters.cats,
     artists: state.filters.artists,
     yearFrom: state.filters.yearFrom,
     yearTo: state.filters.yearTo,
@@ -788,6 +855,13 @@ async function refreshPool() {
     state.filters.artists = keptArtists;
     persistFilters();
   }
+  const presentCats = new Set();
+  for (const song of base) for (const c of song.cats || []) presentCats.add(c);
+  const keptCats = state.filters.cats.filter((c) => presentCats.has(c));
+  if (keptCats.length !== state.filters.cats.length) {
+    state.filters.cats = keptCats;
+    persistFilters();
+  }
   if (state.filters.hitsOnly && !base.some((song) => (song.streams || 0) > 0)) {
     state.filters.hitsOnly = false;
     persistFilters();
@@ -807,6 +881,7 @@ async function refreshPool() {
     if (state.filters.hitsOnly && (song.streams || 0) < HITS_STREAMS) return false;
     if (state.filters.explicitOk === false && song.explicit) return false;
     if (state.filters.genres.length && !state.filters.genres.includes(song.genre || 'other')) return false;
+    if (state.filters.cats.length && !state.filters.cats.every((c) => (song.cats || []).includes(c))) return false;
     return true;
   });
 
@@ -832,6 +907,7 @@ async function refreshPool() {
   if (state.filters.hitsOnly) parts.push('Hits only');
   if (state.filters.explicitOk === false) parts.push('Clean only');
   if (state.filters.genres.length) parts.push(state.filters.genres.map((g) => GENRE_LABELS[g] || g).join(', '));
+  if (state.filters.cats.length) parts.push(state.filters.cats.map(catName).join(' + '));
   $('optSummary').textContent = parts.join(' · ') || 'everything';
 
   const eraCount = $('eraCount');

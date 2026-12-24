@@ -13,9 +13,14 @@ room.html/.css/.js   rooms, on top of the same styles
 theme.js        song colours and widening type, shared by both pages
 app.js          all the game logic, CONFIG at the top
 songs.json      the catalogue, edit freely
+categories.json the category index the picker reads, generated
 playlists/      imported playlists, one JSON each, plus index.json
+data/           inputs for the cleanup scripts (Hindi years, popularity)
 scripts/add_songs.py        pull more songs in from the iTunes catalogue
 scripts/import_playlist.py  import a Spotify or Apple Music playlist
+scripts/clean_catalogue.py  drop covers, fill in genres, repair Hindi years
+scripts/build_categories.py tag every song and rewrite categories.json
+scripts/fetch_hindi_popularity.py  give the Hindi pool a popularity signal
 .github/workflows/          the phone-friendly import Action
 ```
 
@@ -60,6 +65,33 @@ It looks each one up on iTunes, keeps the 30 second preview, artwork and year, a
 `preview` is the only required field that does real work: it has to be a direct audio URL the browser can fetch, and the browser needs CORS on it. Apple's preview URLs have it. `artwork` can be empty. `popularity` (0-100) only decides the running order: the game sorts the pool by it and takes one song from each of five equal bands, easiest first. Leave it out and the song sits in the middle.
 
 **3. Both.** The script is a plain Python file with no dependencies, so change the `to_entry` function if you want different fields.
+
+## Categories
+
+A song belongs to more than one category at once: Pop, 2010s and Popular all describe the same track. Genres and decades come from the song's own `genre` and `year`, so they are never copied onto the song. `cats` holds only the tags that cannot be derived:
+
+```json
+"cats": ["popular", "classics"]
+```
+
+`categories.json` is the index the picker reads. It lists every category with its name, its group (`core`, `genre`, `era`, `theme`) and the count at the time it was built; the count on a chip is always worked out again from the pool that is loaded, never taken from the file.
+
+To add a category, add one rule to `CORE` or `THEMES` in `scripts/build_categories.py` and rerun it. Every song is re-tagged in one pass, and nothing else needs to change.
+
+## Cleanup and popularity
+
+`scripts/clean_catalogue.py` is what keeps the categories honest: it drops cover acts and filler, fills in a real genre for anything that was left in `other`, moves stray Hindi songs into the Hindi pool, and repairs Hindi years that came from reissue compilations.
+
+Hindi songs had no popularity at all (every one was written with 50), so the game could never band a Hindi run easy-to-hard. `scripts/fetch_hindi_popularity.py` fills it from a public streaming signal and stores the raw value in `data/hindi_popularity.json` so it can be audited or replaced. Popularity for Hindi is a song's position among songs of its own decade, not the whole pool: Deezer's rank follows current global streaming, so a pool-wide scale would bury every evergreen classic.
+
+A full rebuild:
+
+```
+python3 scripts/clean_catalogue.py                       # years first
+python3 scripts/fetch_hindi_popularity.py --report       # popularity, corrected decades
+python3 scripts/clean_catalogue.py                       # write popularity into the pool
+python3 scripts/build_categories.py                      # tags and the index
+```
 
 ## Playlists
 
