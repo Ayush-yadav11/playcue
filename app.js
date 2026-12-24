@@ -263,6 +263,7 @@ async function boot() {
   await ensurePlaylist(state.playlist);
   await refreshPool();
   wire();
+  loadDaily();
 }
 
 // the scoring rule, shown rather than explained
@@ -1114,10 +1115,11 @@ function showStart(record) {
   if (record !== false) pushScreen('start');
 }
 
-function startRun(record) {
+function startRun(record, dealt, opts) {
   AudioKit.init(); // must happen inside the tap
-  const songs = dealRun();
+  const songs = Array.isArray(dealt) && dealt.length ? dealt : dealRun();
   state.run = { songs, index: 0, total: 0, results: [] };
+  if (opts && opts.daily) state.run.daily = opts.daily;
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
   document.body.dataset.screen = 'game';
@@ -1551,6 +1553,193 @@ function endRun() {
   setupBoard();
 }
 
+// ---------- daily ------------------------------------------------------------
+// One fixed set of five songs a day, the same five in the same order for every
+// player. Nothing is picked at runtime and no job runs: the day comes from the
+// server and the deal is derived from it, so two devices that load hours apart
+// still meet on the same songs. The day is Asia/Kolkata midnight on the server,
+// so nobody's clock decides which daily they get.
+const DAILY_SONGS = 5;
+
+const dailyDateLabel = () => {
+  const day = state.daily && state.daily.day;
+  if (!day) return 'today';
+  const parts = String(day).split('-').map(Number);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return parts[2] + ' ' + (months[parts[1] - 1] || '');
+};
+
+// FNV-1a over the day string, then mulberry32: small, seeded, and the same
+// number on every browser
+const dailyHash = (text) => {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+};
+
+const dailyRng = (seed) => {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+};
+
+// every song the app can play, in a fixed order, so the day's set never depends
+// on which pool happens to be selected
+const dailySource = async () => {
+  const seen = new Set();
+  const all = [];
+  const push = (song) => {
+    if (!song || song.id == null || !song.preview || seen.has(song.id)) return;
+    seen.add(song.id);
+    all.push(song);
+  };
+  state.catalogue.forEach(push);
+  for (const list of state.playlists) {
+    for (const song of (await ensurePlaylist(list.slug)) || []) push(song);
+  }
+  return all.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+};
+
+// five bands by popularity, one song from each, walked from a seeded offset: the
+// same day gives the same five in the same order everywhere, and the draw is
+// spread across the catalogue rather than clustered
+const dailySet = async (day) => {
+  const all = await dailySource();
+  if (all.length < DAILY_SONGS) return [];
+  const pool = [...all].sort(
+    (a, b) => (b.popularity ?? 50) - (a.popularity ?? 50) || String(a.id).localeCompare(String(b.id))
+  );
+  const rng = dailyRng(dailyHash('playcue-daily|' + day));
+  const per = Math.ceil(pool.length / DAILY_SONGS);
+  const picked = [];
+  for (let i = 0; i < DAILY_SONGS; i++) {
+    const band = pool.slice(i * per, (i + 1) * per);
+    const from = band.length ? band : pool;
+    let idx = Math.floor(rng() * from.length) % from.length;
+    let guard = 0;
+    while (picked.some((p) => p.id === from[idx].id) && guard++ < from.length) idx = (idx + 1) % from.length;
+    if (from[idx]) picked.push(from[idx]);
+  }
+  return picked;
+};
+
+const dailyNote = (text, bad) => {
+  const note = $('dailyNote');
+  if (!note) return;
+  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
+  note.textContent = text || '';
+};
+
+const renderDaily = () => {
+  const line = $('dailyLine');
+  const btn = $('daily');
+  const dateEl = $('dailyDate');
+  const board = $('dailyBoard');
+  if (!line || !btn) return;
+  if (dateEl) dateEl.textContent = dailyDateLabel();
+  const st = state.daily;
+  if (!st) {
+    line.textContent = 'Five songs, the same for everyone. One try a day.';
+    btn.textContent = "Play today's daily";
+    btn.disabled = false;
+    if (board) board.classList.add('hidden');
+    return;
+  }
+  const streak = st.streak ? st.streak + '-day streak' : 'first day';
+  if (st.played) {
+    line.textContent = 'Played today · ' + fmt(st.score) + ' · ' + streak;
+    btn.textContent = 'Played today';
+    btn.disabled = true;
+    loadDailyPreview();
+  } else {
+    line.textContent = 'Five songs, the same for everyone. One try a day · ' + streak;
+    btn.textContent = "Play today's daily";
+    btn.disabled = false;
+    if (board) board.classList.add('hidden');
+  }
+};
+
+// the played state shows today's board in the card, so the day is not a dead end
+const loadDailyPreview = async () => {
+  const board = $('dailyBoard');
+  if (!board) return;
+  board.classList.remove('hidden');
+  board.innerHTML = '';
+  try {
+    const rows = await boardCall('daily_leaderboard', { p_limit: 5 });
+    if (!Array.isArray(rows) || !rows.length) {
+      const li = document.createElement('li');
+      li.className = 'board-empty';
+      li.textContent = 'No scores yet today.';
+      board.appendChild(li);
+      return;
+    }
+    rows.forEach((row) => {
+      const li = document.createElement('li');
+      li.className = 'board-row';
+      const rank = document.createElement('span');
+      rank.className = 'board-rank';
+      rank.textContent = String(row.rank);
+      const name = document.createElement('span');
+      name.className = 'board-name';
+      name.textContent = row.name;
+      const clip = document.createElement('span');
+      clip.className = 'board-clip';
+      clip.textContent = label(row.clip_ms);
+      const score = document.createElement('span');
+      score.className = 'board-score';
+      score.textContent = fmt(row.score);
+      li.append(rank, name, clip, score);
+      board.appendChild(li);
+    });
+  } catch (_) {
+    const li = document.createElement('li');
+    li.className = 'board-empty';
+    li.textContent = 'The board is not answering right now.';
+    board.appendChild(li);
+  }
+};
+
+const loadDaily = async () => {
+  try {
+    state.daily = await boardCall('daily_status', { p_device: deviceId() });
+  } catch (_) {
+    state.daily = null;
+  }
+  renderDaily();
+};
+
+const startDaily = async () => {
+  dailyNote('');
+  if (!state.daily) await loadDaily();
+  const st = state.daily;
+  if (!st) {
+    dailyNote('The daily is not answering right now. Try again in a moment.', true);
+    return;
+  }
+  if (st.played) return;
+  const songs = await dailySet(st.day);
+  if (songs.length < DAILY_SONGS) {
+    dailyNote('The daily is still dealing. Try again in a moment.', true);
+    return;
+  }
+  startRun(true, songs, { daily: st.day });
+};
+
+// what the end screen says after a daily post
+const dailyLine = (out) => {
+  const place = out.rank ? ' · #' + out.rank + " on today's daily" : '';
+  const streak = out.streak > 1 ? ' · ' + out.streak + '-day streak' : ' · day one';
+  return 'Posted as ' + out.name + place + streak;
+};
+
 // ---------- leaderboard ------------------------------------------------------
 const deviceId = () => {
   let id = null;
@@ -1620,11 +1809,11 @@ const boardError = (code) => {
   }
 };
 
-const renderBoard = (rows, mineKey) => {
+const renderBoard = (rows, mineKey, heading) => {
   const list = $('boardList');
   const title = $('boardTitle');
   if (!list || !title) return;
-  title.textContent = 'Top scores · ' + poolName();
+  title.textContent = heading || 'Top scores · ' + poolName();
   list.innerHTML = '';
   if (!rows.length) {
     const li = document.createElement('li');
@@ -1672,6 +1861,29 @@ const loadBoard = async (mineKey) => {
   }
 };
 
+const boardDown = () => {
+  const list = $('boardList');
+  if (!list) return;
+  list.innerHTML = '';
+  const li = document.createElement('li');
+  li.className = 'board-empty';
+  li.textContent = 'The board is not answering right now.';
+  list.appendChild(li);
+};
+
+const loadDailyBoard = async (mineKey) => {
+  const heading = "Today's daily · " + dailyDateLabel();
+  try {
+    const rows = await boardCall('daily_leaderboard', { p_limit: BOARD.limit });
+    const list = Array.isArray(rows) ? rows : [];
+    renderBoard(list, mineKey, heading);
+    return list;
+  } catch (_) {
+    boardDown();
+    return [];
+  }
+};
+
 const setupBoard = () => {
   const input = $('playerName');
   const btn = $('postScore');
@@ -1682,7 +1894,8 @@ const setupBoard = () => {
   try { saved = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
   input.value = saved;
   postNote('');
-  loadBoard();
+  if (state.run && state.run.daily) loadDailyBoard();
+  else loadBoard();
 };
 
 const postScore = async () => {
@@ -1699,15 +1912,23 @@ const postScore = async () => {
   postNote('Posting…');
   const mistakes = state.run.results.reduce((n, row) => n + (row.wrong || 0), 0);
   try {
-    const out = await boardCall('submit_score', {
-      p_name: name,
-      p_score: state.run.total,
-      p_clip_ms: floorMs(),
-      p_mistakes: mistakes,
-      p_songs: state.run.results.length,
-      p_pool: poolNow(),
-      p_device: deviceId(),
-    });
+    const out = state.run.daily
+      ? await boardCall('submit_daily', {
+          p_name: name,
+          p_score: state.run.total,
+          p_clip_ms: floorMs(),
+          p_mistakes: mistakes,
+          p_device: deviceId(),
+        })
+      : await boardCall('submit_score', {
+          p_name: name,
+          p_score: state.run.total,
+          p_clip_ms: floorMs(),
+          p_mistakes: mistakes,
+          p_songs: state.run.results.length,
+          p_pool: poolNow(),
+          p_device: deviceId(),
+        });
     if (!out || !out.ok) {
       postNote(boardError(out && out.error), true);
       btn.disabled = false;
@@ -1715,10 +1936,24 @@ const postScore = async () => {
     }
     try { localStorage.setItem(BOARD.name, name); } catch (_) {}
     btn.textContent = 'Posted';
-    postNote(boardLine(out), false);
-    const rows = await loadBoard();
-    const mine = rows.find((row) => row.name === out.name);
-    if (mine) renderBoard(rows, mine.name_key);
+    const mine = out.name_key || null;
+    if (state.run.daily) {
+      postNote(dailyLine(out), false);
+      state.daily = Object.assign({}, state.daily, {
+        day: out.day || (state.daily && state.daily.day),
+        played: true,
+        score: out.score,
+        streak: out.streak,
+      });
+      renderDaily();
+      const rows = await loadDailyBoard(mine);
+      if (mine) renderBoard(rows, mine, "Today's daily · " + dailyDateLabel());
+    } else {
+      postNote(boardLine(out), false);
+      const rows = await loadBoard();
+      const hit = rows.find((row) => row.name === out.name);
+      if (hit) renderBoard(rows, hit.name_key);
+    }
   } catch (_) {
     postNote('The board is not answering right now. Your score still counts here.', true);
     btn.disabled = false;
@@ -1796,6 +2031,8 @@ function wire() {
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
+  const dailyBtn = $('daily');
+  if (dailyBtn) dailyBtn.addEventListener('click', startDaily);
   const shareBtn = $('share');
   if (shareBtn) shareBtn.addEventListener('click', shareRun);
   const postBtn = $('postScore');

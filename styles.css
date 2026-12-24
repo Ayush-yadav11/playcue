@@ -681,6 +681,30 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .board-score { font: 800 21px/1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
 .board-row.mine .board-name { text-decoration: underline; text-underline-offset: 4px; }
 .board-empty { padding: 12px 0; font-size: 16px; color: var(--muted); }
+/* the daily: its own block on the start screen, a step apart from a free run */
+.daily {
+  margin: 4px 0 24px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--fg);
+  border-radius: 18px;
+}
+.daily-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.daily-date { font: 600 15px/1 var(--sans); color: var(--muted); }
+.daily-line { margin: 8px 0 16px; font: 400 17px/1.35 var(--sans); }
+.daily #daily { width: 100%; }
+.daily #dailyNote { margin: 10px 0 0; }
+.daily-board { margin: 14px 0 0; }
+.daily-board.hidden { display: none; }
+@media (min-width: 900px) {
+  .daily { max-width: 520px; }
+  .daily #daily { width: auto; }
+}
+
 #share { margin: 0 0 8px; }
 #shareNote { margin-bottom: 28px; }
 #shareNote.good { color: var(--fg); }
