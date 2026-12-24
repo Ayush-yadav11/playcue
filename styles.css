@@ -610,7 +610,8 @@ body[data-screen="setup"] { padding-bottom: 0; }
 
 /* on a phone the way onward stays in reach under a long title */
 @media (max-width: 719.98px) {
-  .reveal img { width: min(100%, 24vh); }
+  /* the cover runs the full width of the page on a phone, square as ever */
+  .reveal img { width: 100%; }
   #screen-game .reveal-actions {
     position: sticky;
     bottom: 0;
