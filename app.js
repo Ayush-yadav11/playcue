@@ -1586,6 +1586,20 @@ const postNote = (text, bad) => {
   note.textContent = text || '';
 };
 
+// What the end screen says after a post. The rank is the player's standing on
+// the board, which is their best run, not this one: a 0-point run by someone
+// already on the board keeps their old rank, so say whose score that rank is.
+const boardLine = (out) => {
+  const rank = out.rank ? '#' + out.rank : '';
+  const outside = !out.rank || out.rank > BOARD.limit;
+  const star = out.flagged ? ' Words like that get starred.' : '';
+  if (out.improved) {
+    return 'Posted as ' + out.name + (rank ? ' · ' + rank : '') + '.'
+      + (outside ? ' Not in the top ' + BOARD.limit + ' yet.' : '') + star;
+  }
+  return 'Posted. Your best is still ' + fmt(out.best) + (rank ? ' at ' + rank : '') + '.' + star;
+};
+
 const boardError = (code) => {
   switch (code) {
     case 'name_short': return 'Two letters at least.';
@@ -1693,9 +1707,7 @@ const postScore = async () => {
     }
     try { localStorage.setItem(BOARD.name, name); } catch (_) {}
     btn.textContent = 'Posted';
-    postNote(out.flagged
-      ? 'Posted as ' + out.name + '. Words like that get starred on the board.'
-      : 'Posted as ' + out.name + (out.rank ? ' · #' + out.rank : '') + '.', false);
+    postNote(boardLine(out), false);
     const rows = await loadBoard();
     const mine = rows.find((row) => row.name === out.name);
     if (mine) renderBoard(rows, mine.name_key);
