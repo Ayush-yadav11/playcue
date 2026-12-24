@@ -74,6 +74,9 @@ GENRE_WORD_TITLE = re.compile(
     r"^(\d{2}s?\s+)?(bollywood|hindi|punjabi|indian|desi)(\s+(hits|songs|music|beats|mix))?(\s+\d{2,4}s?)?$", re.I)
 
 MAX_PER_ARTIST = 10
+# Songs a rerun must not bring back: no reliable release year (the album date is
+# a compilation's), so it cannot sit in an era.
+EXCLUDE = {"it1496754751"}
 MIN_SONGS = 36          # below this a pool repeats within a session
 
 
@@ -166,6 +169,8 @@ def main():
     for key, cand in seen.items():
         row = cand["row"]
         title = (row.get("trackName") or "").strip()
+        if ("it" + str(row.get("trackId"))) in EXCLUDE:
+            continue
         if row.get("trackId") and ("it" + str(row["trackId"])) in have_ids:
             dropped_dupe += 1
             continue
