@@ -37,6 +37,8 @@ GENRE_NAMES = {
     "latin": "Latin",
     "classical": "Classical",
     "bollywood": "Bollywood",
+    "indian-pop": "Indian Pop",
+    "pakistani": "Pakistani",
 }
 
 # flags a song carries beyond its genre and year
@@ -49,6 +51,10 @@ THEMES = [
     ("golden-era", "Golden Era",
      lambda s: s.get("genre") == "bollywood" and 0 < (s.get("year") or 0) <= 1979),
 ]
+
+# Themes that come from curation rather than a rule: a song keeps the flag its
+# importer gave it. Everything else is recomputed from the song's own fields.
+STICKY = {"anime"}
 
 ERA_FROM = 1950
 
@@ -68,6 +74,7 @@ def main():
     counts = Counter()
     for song in everyone:
         flags = [slug for slug, _, rule in CORE + THEMES if rule(song)]
+        flags += [c for c in song.get("cats", []) if c in STICKY and c not in flags]
         song["cats"] = flags
         for slug in flags:
             counts[slug] += 1
@@ -96,6 +103,9 @@ def main():
     for slug, name, _ in THEMES:
         if counts[slug]:
             add(slug, name, "theme", counts[slug])
+    for slug in STICKY:
+        if counts[slug]:
+            add(slug, slug.capitalize(), "theme", counts[slug])
 
     catalogue["version"] = 3
     hindi["version"] = 3

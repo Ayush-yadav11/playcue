@@ -28,6 +28,7 @@ const GENRE_LABELS = {
   pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
   dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
   bollywood: 'Bollywood', metal: 'Metal', latin: 'Latin', classical: 'Classical',
+  'indian-pop': 'Indian Pop', pakistani: 'Pakistani',
 };
 
 const $ = (id) => document.getElementById(id);

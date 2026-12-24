@@ -1,13 +1,5 @@
 [
  {
-  "slug": "today-s-hits",
-  "name": "Today's Hits",
-  "source": "apple",
-  "count": 50,
-  "updated": "2026-12-22",
-  "language": "english"
- },
- {
   "slug": "bollywood",
   "name": "Bollywood",
   "source": "apple",
