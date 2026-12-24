@@ -27,7 +27,7 @@ const CONFIG = {
 const GENRE_LABELS = {
   pop: 'Pop', hiphop: 'Hip-hop', alt: 'Alternative', rock: 'Rock',
   dance: 'Dance', rnb: 'R&B', country: 'Country', other: 'Other',
-  bollywood: 'Bollywood',
+  bollywood: 'Bollywood', metal: 'Metal', latin: 'Latin', classical: 'Classical',
 };
 
 const $ = (id) => document.getElementById(id);

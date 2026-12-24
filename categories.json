@@ -1,0 +1,143 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "slug": "popular",
+   "name": "Popular",
+   "group": "core",
+   "count": 580
+  },
+  {
+   "slug": "classics",
+   "name": "Classics",
+   "group": "core",
+   "count": 800
+  },
+  {
+   "slug": "new-hits",
+   "name": "New Hits",
+   "group": "core",
+   "count": 97
+  },
+  {
+   "slug": "pop",
+   "name": "Pop",
+   "group": "genre",
+   "count": 326
+  },
+  {
+   "slug": "rock",
+   "name": "Rock",
+   "group": "genre",
+   "count": 225
+  },
+  {
+   "slug": "alt",
+   "name": "Alternative",
+   "group": "genre",
+   "count": 208
+  },
+  {
+   "slug": "hiphop",
+   "name": "Hip-Hop",
+   "group": "genre",
+   "count": 134
+  },
+  {
+   "slug": "rnb",
+   "name": "R&B",
+   "group": "genre",
+   "count": 107
+  },
+  {
+   "slug": "dance",
+   "name": "Dance / EDM",
+   "group": "genre",
+   "count": 113
+  },
+  {
+   "slug": "country",
+   "name": "Country",
+   "group": "genre",
+   "count": 119
+  },
+  {
+   "slug": "metal",
+   "name": "Metal",
+   "group": "genre",
+   "count": 3
+  },
+  {
+   "slug": "latin",
+   "name": "Latin",
+   "group": "genre",
+   "count": 20
+  },
+  {
+   "slug": "classical",
+   "name": "Classical",
+   "group": "genre",
+   "count": 2
+  },
+  {
+   "slug": "bollywood",
+   "name": "Bollywood",
+   "group": "genre",
+   "count": 890
+  },
+  {
+   "slug": "1950s",
+   "name": "1950s",
+   "group": "era",
+   "count": 58
+  },
+  {
+   "slug": "1960s",
+   "name": "1960s",
+   "group": "era",
+   "count": 76
+  },
+  {
+   "slug": "1970s",
+   "name": "1970s",
+   "group": "era",
+   "count": 115
+  },
+  {
+   "slug": "1980s",
+   "name": "1980s",
+   "group": "era",
+   "count": 236
+  },
+  {
+   "slug": "1990s",
+   "name": "1990s",
+   "group": "era",
+   "count": 308
+  },
+  {
+   "slug": "2000s",
+   "name": "2000s",
+   "group": "era",
+   "count": 485
+  },
+  {
+   "slug": "2010s",
+   "name": "2010s",
+   "group": "era",
+   "count": 570
+  },
+  {
+   "slug": "2020s",
+   "name": "2020s",
+   "group": "era",
+   "count": 292
+  },
+  {
+   "slug": "golden-era",
+   "name": "Golden Era",
+   "group": "theme",
+   "count": 213
+  }
+ ]
+}
