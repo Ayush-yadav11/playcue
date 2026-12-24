@@ -219,6 +219,14 @@ async function boot() {
   state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
     ? state.filters.playlist
     : null;
+  // a shared link carries the pool, so a friend plays the same songs and posts
+  // to the same board rather than a fresh random one
+  let sharedPool = new URLSearchParams(location.search).get('pool');
+  if (sharedPool === 'all') sharedPool = ALL_POOL;
+  if (sharedPool && (sharedPool === ALL_POOL || state.playlists.some((p) => p.slug === sharedPool))) {
+    state.playlist = sharedPool;
+    state.filters.playlist = sharedPool;
+  }
   state.filters.genres = (state.filters.genres || []).filter((g) =>
     state.catalogue.some((s) => s.genre === g)
   );
@@ -1717,6 +1725,45 @@ const postScore = async () => {
   }
 };
 
+// ---------- share -----------------------------------------------------------
+// The link carries the pool, so whoever opens it deals from the same songs and
+// posts to the same board.
+const shareLink = () => {
+  const base = location.origin + location.pathname;
+  // the whole catalogue needs no parameter; a pool (or the union) travels with
+  // the link so the friend deals from the same songs and posts to the same board
+  return state.playlist ? base + '?pool=' + encodeURIComponent(state.playlist) : base;
+};
+
+const shareNote = (text, bad) => {
+  const note = $('shareNote');
+  if (!note) return;
+  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
+  note.textContent = text || '';
+};
+
+const shareRun = async () => {
+  const score = state.run ? state.run.total : 0;
+  const line = 'I got ' + fmt(score) + ' on PlayCue. Beat that.';
+  const url = shareLink();
+  shareNote('');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'PlayCue', text: line, url });
+      shareNote('Shared.');
+      return;
+    } catch (_) {
+      // the sheet was dismissed or refused; fall through to the clipboard
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(line + ' ' + url);
+    shareNote('Link copied. Paste it anywhere.');
+  } catch (_) {
+    shareNote('Copy this link: ' + url, true);
+  }
+};
+
 // ---------- events ----------------------------------------------------------
 function wire() {
   $('start').addEventListener('click', showSetup);
@@ -1736,6 +1783,8 @@ function wire() {
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
+  const shareBtn = $('share');
+  if (shareBtn) shareBtn.addEventListener('click', shareRun);
   const postBtn = $('postScore');
   if (postBtn) postBtn.addEventListener('click', postScore);
   const nameInput = $('playerName');
