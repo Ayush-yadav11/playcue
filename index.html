@@ -50,6 +50,16 @@
       <p class="meta" id="dailyNote"></p>
     </section>
 
+    <section class="daily challenge hidden" id="challengeCard" aria-labelledby="challengeTitle">
+      <div class="daily-head">
+        <h2 class="label" id="challengeTitle">Head to head</h2>
+        <span class="daily-date" id="challengeFrom"></span>
+      </div>
+      <p class="daily-line" id="challengeLine"></p>
+      <button id="challenge" class="primary" type="button">Take the challenge</button>
+      <p class="meta" id="challengeNote"></p>
+    </section>
+
     <table class="pay">
       <thead><tr><th scope="col">You hear</th><th scope="col">It pays</th></tr></thead>
       <tbody id="payRows"></tbody>
@@ -156,6 +166,12 @@
       <p class="meta" id="endNote"></p>
     </div>
     <ol class="summary" id="summary"></ol>
+    <section class="duel hidden" id="duel" aria-labelledby="duelTitle">
+      <h2 class="label" id="duelTitle">Head to head</h2>
+      <div class="duel-row"><span class="duel-who">You</span><span class="duel-score" id="duelYou">0</span></div>
+      <div class="duel-row"><span class="duel-who" id="duelThemWho">Them</span><span class="duel-score" id="duelThem">0</span></div>
+      <p class="meta" id="duelLine"></p>
+    </section>
     <div class="post" id="postBox">
       <label class="label" for="playerName">Name for the board</label>
       <div class="post-row">
