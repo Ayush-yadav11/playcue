@@ -187,85 +187,153 @@ const GENRE_LABELS = {
   'indian-pop': 'Indian Pop', pakistani: 'Pakistani',
 };
 
+// ---------- pages ------------------------------------------------------------
+// Four documents: home, daily, play, score. Each one is a real page, so back and
+// forward are the browser's own and every view can be linked.
+const PAGE = (document.body && document.body.dataset.page) || 'home';
+const RUN_KEY = 'playcue:run';
+const ROOT = PAGE === 'home' ? '' : '/';
+const asset = (path) => ROOT + path;
+const go = (path) => { location.assign(path); };
+// bind only if the element is on this page
+const on = (id, ...args) => { const el = $(id); if (el) el.addEventListener(...args); };
+
 // ---------- boot ------------------------------------------------------------
 async function boot() {
-  try {
-    const res = await fetch('songs.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    state.catalogue = (Array.isArray(data) ? data : data.songs || []).filter(
-      (s) => s && s.title && s.artist && s.preview
-    );
-  } catch (err) {
-    $('poolInfo').textContent = 'Could not load songs.json. Serve this folder over http (see the README).';
-    $('start').disabled = true;
-    return;
-  }
-
-  await loadPlaylists();
-  await loadCategories();
-
-  const years = state.catalogue.map((s) => s.year).filter((y) => y > 0);
-  if (years.length) {
-    YEAR_MIN = Math.min(...years);
-    YEAR_MAX = Math.max(...years);
-  }
-
-  const stored = loadJSON(STORE.settings, {}) || {};
-  state.filters = Object.assign(
-    { genres: [], cats: [], artists: [], yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
-    stored
-  );
-  state.filters.cats = Array.isArray(state.filters.cats) ? state.filters.cats : [];
-  state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
-    ? state.filters.playlist
-    : null;
-  // a shared link carries the pool, so a friend plays the same songs and posts
-  // to the same board rather than a fresh random one
-  let sharedPool = new URLSearchParams(location.search).get('pool');
-  if (sharedPool === 'all') sharedPool = ALL_POOL;
-  if (sharedPool && (sharedPool === ALL_POOL || state.playlists.some((p) => p.slug === sharedPool))) {
-    state.playlist = sharedPool;
-    state.filters.playlist = sharedPool;
-  }
-  state.filters.genres = (state.filters.genres || []).filter((g) =>
-    state.catalogue.some((s) => s.genre === g)
-  );
-  // an older build stored era chips; fold them into the year range
-  if (state.filters.yearFrom == null && state.filters.yearTo == null && Array.isArray(stored.eras) && stored.eras.length) {
-    const picked = stored.eras.map((l) => ERA_BUCKETS.find((b) => b.label === l)).filter(Boolean);
-    if (picked.length) {
-      state.filters.yearFrom = Math.min(...picked.map((b) => b.from));
-      state.filters.yearTo = Math.max(...picked.map((b) => b.to));
+  if (PAGE !== 'score') {
+    try {
+      const res = await fetch(asset('songs.json'), { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      state.catalogue = (Array.isArray(data) ? data : data.songs || []).filter(
+        (s) => s && s.title && s.artist && s.preview
+      );
+    } catch (err) {
+      const info = $('poolInfo');
+      if (info) info.textContent = 'Could not load songs.json. Serve this folder over http (see the README).';
+      const startBtn = $('start');
+      if (startBtn) startBtn.disabled = true;
+      return;
     }
-  }
-  if (state.filters.yearFrom != null) state.filters.yearFrom = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearFrom));
-  if (state.filters.yearTo != null) state.filters.yearTo = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearTo));
-  if (typeof state.filters.artist === 'string' && state.filters.artist) {
-    state.filters.artists = [state.filters.artist];
-  }
-  delete state.filters.artist;
-  state.filters.artists = (state.filters.artists || []).filter((a) =>
-    state.catalogue.some((s) => artistKeyOf(s) === a)
-  );
 
-  $('bestScore').textContent = fmt(loadJSON(STORE.best, 0));
+    await loadPlaylists();
+    await loadCategories();
+
+    const years = state.catalogue.map((s) => s.year).filter((y) => y > 0);
+    if (years.length) {
+      YEAR_MIN = Math.min(...years);
+      YEAR_MAX = Math.max(...years);
+    }
+
+    const stored = loadJSON(STORE.settings, {}) || {};
+    state.filters = Object.assign(
+      { genres: [], cats: [], artists: [], yearFrom: null, yearTo: null, hitsOnly: false, explicitOk: true },
+      stored
+    );
+    state.filters.cats = Array.isArray(state.filters.cats) ? state.filters.cats : [];
+    state.playlist = state.playlists.some((p) => p.slug === state.filters.playlist)
+      ? state.filters.playlist
+      : null;
+    let sharedPool = new URLSearchParams(location.search).get('pool');
+    if (sharedPool === 'all') sharedPool = ALL_POOL;
+    if (sharedPool && (sharedPool === ALL_POOL || state.playlists.some((p) => p.slug === sharedPool))) {
+      state.playlist = sharedPool;
+      state.filters.playlist = sharedPool;
+    }
+    state.filters.genres = (state.filters.genres || []).filter((g) =>
+      state.catalogue.some((s) => s.genre === g)
+    );
+    if (state.filters.yearFrom == null && state.filters.yearTo == null && Array.isArray(stored.eras) && stored.eras.length) {
+      const picked = stored.eras.map((l) => ERA_BUCKETS.find((b) => b.label === l)).filter(Boolean);
+      if (picked.length) {
+        state.filters.yearFrom = Math.min(...picked.map((b) => b.from));
+        state.filters.yearTo = Math.max(...picked.map((b) => b.to));
+      }
+    }
+    if (state.filters.yearFrom != null) state.filters.yearFrom = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearFrom));
+    if (state.filters.yearTo != null) state.filters.yearTo = Math.max(YEAR_MIN, Math.min(YEAR_MAX, state.filters.yearTo));
+    if (typeof state.filters.artist === 'string' && state.filters.artist) {
+      state.filters.artists = [state.filters.artist];
+    }
+    delete state.filters.artist;
+    state.filters.artists = (state.filters.artists || []).filter((a) =>
+      state.catalogue.some((s) => artistKeyOf(s) === a)
+    );
+
+    const wanted = state.filters.playlist;
+    if (wanted === ALL_POOL || state.playlists.some((p) => p.slug === wanted)) state.playlist = wanted;
+  }
+
+  const bestEl = $('bestScore');
+  if (bestEl) bestEl.textContent = fmt(loadJSON(STORE.best, 0));
   const stepBtn = $('extend');
   if (stepBtn) stepBtn.textContent = '+' + label(CONFIG.stepPressMs);
-  renderPayTable();
-  wireOptions();
-  loadImported();
-  // a saved pool may be the union or a playlist that lives in Supabase, so it
-  // can only be re-applied once those are loaded
-  const wanted = state.filters.playlist;
-  if (wanted === ALL_POOL || state.playlists.some((p) => p.slug === wanted)) state.playlist = wanted;
-  buildFilters();
-  buildPlaylistChips();
+
+  wire();
+
+  if (PAGE === 'home') {
+    renderPayTable();
+    wireOptions();
+    loadImported();
+    buildFilters();
+    buildPlaylistChips();
+    await ensurePlaylist(state.playlist);
+    await refreshPool();
+    loadDaily();
+  } else if (PAGE === 'daily') {
+    await loadDaily();
+    renderDailyBoard();
+  } else if (PAGE === 'play') {
+    await startFromUrl();
+  } else if (PAGE === 'score') {
+    bootScore();
+  }
+}
+
+// the daily page's own board, under the card
+async function renderDailyBoard() {
+  return loadDailyBoard();
+}
+
+// /play/ reads what it was asked to play from the URL
+async function startFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const ch = params.get('ch');
+  const daily = params.get('daily');
+  if (ch) {
+    const parsed = parseChallenge(location.search);
+    if (parsed) {
+      state.challenge = parsed;
+      const head = $('challengeHead');
+      if (head) {
+        head.classList.remove('hidden');
+        head.textContent = (parsed.name || 'A friend') + ' got ' + fmt(parsed.score) + ' on these five songs.';
+      }
+      startRun(true, parsed.songs, { challenge: true });
+      return;
+    }
+  }
+  if (daily) {
+    const songs = await dailySet(daily);
+    if (songs.length >= DAILY_SONGS) {
+      startRun(true, songs, { daily });
+      return;
+    }
+  }
   await ensurePlaylist(state.playlist);
   await refreshPool();
-  wire();
-  readChallenge();
-  loadDaily();
+  startRun(true);
+}
+
+// /score/ draws the run handed over by the round
+function bootScore() {
+  let rec = null;
+  try { rec = JSON.parse(sessionStorage.getItem(RUN_KEY) || 'null'); } catch (_) { rec = null; }
+  if (!rec || !rec.results || !rec.results.length) {
+    go('/');
+    return;
+  }
+  renderScore(rec);
 }
 
 // the scoring rule, shown rather than explained
@@ -287,7 +355,7 @@ function renderPayTable() {
 // ---------- playlists -------------------------------------------------------
 async function loadPlaylists() {
   try {
-    const res = await fetch('playlists/index.json', { cache: 'no-cache' });
+    const res = await fetch(asset('playlists/index.json'), { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     state.playlists = (Array.isArray(data) ? data : data.playlists || []).filter((p) => p && p.slug);
@@ -301,7 +369,7 @@ async function loadPlaylists() {
 // worked out from the pool that is loaded, never taken from the file.
 async function loadCategories() {
   try {
-    const res = await fetch('categories.json', { cache: 'no-cache' });
+    const res = await fetch(asset('categories.json'), { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     state.categories = (data.categories || []).filter((c) => c && c.slug);
@@ -482,7 +550,7 @@ async function ensurePlaylist(slug) {
   if (!slug) return null;
   if (state.playlistSongs.has(slug)) return state.playlistSongs.get(slug);
   try {
-    const res = await fetch('playlists/' + slug + '.json', { cache: 'no-cache' });
+    const res = await fetch(asset('playlists/' + slug + '.json'), { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     const songs = (Array.isArray(data) ? data : data.songs || []).filter(
@@ -788,7 +856,7 @@ function wireOptions() {
     state.artistsShown = 6;
     renderArtists();
   });
-  $('artistMore').addEventListener('click', () => {
+  on('artistMore', 'click', () => {
     state.artistsShown += 20;
     renderArtists();
   });
@@ -866,6 +934,7 @@ async function refreshPool() {
 
   // a filter that the loaded pool cannot satisfy is dropped, not left to
   // silently empty the pool
+  if (!$('genres') && !$('cats') && !$('artistList')) return;
   const present = new Set(base.map((song) => song.genre || 'other'));
   const kept = state.filters.genres.filter((g) => present.has(g));
   if (kept.length !== state.filters.genres.length) {
@@ -954,9 +1023,10 @@ async function refreshPool() {
 
   // a two song pool still makes a run, it is just a short one
   const enough = state.pool.length >= 2;
-  $('start').disabled = !enough;
-  const where = state.playlist === ALL_POOL ? 'every pool' : list ? poolLabel(list) : 'the English catalogue';
-  $('poolInfo').textContent = enough
+  const startBtn = $('start');
+  if (startBtn) startBtn.disabled = !enough;
+  const info = $('poolInfo');
+  if (info) info.textContent = enough
     ? fmt(state.pool.length) + ' songs in ' + where + (state.pool.length < CONFIG.songsPerRun ? ', a short run of ' + state.pool.length : '')
     : 'That pool has ' + state.pool.length + ' songs, pick a wider filter.';
 }
@@ -1045,52 +1115,11 @@ function buildClipStartSeg() {
   }
 }
 
-// ---------- browser history ---------------------------------------------------
-// The screens are history entries, so the browser's own back button walks the
-// app instead of leaving the site: game -> setup -> home.
-// Home is '#home', not '#start': the Start button has that id, and the browser
-// would focus it and scroll to it on load.
-const hashOf = (name) => '#' + (name === 'start' ? 'home' : name);
-
-function pushScreen(name, from) {
-  const st = { screen: name, from: from || null };
-  if (history.state && history.state.screen === name) return;
-  try { history.pushState(st, '', hashOf(name)); } catch (_) { /* file:// */ }
-}
-
-function replaceScreen(name, from) {
-  try { history.replaceState({ screen: name, from: from || null }, '', hashOf(name)); } catch (_) {}
-}
-
-function exitRun() {
-  stopRevealAudio();
-  AudioKit.stop();
-  state.run = null;
-  state.current = null;
-  // the run entry was pushed from setup, so back is the honest way out
-  if (history.state && history.state.from === 'setup') history.back();
-  else { showSetup(false); replaceScreen('setup', 'start'); }
-}
-
-function onPopState() {
-  const st = history.state || {};
-  const name = st.screen || 'start';
-  if (name === 'game' && state.run) { showGameScreen(); return; }
-  if (name === 'end' && state.run) { showGameScreen(); endRun(); return; }
-  if (name === 'setup') { showSetup(false); return; }
-  showStart(false);
-}
-
-function showGameScreen() {
-  document.body.dataset.screen = 'game';
-  setGround(groundOf(state.run.index));
-  $('screen-start').classList.add('hidden');
-  $('screen-setup').classList.add('hidden');
-  $('screen-end').classList.add('hidden');
-  $('screen-game').classList.remove('hidden');
-}
-
-function showSetup(record) {
+// ---------- moving between pages ---------------------------------------------
+// Home keeps its two views in one document (the start screen and the setup for a
+// run); the round and the score are their own pages.
+function showSetup() {
+  if (PAGE !== 'home') { go('/'); return; }
   mountOptions($('setupOptsHost'));
   buildClipStartSeg();
   renderClipStartNote();
@@ -1098,23 +1127,36 @@ function showSetup(record) {
   setGround(0);
   window.scrollTo(0, 0);
   $('screen-start').classList.add('hidden');
-  $('screen-end').classList.add('hidden');
-  $('screen-game').classList.add('hidden');
   $('screen-setup').classList.remove('hidden');
   refreshPool();
-  if (record !== false) pushScreen('setup', 'start');
 }
 
-function showStart(record) {
+function showStart() {
+  if (PAGE !== 'home') { go('/'); return; }
   document.body.dataset.screen = 'start';
   setGround(0);
   window.scrollTo(0, 0);
   $('screen-setup').classList.add('hidden');
-  $('screen-game').classList.add('hidden');
-  $('screen-end').classList.add('hidden');
   $('screen-start').classList.remove('hidden');
   refreshPool();
-  if (record !== false) pushScreen('start');
+}
+
+// the setup is a choice of pool and clip length; the round itself lives at /play/
+function beginRound() {
+  if (PAGE !== 'home') return;
+  const pool = state.playlist;
+  go('/play/' + (pool ? '?pool=' + encodeURIComponent(pool) : ''));
+}
+
+function exitRun() {
+  stopRevealAudio();
+  AudioKit.stop();
+  go('/');
+}
+
+function showGameScreen() {
+  document.body.dataset.screen = 'game';
+  setGround(groundOf(state.run.index));
 }
 
 function startRun(record, dealt, opts) {
@@ -1128,16 +1170,11 @@ function startRun(record, dealt, opts) {
   if (statsPanel) statsPanel.classList.add('hidden');
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
-  document.body.dataset.screen = 'game';
-  $('roundTotal').textContent = ' / ' + songs.length;
-  $('maxScore').textContent = ' / ' + fmt(songs.length * CONFIG.topPoints);
-  $('screen-start').classList.add('hidden');
-  $('screen-setup').classList.add('hidden');
-  $('screen-end').classList.add('hidden');
-  $('screen-game').classList.remove('hidden');
-  $('total').textContent = '0';
+  showGameScreen();
+  if ($('roundTotal')) $('roundTotal').textContent = ' / ' + songs.length;
+  if ($('maxScore')) $('maxScore').textContent = ' / ' + fmt(songs.length * CONFIG.topPoints);
+  if ($('total')) $('total').textContent = '0';
   loadRound();
-  if (record !== false) pushScreen('game', 'setup');
 }
 
 function loadRound() {
@@ -1511,8 +1548,48 @@ function nextRound() {
   }
 }
 
+// the round is over: hand it to the score page rather than drawing it here
 function endRun() {
   stopRevealAudio();
+  AudioKit.stop();
+  const run = state.run;
+  const rec = {
+    total: run.total,
+    pool: poolNow(),
+    daily: run.daily || null,
+    challenge: run.challenge && state.challenge ? { ...state.challenge } : null,
+    songs: run.songs.map((song) => ({
+      id: song.id, title: song.title, artist: song.artist, year: song.year,
+      genre: song.genre, artwork: song.artwork, preview: song.preview,
+    })),
+    results: run.results.map((row) => ({
+      id: row.song && row.song.id, ms: row.ms, correct: !!row.correct,
+      wrong: row.wrong || 0, points: row.points || 0,
+    })),
+    at: Date.now(),
+  };
+  try { sessionStorage.setItem(RUN_KEY, JSON.stringify(rec)); } catch (_) {}
+  // replace, not assign: a finished round is not a page to come back to
+  location.replace('/score/');
+}
+
+// the score page: rebuild the run it was handed, then draw it
+function renderScore(rec) {
+  const songs = rec.songs || [];
+  const byId = new Map(songs.map((song) => [String(song.id), song]));
+  state.run = {
+    songs,
+    total: rec.total || 0,
+    daily: rec.daily || null,
+    challenge: !!rec.challenge,
+    results: (rec.results || []).map((row) => ({
+      song: byId.get(String(row.id)) || { title: 'A song', artist: '' },
+      ms: row.ms, correct: !!row.correct, wrong: row.wrong || 0, points: row.points || 0,
+    })),
+  };
+  if (rec.challenge) state.challenge = rec.challenge;
+  if (rec.pool && rec.pool !== 'all') state.playlist = rec.pool;
+
   const total = state.run.total;
   const best = loadJSON(STORE.best, 0);
   if (total > best) {
@@ -1520,12 +1597,9 @@ function endRun() {
     $('bestScore').textContent = fmt(total);
   }
 
-  $('screen-game').classList.add('hidden');
-  $('screen-end').classList.remove('hidden');
   document.body.dataset.screen = 'end';
   setGround(0);
   window.scrollTo(0, 0);
-  replaceScreen('end', 'setup');
   $('finalScore').textContent = fmt(total);
 
   const max = (state.run.songs.length || CONFIG.songsPerRun) * CONFIG.topPoints;
@@ -1725,6 +1799,7 @@ const loadDaily = async () => {
 };
 
 const startDaily = async () => {
+  if (PAGE === 'home') { go('/daily/'); return; }
   dailyNote('');
   if (!state.daily) await loadDaily();
   const st = state.daily;
@@ -1733,12 +1808,7 @@ const startDaily = async () => {
     return;
   }
   if (st.played) return;
-  const songs = await dailySet(st.day);
-  if (songs.length < DAILY_SONGS) {
-    dailyNote('The daily is still dealing. Try again in a moment.', true);
-    return;
-  }
-  startRun(true, songs, { daily: st.day });
+  go('/play/?daily=' + encodeURIComponent(st.day));
 };
 
 // what the end screen says after a daily post
@@ -1750,50 +1820,18 @@ const dailyLine = (out) => {
 
 // ---------- head to head -----------------------------------------------------
 // A challenge link carries the five songs, so the friend deals exactly the same
-// five in the same order, and the score to beat.
-const readChallenge = () => {
-  const params = new URLSearchParams(location.search);
-  const ids = (params.get('d') || '').split('.').filter(Boolean);
-  if (ids.length < 2) return;
+// five in the same order, and the score to beat. It lands on /play/ with the
+// challenger already named at the top.
+const parseChallenge = (search) => {
+  const params = new URLSearchParams(search || '');
+  const ids = (params.get('ch') || '').split('.').filter(Boolean);
+  if (ids.length < 2) return null;
   const byId = new Map(state.catalogue.map((song) => [String(song.id), song]));
   const songs = ids.map((id) => byId.get(String(id))).filter(Boolean);
-  if (!songs.length) return;
+  if (!songs.length) return null;
   const score = Math.max(0, parseInt(params.get('s'), 10) || 0);
   const name = (params.get('n') || '').trim().slice(0, 16);
-  state.challenge = { songs, score, name };
-  renderChallenge();
-};
-
-const challengeNote = (text, bad) => {
-  const note = $('challengeNote');
-  if (!note) return;
-  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
-  note.textContent = text || '';
-};
-
-const renderChallenge = () => {
-  const card = $('challengeCard');
-  if (!card) return;
-  const ch = state.challenge;
-  if (!ch) {
-    card.classList.add('hidden');
-    return;
-  }
-  card.classList.remove('hidden');
-  const who = ch.name || 'A friend';
-  const from = $('challengeFrom');
-  if (from) from.textContent = ch.name ? ch.name : 'a friend';
-  const line = $('challengeLine');
-  if (line) {
-    line.textContent = who + ' got ' + fmt(ch.score) + ' on these five songs. Same five, same order. Beat it.';
-  }
-};
-
-const startChallenge = () => {
-  const ch = state.challenge;
-  if (!ch || !ch.songs.length) return;
-  challengeNote('');
-  startRun(true, ch.songs, { challenge: true });
+  return { songs, score, name };
 };
 
 // the end screen duel: both scores, and who took it
@@ -2245,11 +2283,11 @@ const postScore = async () => {
 // name that was posted, so whoever opens it plays the same five and sees both
 // scores side by side at the end.
 const shareLink = () => {
-  const base = location.origin + location.pathname;
+  const base = location.origin + '/play/';
   const songs = (state.run && state.run.songs) || [];
   if (!songs.length) return base;
   const params = new URLSearchParams();
-  params.set('d', songs.map((song) => song.id).join('.'));
+  params.set('ch', songs.map((song) => song.id).join('.'));
   params.set('s', String((state.run && state.run.total) || 0));
   let name = '';
   try { name = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
@@ -2301,27 +2339,17 @@ const shareRun = async () => {
 
 // ---------- events ----------------------------------------------------------
 function wire() {
-  $('start').addEventListener('click', showSetup);
-  $('exitRun').addEventListener('click', exitRun);
-  window.addEventListener('popstate', onPopState);
-  $('setupStart').addEventListener('click', startRun);
-  $('setupBack').addEventListener('click', showStart);
-  $('again').addEventListener('click', () => {
-    stopRevealAudio();
-    replaceScreen('start');
-    $('screen-end').classList.add('hidden');
-    $('screen-start').classList.remove('hidden');
-    document.body.dataset.screen = 'start';
-    refreshPool();
-  });
+  on('start', 'click', showSetup);
+  on('exitRun', 'click', exitRun);
+  on('setupStart', 'click', beginRound);
+  on('setupBack', 'click', showStart);
+  on('again', 'click', () => { stopRevealAudio(); go('/'); });
 
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
   const statsBtn = $('stats');
   if (statsBtn) statsBtn.addEventListener('click', toggleStats);
-  const challengeBtn = $('challenge');
-  if (challengeBtn) challengeBtn.addEventListener('click', startChallenge);
   const dailyBtn = $('daily');
   if (dailyBtn) dailyBtn.addEventListener('click', startDaily);
   const shareBtn = $('share');
@@ -2340,19 +2368,19 @@ function wire() {
   const importInput = $('importUrl');
   if (importInput) importInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') importPlaylist(); });
 
-  $('play').addEventListener('click', togglePlay);
-  $('extend').addEventListener('click', () => {
+  on('play', 'click', togglePlay);
+  on('extend', 'click', () => {
     if (!state.current) return;
     setUnlock(state.current.unlockedMs + CONFIG.stepPressMs);
   });
-  $('skip').addEventListener('click', () => {
+  on('skip', 'click', () => {
     if (!state.current || state.current.revealed) return;
     stopRevealAudio();
     reveal(0, false);
   });
-  $('next').addEventListener('click', nextRound);
+  on('next', 'click', nextRound);
 
-  $('revealPlay').addEventListener('click', async () => {
+  on('revealPlay', 'click', async () => {
     const cur = state.current;
     if (!cur) return;
     if (AudioKit.playing) {
@@ -2362,11 +2390,11 @@ function wire() {
     await playRevealSong(cur.song);
   });
 
-  $('guess').addEventListener('input', onQuery);
+  on('guess', 'input', onQuery);
   const clearBtn = $('guessClear');
   if (clearBtn) {
     const syncClear = () => { clearBtn.hidden = !$('guess').value; };
-    $('guess').addEventListener('input', syncClear);
+    on('guess', 'input', syncClear);
     clearBtn.addEventListener('click', () => {
       $('guess').value = '';
       $('guess').dispatchEvent(new Event('input', { bubbles: true }));
@@ -2375,7 +2403,7 @@ function wire() {
     syncClear();
   }
 
-  $('guess').addEventListener('keydown', (e) => {
+  on('guess', 'keydown', (e) => {
     if (e.key === 'Enter') {
       const pick = state.candidates[state.activeCandidate] || state.candidates[0];
       if (pick) {
@@ -2395,6 +2423,7 @@ function wire() {
   // drag the waveform to move the playhead, or past the edge to unlock more
   const canvas = $('wave');
   let dragging = false;
+  if (canvas) {
   const pointerMs = (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = clamp(e.clientX - rect.left, 0, rect.width);
@@ -2416,6 +2445,7 @@ function wire() {
   const endDrag = () => { dragging = false; };
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
+  }
 
   window.addEventListener('resize', drawWave);
   window.addEventListener('keydown', (e) => {
@@ -2501,12 +2531,3 @@ window.Songless = { state, CONFIG, AudioKit, worthOf, dealRun };
 
 wireSheet();
 boot();
-
-// a reload keeps the screen it was on, when that screen still makes sense
-{
-  const st = history.state || {};
-  document.body.dataset.screen = 'start';
-  if (!st.screen) replaceScreen('start');
-  else if (st.screen === 'setup') showSetup(false);
-  else if (st.screen === 'game' || st.screen === 'end') { showSetup(false); replaceScreen('setup', 'start'); }
-}

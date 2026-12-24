@@ -196,6 +196,8 @@ input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; disp
   font-weight: 900;
   letter-spacing: -0.02em;
 }
+/* a long word in the shout needs its own size, or it runs off the phone */
+.shout.compact { font-size: min(14.5vw, 112px); }
 .shout span { display: block; animation: widen 900ms var(--ease) backwards; }
 .shout span:nth-child(1) { font-stretch: 85%; font-weight: 800; }
 .shout span:nth-child(2) { font-stretch: 100%; }
