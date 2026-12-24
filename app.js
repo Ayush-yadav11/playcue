@@ -263,6 +263,7 @@ async function boot() {
   await ensurePlaylist(state.playlist);
   await refreshPool();
   wire();
+  readChallenge();
   loadDaily();
 }
 
@@ -1120,6 +1121,7 @@ function startRun(record, dealt, opts) {
   const songs = Array.isArray(dealt) && dealt.length ? dealt : dealRun();
   state.run = { songs, index: 0, total: 0, results: [] };
   if (opts && opts.daily) state.run.daily = opts.daily;
+  if (opts && opts.challenge) state.run.challenge = true;
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
   document.body.dataset.screen = 'game';
@@ -1550,6 +1552,7 @@ function endRun() {
     list.appendChild(li);
   });
 
+  renderDuel();
   setupBoard();
 }
 
@@ -1740,6 +1743,80 @@ const dailyLine = (out) => {
   return 'Posted as ' + out.name + place + streak;
 };
 
+// ---------- head to head -----------------------------------------------------
+// A challenge link carries the five songs, so the friend deals exactly the same
+// five in the same order, and the score to beat.
+const readChallenge = () => {
+  const params = new URLSearchParams(location.search);
+  const ids = (params.get('d') || '').split('.').filter(Boolean);
+  if (ids.length < 2) return;
+  const byId = new Map(state.catalogue.map((song) => [String(song.id), song]));
+  const songs = ids.map((id) => byId.get(String(id))).filter(Boolean);
+  if (!songs.length) return;
+  const score = Math.max(0, parseInt(params.get('s'), 10) || 0);
+  const name = (params.get('n') || '').trim().slice(0, 16);
+  state.challenge = { songs, score, name };
+  renderChallenge();
+};
+
+const challengeNote = (text, bad) => {
+  const note = $('challengeNote');
+  if (!note) return;
+  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
+  note.textContent = text || '';
+};
+
+const renderChallenge = () => {
+  const card = $('challengeCard');
+  if (!card) return;
+  const ch = state.challenge;
+  if (!ch) {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  const who = ch.name || 'A friend';
+  const from = $('challengeFrom');
+  if (from) from.textContent = ch.name ? ch.name : 'a friend';
+  const line = $('challengeLine');
+  if (line) {
+    line.textContent = who + ' got ' + fmt(ch.score) + ' on these five songs. Same five, same order. Beat it.';
+  }
+};
+
+const startChallenge = () => {
+  const ch = state.challenge;
+  if (!ch || !ch.songs.length) return;
+  challengeNote('');
+  startRun(true, ch.songs, { challenge: true });
+};
+
+// the end screen duel: both scores, and who took it
+const renderDuel = () => {
+  const box = $('duel');
+  if (!box) return;
+  const ch = state.challenge;
+  if (!state.run || !state.run.challenge || !ch) {
+    box.classList.add('hidden');
+    return;
+  }
+  box.classList.remove('hidden');
+  const mine = state.run.total;
+  const theirs = ch.score;
+  const who = $('duelThemWho');
+  if (who) who.textContent = ch.name || 'A friend';
+  const you = $('duelYou');
+  if (you) you.textContent = fmt(mine);
+  const them = $('duelThem');
+  if (them) them.textContent = fmt(theirs);
+  const line = $('duelLine');
+  if (!line) return;
+  const gap = Math.abs(mine - theirs);
+  if (mine === theirs) line.textContent = 'Dead level.';
+  else if (mine > theirs) line.textContent = 'You take it by ' + fmt(gap) + '.';
+  else line.textContent = (ch.name || 'They') + ' takes it by ' + fmt(gap) + '.';
+};
+
 // ---------- leaderboard ------------------------------------------------------
 const deviceId = () => {
   let id = null;
@@ -1890,6 +1967,8 @@ const setupBoard = () => {
   if (!input || !btn) return;
   btn.disabled = false;
   btn.textContent = 'Post score';
+  const shareBtn = $('share');
+  if (shareBtn) shareBtn.textContent = 'Challenge a friend';
   let saved = '';
   try { saved = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
   input.value = saved;
@@ -1963,11 +2042,20 @@ const postScore = async () => {
 // ---------- share -----------------------------------------------------------
 // The link carries the pool, so whoever opens it deals from the same songs and
 // posts to the same board.
+// The link is a duel: it carries the five songs just played, the score, and the
+// name that was posted, so whoever opens it plays the same five and sees both
+// scores side by side at the end.
 const shareLink = () => {
   const base = location.origin + location.pathname;
-  // the whole catalogue needs no parameter; a pool (or the union) travels with
-  // the link so the friend deals from the same songs and posts to the same board
-  return state.playlist ? base + '?pool=' + encodeURIComponent(state.playlist) : base;
+  const songs = (state.run && state.run.songs) || [];
+  if (!songs.length) return base;
+  const params = new URLSearchParams();
+  params.set('d', songs.map((song) => song.id).join('.'));
+  params.set('s', String((state.run && state.run.total) || 0));
+  let name = '';
+  try { name = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
+  if (name) params.set('n', name);
+  return base + '?' + params.toString();
 };
 
 const shareNote = (text, kind) => {
@@ -2031,6 +2119,8 @@ function wire() {
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
 
+  const challengeBtn = $('challenge');
+  if (challengeBtn) challengeBtn.addEventListener('click', startChallenge);
   const dailyBtn = $('daily');
   if (dailyBtn) dailyBtn.addEventListener('click', startDaily);
   const shareBtn = $('share');
