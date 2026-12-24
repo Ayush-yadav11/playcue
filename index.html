@@ -39,6 +39,17 @@
     <div class="start-side">
     <p class="lede">You hear a sliver of a song. Name it. The less you needed, the more it pays.</p>
 
+    <section class="daily" id="dailyCard" aria-labelledby="dailyTitle">
+      <div class="daily-head">
+        <h2 class="label" id="dailyTitle">Daily challenge</h2>
+        <span class="daily-date" id="dailyDate"></span>
+      </div>
+      <p class="daily-line" id="dailyLine">Five songs, the same for everyone. One try a day.</p>
+      <button id="daily" class="primary" type="button">Play today's daily</button>
+      <ol class="board-list daily-board hidden" id="dailyBoard"></ol>
+      <p class="meta" id="dailyNote"></p>
+    </section>
+
     <table class="pay">
       <thead><tr><th scope="col">You hear</th><th scope="col">It pays</th></tr></thead>
       <tbody id="payRows"></tbody>
