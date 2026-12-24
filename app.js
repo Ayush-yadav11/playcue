@@ -200,7 +200,7 @@ const on = (id, ...args) => { const el = $(id); if (el) el.addEventListener(...a
 
 // ---------- boot ------------------------------------------------------------
 async function boot() {
-  if (PAGE !== 'score') {
+  if (PAGE !== 'score' && PAGE !== 'leaderboard') {
     try {
       const res = await fetch(asset('songs.json'), { cache: 'no-cache' });
       if (!res.ok) throw new Error(res.status);
@@ -262,6 +262,13 @@ async function boot() {
 
     const wanted = state.filters.playlist;
     if (wanted === ALL_POOL || state.playlists.some((p) => p.slug === wanted)) state.playlist = wanted;
+  } else if (PAGE === 'leaderboard') {
+    await loadPlaylists();
+    let sharedPool = new URLSearchParams(location.search).get('pool');
+    if (sharedPool === 'all') sharedPool = ALL_POOL;
+    if (sharedPool && (sharedPool === ALL_POOL || state.playlists.some((p) => p.slug === sharedPool))) {
+      state.playlist = sharedPool;
+    }
   }
 
   const bestEl = $('bestScore');
@@ -287,6 +294,8 @@ async function boot() {
     await startFromUrl();
   } else if (PAGE === 'score') {
     bootScore();
+  } else if (PAGE === 'leaderboard') {
+    loadBoardKey('pool');
   }
 }
 
@@ -567,6 +576,7 @@ async function ensurePlaylist(slug) {
 function buildPlaylistChips() {
   const box = $('playlists');
   const block = $('playlistBlock');
+  if (!box || !block) return;
   box.innerHTML = '';
   if (!state.playlists.length) {
     block.classList.add('hidden');
@@ -644,6 +654,7 @@ function renderGenres() {
 
   const block = $('genreBlock');
   const box = $('genres');
+  if (!block || !box) return;
   const show = genres.length > 1;
   block.classList.toggle('hidden', !show);
   box.innerHTML = '';
@@ -1993,22 +2004,26 @@ const BOARD_GENRES = [
 const eraOf = (song) => (song && song.year ? String(Math.floor(song.year / 10) * 10) : '');
 const genreOf = (song) => String((song && song.genre) || '').toLowerCase();
 
+// the board's own name: the page already says Top scores
 const boardHeading = (key) => {
-  if (!key || key === 'pool') return 'Top scores · ' + poolName();
+  if (!key || key === 'pool') {
+    const name = poolName();
+    return name === 'all songs' ? 'All songs' : name;
+  }
   const [kind, val] = key.split(':');
   if (kind === 'era') {
     const row = BOARD_ERAS.find(([k]) => k === val);
-    return 'Top scores · the ' + (row ? row[1] : val + 's');
+    return 'the ' + (row ? row[1] : val + 's');
   }
   const row = BOARD_GENRES.find(([k]) => k === val);
-  return 'Top scores · ' + (row ? row[1] : val);
+  return row ? row[1] : val;
 };
 
 const renderBoardTabs = () => {
   const box = $('boardTabs');
   if (!box) return;
-  // the daily has one board and no tabs
-  if (!state.run || state.run.daily) {
+  // the daily has one board and no tabs; the leaderboard page always has them
+  if (PAGE !== 'leaderboard' && (!state.run || state.run.daily)) {
     box.innerHTML = '';
     box.classList.add('hidden');
     return;
@@ -2203,13 +2218,13 @@ const setupBoard = () => {
   try { saved = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
   input.value = saved;
   postNote('');
-  if (state.run && state.run.daily) {
-    state.boardKey = 'pool';
-    renderBoardTabs();
-    loadDailyBoard();
-  } else {
-    loadBoardKey(state.boardKey || 'pool');
+  const link = $('boardLink');
+  if (link) {
+    const pool = poolNow();
+    link.href = '/leaderboard/' + (pool === 'all' ? '' : '?pool=' + encodeURIComponent(pool));
+    link.classList.add('hidden');
   }
+  if ($('boardList')) loadBoardKey(state.boardKey || 'pool');
 };
 
 const postScore = async () => {
@@ -2262,13 +2277,12 @@ const postScore = async () => {
         streak: out.streak,
       });
       renderDaily();
-      const rows = await loadDailyBoard(mine);
-      if (mine) renderBoard(rows, mine, "Today's daily · " + dailyDateLabel());
+      const dailyLink = $('boardLink');
+      if (dailyLink) dailyLink.classList.remove('hidden');
     } else {
       postNote(boardLine(out), false);
-      const rows = await loadBoardKey(state.boardKey || 'pool');
-      const hit = rows.find((row) => row.name === out.name);
-      if (hit) renderBoard(rows, hit.name_key, boardHeading(state.boardKey));
+      const boardLink = $('boardLink');
+      if (boardLink) boardLink.classList.remove('hidden');
     }
   } catch (_) {
     postNote('The board is not answering right now. Your score still counts here.', true);
