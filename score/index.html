@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-ground="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff7d4d">
+<title>PlayCue — your score</title>
+<meta name="description" content="The run, the board and the challenge.">
+<meta property="og:title" content="PlayCue — your score">
+<meta property="og:description" content="The run, the board and the challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../styles.css?v=20261224s">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9835;</text></svg>">
+</head>
+<body data-page="score">
+<main id="app">
+
+  <header class="bar">
+    <a class="brand" href="/">PlayCue</a>
+    <div class="bar-facts">
+      <span id="roundProgress">Best <b id="bestScore">0</b></span>
+    </div>
+  </header>
+  <!-- END -->
+  <section id="screen-end" class="screen">
+    <div class="hero">
+      <h1 id="endHeadline">Run over</h1>
+      <div class="final"><span id="finalScore">0</span><small id="maxScore"> / 50,000</small></div>
+      <p class="meta" id="endNote"></p>
+    </div>
+    <ol class="summary" id="summary"></ol>
+    <section class="duel hidden" id="duel" aria-labelledby="duelTitle">
+      <h2 class="label" id="duelTitle">Head to head</h2>
+      <div class="duel-row"><span class="duel-who">You</span><span class="duel-score" id="duelYou">0</span></div>
+      <div class="duel-row"><span class="duel-who" id="duelThemWho">Them</span><span class="duel-score" id="duelThem">0</span></div>
+      <p class="meta" id="duelLine"></p>
+    </section>
+    <div class="post" id="postBox">
+      <label class="label" for="playerName">Name for the board</label>
+      <div class="post-row">
+        <input id="playerName" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Your name">
+        <button id="postScore" class="primary" type="button">Post score</button>
+      </div>
+      <p class="meta" id="postNote"></p>
+    </div>
+    <section class="board">
+      <h2 class="label" id="boardTitle">Top scores</h2>
+      <div class="chips board-tabs" id="boardTabs" role="group" aria-label="Boards"></div>
+      <ol class="board-list" id="boardList"></ol>
+    </section>
+    <button id="share" class="ghost" type="button">Share this board</button>
+    <p class="meta" id="shareNote"></p>
+    <button id="stats" class="ghost" type="button" aria-expanded="false" aria-controls="statsPanel">Your stats</button>
+    <section class="stats hidden" id="statsPanel" aria-labelledby="statsTitle">
+      <h2 class="label" id="statsTitle">Your record</h2>
+      <p class="stats-line" id="statsNailed"></p>
+      <ol class="stats-songs" id="statsSongs"></ol>
+      <p class="stats-line" id="statsStreak"></p>
+      <p class="stats-line" id="statsDecade"></p>
+      <p class="meta" id="statsNote"></p>
+    </section>
+</main>
+<script type="module" src="../app.js?v=20261224s"></script>
+</body>
+</html>
