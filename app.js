@@ -84,6 +84,14 @@ const startsAtWord = (hay, needle) => {
   return false;
 };
 
+// one pixel figure per game moment, sweeping across the screen; it never
+// takes a tap and never waits to be finished
+function sprites(name) {
+  try {
+    if (window.PlayCueSprites) window.PlayCueSprites.play(name);
+  } catch (e) {}
+}
+
 function scoreSong(song, q) {
   if (!q) return 0;
   const title = normalize(song.title);
@@ -1070,6 +1078,7 @@ function loadRound() {
   renderClip();
   AudioKit.prefetch(song);
   AudioKit.prefetch(state.run.songs[state.run.index + 1]);
+  sprites('waiting');
 }
 
 function buildPresets() {
@@ -1259,6 +1268,7 @@ async function togglePlay() {
     $('playIcon').dataset.icon = 'stop';
     $('playText').textContent = 'Playing ' + label(to - from);
     animateWave();
+    sprites('listening');
   }
 }
 
@@ -1289,6 +1299,11 @@ function renderCandidates() {
 
 function onQuery() {
   const value = $('guess').value;
+  const cur = state.current;
+  if (cur && !cur.searched && value.trim()) {
+    cur.searched = true;
+    sprites('searching');
+  }
   state.candidates = findCandidates(value);
   state.activeCandidate = state.candidates.length ? 0 : -1;
   if (!value.trim()) {
@@ -1330,6 +1345,7 @@ function submitGuess(song) {
   $('feedback').textContent =
     'Not it. −' + CONFIG.penaltyPerWrong + ' points, keep going.';
   renderClip();
+  sprites('wrong');
 }
 
 // ---------- reveal ----------------------------------------------------------
@@ -1383,6 +1399,7 @@ function reveal(points, correct) {
   const wave = $('wave');
   if (wave && wave.parentElement !== $('revealWave')) $('revealWave').appendChild(wave);
   $('revealBadge').textContent = correct ? 'Named it' : 'Skipped';
+  if (correct) sprites('correct');
   $('art').src = (song.artwork || '').replace('300x300bb', '600x600bb');
   $('art').alt = song.title;
   $('revealTitle').textContent = song.title;
@@ -1420,6 +1437,7 @@ function endRun() {
   $('screen-game').classList.add('hidden');
   $('screen-end').classList.remove('hidden');
   document.body.dataset.screen = 'end';
+  sprites('end');
   setGround(0);
   window.scrollTo(0, 0);
   replaceScreen('end', 'setup');
@@ -1486,6 +1504,7 @@ function wire() {
   $('skip').addEventListener('click', () => {
     if (!state.current || state.current.revealed) return;
     stopRevealAudio();
+    sprites('skip');
     reveal(0, false);
   });
   $('next').addEventListener('click', nextRound);
