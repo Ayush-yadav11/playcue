@@ -1122,6 +1122,7 @@ function startRun(record, dealt, opts) {
   state.run = { songs, index: 0, total: 0, results: [] };
   if (opts && opts.daily) state.run.daily = opts.daily;
   if (opts && opts.challenge) state.run.challenge = true;
+  state.boardKey = 'pool';
   // a narrow filter (one artist, a small playlist) can leave fewer than five
   // songs; the run is as long as the pool allows and the ceiling follows it
   document.body.dataset.screen = 'game';
@@ -1817,6 +1818,80 @@ const renderDuel = () => {
   else line.textContent = (ch.name || 'They') + ' takes it by ' + fmt(gap) + '.';
 };
 
+// ---------- boards -----------------------------------------------------------
+// The pool board is what a run posts to. The decade and genre boards are views
+// over the same rows, filtered by the years and genres the run dealt, so nothing
+// is posted twice and no score lands on a board it was not played for.
+//
+// Only boards the catalogue can actually fill are shown: each of these carries
+// at least fifty playable songs. Re-derive the lists if the catalogue grows.
+const BOARD_ERAS = [
+  ['1950', '50s'], ['1960', '60s'], ['1970', '70s'], ['1980', '80s'],
+  ['1990', '90s'], ['2000', '00s'], ['2010', '10s'], ['2020', '20s'],
+];
+const BOARD_GENRES = [
+  ['bollywood', 'Bollywood'], ['pop', 'Pop'], ['rock', 'Rock'], ['alt', 'Alt'],
+  ['hiphop', 'Hip-hop'], ['country', 'Country'], ['dance', 'Dance'],
+  ['rnb', 'R&B'], ['indian-pop', 'Indian pop'], ['pakistani', 'Pakistani'],
+];
+
+const eraOf = (song) => (song && song.year ? String(Math.floor(song.year / 10) * 10) : '');
+const genreOf = (song) => String((song && song.genre) || '').toLowerCase();
+
+const boardHeading = (key) => {
+  if (!key || key === 'pool') return 'Top scores · ' + poolName();
+  const [kind, val] = key.split(':');
+  if (kind === 'era') {
+    const row = BOARD_ERAS.find(([k]) => k === val);
+    return 'Top scores · the ' + (row ? row[1] : val + 's');
+  }
+  const row = BOARD_GENRES.find(([k]) => k === val);
+  return 'Top scores · ' + (row ? row[1] : val);
+};
+
+const renderBoardTabs = () => {
+  const box = $('boardTabs');
+  if (!box) return;
+  // the daily has one board and no tabs
+  if (!state.run || state.run.daily) {
+    box.innerHTML = '';
+    box.classList.add('hidden');
+    return;
+  }
+  box.classList.remove('hidden');
+  const key = state.boardKey || 'pool';
+  box.innerHTML = '';
+  const chip = (k, text) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip';
+    btn.textContent = text;
+    btn.setAttribute('aria-pressed', String(k === key));
+    btn.addEventListener('click', () => loadBoardKey(k));
+    box.appendChild(btn);
+  };
+  chip('pool', 'This pool');
+  BOARD_ERAS.forEach(([k, text]) => chip('era:' + k, text));
+  BOARD_GENRES.forEach(([k, text]) => chip('genre:' + k, text));
+};
+
+const loadBoardKey = async (key, mineKey) => {
+  state.boardKey = key || 'pool';
+  renderBoardTabs();
+  if (state.boardKey === 'pool') return loadBoard(mineKey);
+  const [kind, val] = state.boardKey.split(':');
+  const fn = kind === 'era' ? 'board_era' : 'board_genre';
+  try {
+    const rows = await boardCall(fn, { p_key: val, p_limit: BOARD.limit });
+    const list = Array.isArray(rows) ? rows : [];
+    renderBoard(list, mineKey, boardHeading(state.boardKey));
+    return list;
+  } catch (_) {
+    boardDown();
+    return [];
+  }
+};
+
 // ---------- leaderboard ------------------------------------------------------
 const deviceId = () => {
   let id = null;
@@ -1895,7 +1970,7 @@ const renderBoard = (rows, mineKey, heading) => {
   if (!rows.length) {
     const li = document.createElement('li');
     li.className = 'board-empty';
-    li.textContent = 'No scores on this pool yet. Yours can be the first.';
+    li.textContent = 'No scores on this board yet. Yours can be the first.';
     list.appendChild(li);
     return;
   }
@@ -1973,8 +2048,13 @@ const setupBoard = () => {
   try { saved = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
   input.value = saved;
   postNote('');
-  if (state.run && state.run.daily) loadDailyBoard();
-  else loadBoard();
+  if (state.run && state.run.daily) {
+    state.boardKey = 'pool';
+    renderBoardTabs();
+    loadDailyBoard();
+  } else {
+    loadBoardKey(state.boardKey || 'pool');
+  }
 };
 
 const postScore = async () => {
@@ -1999,7 +2079,7 @@ const postScore = async () => {
           p_mistakes: mistakes,
           p_device: deviceId(),
         })
-      : await boardCall('submit_score', {
+      : await boardCall('submit_score_boards', {
           p_name: name,
           p_score: state.run.total,
           p_clip_ms: floorMs(),
@@ -2007,6 +2087,8 @@ const postScore = async () => {
           p_songs: state.run.results.length,
           p_pool: poolNow(),
           p_device: deviceId(),
+          p_eras: [...new Set(state.run.songs.map(eraOf).filter(Boolean))],
+          p_genres: [...new Set(state.run.songs.map(genreOf).filter(Boolean))],
         });
     if (!out || !out.ok) {
       postNote(boardError(out && out.error), true);
@@ -2029,9 +2111,9 @@ const postScore = async () => {
       if (mine) renderBoard(rows, mine, "Today's daily · " + dailyDateLabel());
     } else {
       postNote(boardLine(out), false);
-      const rows = await loadBoard();
+      const rows = await loadBoardKey(state.boardKey || 'pool');
       const hit = rows.find((row) => row.name === out.name);
-      if (hit) renderBoard(rows, hit.name_key);
+      if (hit) renderBoard(rows, hit.name_key, boardHeading(state.boardKey));
     }
   } catch (_) {
     postNote('The board is not answering right now. Your score still counts here.', true);

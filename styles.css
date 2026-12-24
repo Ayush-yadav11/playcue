@@ -723,6 +723,9 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .duel-score { font: 700 26px/1 var(--display, var(--sans)); }
 .duel #duelLine { margin-top: 12px; }
 
+.board-tabs { margin: 10px 0 14px; }
+.board-tabs .chip { font-size: 15px; }
+
 #share { margin: 0 0 8px; }
 #shareNote { margin-bottom: 28px; }
 #shareNote.good { color: var(--fg); }
