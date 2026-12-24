@@ -1735,11 +1735,24 @@ const shareLink = () => {
   return state.playlist ? base + '?pool=' + encodeURIComponent(state.playlist) : base;
 };
 
-const shareNote = (text, bad) => {
+const shareNote = (text, kind) => {
   const note = $('shareNote');
   if (!note) return;
-  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
+  note.className = 'meta' + (kind ? ' ' + kind : '');
   note.textContent = text || '';
+};
+
+// when neither the share sheet nor the clipboard is available the link itself
+// is the fallback: a plain tap target, not a sentence about one
+const shareNoteLink = (url) => {
+  const note = $('shareNote');
+  if (!note) return;
+  note.className = 'meta share-fallback';
+  note.textContent = '';
+  const a = document.createElement('a');
+  a.href = url;
+  a.textContent = url.replace(/^https?:\/\//, '');
+  note.appendChild(a);
 };
 
 const shareRun = async () => {
@@ -1750,7 +1763,7 @@ const shareRun = async () => {
   if (navigator.share) {
     try {
       await navigator.share({ title: 'PlayCue', text: line, url });
-      shareNote('Shared.');
+      shareNote('Shared.', 'good');
       return;
     } catch (_) {
       // the sheet was dismissed or refused; fall through to the clipboard
@@ -1758,9 +1771,9 @@ const shareRun = async () => {
   }
   try {
     await navigator.clipboard.writeText(line + ' ' + url);
-    shareNote('Link copied. Paste it anywhere.');
+    shareNote('Link copied. Paste it anywhere.', 'good');
   } catch (_) {
-    shareNote('Copy this link: ' + url, true);
+    shareNoteLink(url);
   }
 };
 
