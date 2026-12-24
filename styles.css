@@ -604,8 +604,15 @@ body[data-screen="setup"] { padding-bottom: 0; }
 .reveal-actions { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
 
 @media (min-width: 720px) {
-  .reveal { grid-template-columns: auto 1fr; align-items: end; gap: 40px; }
+  /* the cover and the song sit together in the middle of the page, text centred */
+  .reveal {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: end;
+    gap: 40px;
+  }
   .reveal img { width: min(38vh, 360px); }
+  .reveal-info { text-align: center; max-width: min(620px, 52vw); }
 }
 
 /* on a phone the way onward stays in reach under a long title */
