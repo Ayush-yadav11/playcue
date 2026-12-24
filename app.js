@@ -25,6 +25,16 @@ const STORE = {
   settings: 'songless:settings',
 };
 
+// Scores go to Supabase through two security-definer functions: submit_score
+// checks the run and the name, leaderboard hands back the best score per player.
+const BOARD = {
+  url: 'https://nxufimenvkraxjwaxxdx.supabase.co',
+  key: 'sb_publishable_FMaVi6b-LX1dnIU5JOq3DQ_PdPadmMx',
+  device: 'playcue:device',
+  name: 'playcue:name',
+  limit: 10,
+};
+
 import { AudioKit } from './audio.js';
 import { setGround, groundOf, setOpen, barCount, fitResults } from './theme.js';
 
@@ -1448,7 +1458,7 @@ function reveal(points, correct) {
   AudioKit.stop();
 
   state.run.total += points;
-  state.run.results.push({ song, points, correct, ms: cur.unlockedMs });
+  state.run.results.push({ song, points, correct, ms: cur.unlockedMs, wrong: cur.wrong.length });
   $('total').textContent = fmt(state.run.total);
 
   const recent = loadJSON(STORE.recent, []);
@@ -1529,7 +1539,171 @@ function endRun() {
     li.append(left, right);
     list.appendChild(li);
   });
+
+  setupBoard();
 }
+
+// ---------- leaderboard ------------------------------------------------------
+const deviceId = () => {
+  let id = null;
+  try { id = localStorage.getItem(BOARD.device); } catch (_) {}
+  if (!id) {
+    const raw = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    id = raw.replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+    try { localStorage.setItem(BOARD.device, id); } catch (_) {}
+  }
+  return id;
+};
+
+const boardCall = async (fn, body) => {
+  const res = await fetch(BOARD.url + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: BOARD.key,
+      Authorization: 'Bearer ' + BOARD.key,
+    },
+    body: JSON.stringify(body || {}),
+  });
+  if (!res.ok) throw new Error('board ' + res.status);
+  return res.json();
+};
+
+const poolNow = () => (state.playlist && state.playlist !== ALL_POOL ? state.playlist : 'all');
+
+const poolName = () => {
+  if (!state.playlist || state.playlist === ALL_POOL) return 'all songs';
+  const row = state.playlists.find((p) => p.slug === state.playlist);
+  return row ? row.name : state.playlist;
+};
+
+const postNote = (text, bad) => {
+  const note = $('postNote');
+  if (!note) return;
+  note.className = 'meta' + (bad ? ' bad' : text ? ' good' : '');
+  note.textContent = text || '';
+};
+
+const boardError = (code) => {
+  switch (code) {
+    case 'name_short': return 'Two letters at least.';
+    case 'name_long': return 'Sixteen characters at most.';
+    case 'rate_fast': return 'Just posted. Give it a few seconds.';
+    case 'rate_hour': return 'That is a lot of scores in one hour. Try again later.';
+    case 'score_bounds': return 'That score does not match the run, so it was not posted.';
+    case 'device': return 'This browser would not say who it is. Try a private window off.';
+    default: return 'The board did not take that. Try again in a moment.';
+  }
+};
+
+const renderBoard = (rows, mineKey) => {
+  const list = $('boardList');
+  const title = $('boardTitle');
+  if (!list || !title) return;
+  title.textContent = 'Top scores · ' + poolName();
+  list.innerHTML = '';
+  if (!rows.length) {
+    const li = document.createElement('li');
+    li.className = 'board-empty';
+    li.textContent = 'No scores on this pool yet. Yours can be the first.';
+    list.appendChild(li);
+    return;
+  }
+  rows.forEach((row) => {
+    const li = document.createElement('li');
+    li.className = 'board-row' + (mineKey && row.name_key === mineKey ? ' mine' : '');
+    const rank = document.createElement('span');
+    rank.className = 'board-rank';
+    rank.textContent = String(row.rank);
+    const name = document.createElement('span');
+    name.className = 'board-name';
+    name.textContent = row.name;
+    const clip = document.createElement('span');
+    clip.className = 'board-clip';
+    clip.textContent = label(row.clip_ms);
+    const score = document.createElement('span');
+    score.className = 'board-score';
+    score.textContent = fmt(row.score);
+    li.append(rank, name, clip, score);
+    list.appendChild(li);
+  });
+};
+
+const loadBoard = async (mineKey) => {
+  try {
+    const rows = await boardCall('leaderboard', { p_pool: poolNow(), p_limit: BOARD.limit });
+    const list = Array.isArray(rows) ? rows : [];
+    renderBoard(list, mineKey);
+    return list;
+  } catch (_) {
+    const list = $('boardList');
+    if (list) {
+      list.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'board-empty';
+      li.textContent = 'The board is not answering right now.';
+      list.appendChild(li);
+    }
+    return [];
+  }
+};
+
+const setupBoard = () => {
+  const input = $('playerName');
+  const btn = $('postScore');
+  if (!input || !btn) return;
+  btn.disabled = false;
+  btn.textContent = 'Post score';
+  let saved = '';
+  try { saved = localStorage.getItem(BOARD.name) || ''; } catch (_) {}
+  input.value = saved;
+  postNote('');
+  loadBoard();
+};
+
+const postScore = async () => {
+  const input = $('playerName');
+  const btn = $('postScore');
+  if (!input || !btn || !state.run) return;
+  const name = (input.value || '').replace(/\s+/g, ' ').trim();
+  if (name.replace(/[^\p{L}\p{N}]/gu, '').length < 2) {
+    postNote('Two letters at least.', true);
+    input.focus();
+    return;
+  }
+  btn.disabled = true;
+  postNote('Posting…');
+  const mistakes = state.run.results.reduce((n, row) => n + (row.wrong || 0), 0);
+  try {
+    const out = await boardCall('submit_score', {
+      p_name: name,
+      p_score: state.run.total,
+      p_clip_ms: floorMs(),
+      p_mistakes: mistakes,
+      p_songs: state.run.results.length,
+      p_pool: poolNow(),
+      p_device: deviceId(),
+    });
+    if (!out || !out.ok) {
+      postNote(boardError(out && out.error), true);
+      btn.disabled = false;
+      return;
+    }
+    try { localStorage.setItem(BOARD.name, name); } catch (_) {}
+    btn.textContent = 'Posted';
+    postNote(out.flagged
+      ? 'Posted as ' + out.name + '. Words like that get starred on the board.'
+      : 'Posted as ' + out.name + (out.rank ? ' · #' + out.rank : '') + '.', false);
+    const rows = await loadBoard();
+    const mine = rows.find((row) => row.name === out.name);
+    if (mine) renderBoard(rows, mine.name_key);
+  } catch (_) {
+    postNote('The board is not answering right now. Your score still counts here.', true);
+    btn.disabled = false;
+  }
+};
 
 // ---------- events ----------------------------------------------------------
 function wire() {
@@ -1549,6 +1723,15 @@ function wire() {
 
   const forgetBtn = $('forgetBtn');
   if (forgetBtn) forgetBtn.addEventListener('click', () => { if (state.playlist) forgetImport(state.playlist); });
+
+  const postBtn = $('postScore');
+  if (postBtn) postBtn.addEventListener('click', postScore);
+  const nameInput = $('playerName');
+  if (nameInput) {
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); postScore(); }
+    });
+  }
 
   const importBtn = $('importBtn');
   if (importBtn) importBtn.addEventListener('click', importPlaylist);

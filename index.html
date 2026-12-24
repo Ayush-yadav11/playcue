@@ -145,6 +145,18 @@
       <p class="meta" id="endNote"></p>
     </div>
     <ol class="summary" id="summary"></ol>
+    <div class="post" id="postBox">
+      <label class="label" for="playerName">Name for the board</label>
+      <div class="post-row">
+        <input id="playerName" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Your name">
+        <button id="postScore" class="primary" type="button">Post score</button>
+      </div>
+      <p class="meta" id="postNote"></p>
+    </div>
+    <section class="board">
+      <h2 class="label" id="boardTitle">Top scores</h2>
+      <ol class="board-list" id="boardList"></ol>
+    </section>
     <button id="again" class="primary" type="button">Play another run</button>
   </section>
 

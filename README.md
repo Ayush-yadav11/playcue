@@ -153,6 +153,32 @@ A wrong guess costs 500 and the song carries on, so guessing blind is rarely the
 
 It is a search-and-select, not free text. Every keystroke scores the catalogue against what you typed (exact title, title prefix, word boundary, artist, and so on) and shows the top matches. Tap one, or press Enter for the first. Titles are normalised first, so `The Weeknd` matches `Weeknd`, `Blinding Lights` matches `Blinding Lights (feat. ...)`, and ` - Remastered 2011` tails are ignored. See `scoreSong()` and `findCandidates()`.
 
+## Leaderboard
+
+The end of a run asks for a name and posts the score: total, the clip the run
+started at, and how many wrong guesses it took. The board shows the best score
+per player for the pool the run used.
+
+Scores live in Supabase (`scores`, `blocked_words`) behind two functions, so the
+browser never touches the tables:
+
+- `submit_score(name, score, clip_ms, mistakes, songs, pool, device)` checks the
+  name and the run, then stores the row. The score ceiling is
+  `songs * worth_ms(clip_ms)`, the same curve as `CONFIG` above, so a score above
+  what that clip could pay is refused. One post per device per 15 seconds, 20 an
+  hour, enforced in the same function.
+- `leaderboard(pool, limit)` returns the best row per name, ranked.
+
+Names are folded first (NFKC, control/zero-width/bidi characters stripped,
+Cyrillic and Greek lookalikes mapped to Latin, lowercased) and matched against
+the word list with leetspeak folded too, so `b1tch` and `f u c k` are caught.
+A flagged word is censored in place on the name that gets stored, keeping its
+first two letters: `fuck` becomes `fu**`, `asshole` becomes `as*****`. Names are
+2 to 16 characters.
+
+The word list is LDNOOBW's English and Hindi lists plus a Punjabi and romanised
+Hindi set, 633 entries.
+
 ## Deploying
 
 GitHub Pages serves this repo as is, from the root of `main`. Nothing to build. Push and it is live.
