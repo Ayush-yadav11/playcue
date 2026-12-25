@@ -820,6 +820,7 @@ function renderArtists() {
 }
 
 function syncOptions() {
+  syncHomeBoardLink();
   const fromEl = $('eraFrom');
   const toEl = $('eraTo');
   if (!fromEl || !toEl) return;
@@ -1048,6 +1049,15 @@ async function refreshPool() {
   if (info) info.textContent = enough
     ? fmt(state.pool.length) + ' songs in ' + where + (state.pool.length < CONFIG.songsPerRun ? ', a short run of ' + state.pool.length : '')
     : 'That pool has ' + state.pool.length + ' songs, pick a wider filter.';
+}
+
+// the home page's way into the board: the same link the score page offers after
+// a post, pointed at the pool the player last picked
+function syncHomeBoardLink() {
+  const link = $('homeBoardLink');
+  if (!link) return;
+  const pool = poolNow();
+  link.href = '/leaderboard/' + (pool === 'all' ? '' : '?pool=' + encodeURIComponent(pool));
 }
 
 // ---------- dealing ---------------------------------------------------------
