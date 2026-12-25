@@ -846,3 +846,23 @@ body[data-screen="setup"] { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.start-actions {
+     display: grid;
+     grid-template-columns: max-content max-content;
+}
+#homeBoardLink,
+#poolInfo {
+     grid-column: 1 / -1;
+}
+#homeBoardLink {
+     justify-self: center;
+}
+@media (max-width: 351px) {
+     .start-actions {
+            display: flex;
+     }
+     #homeBoardLink {
+            margin-inline: auto;
+     }
+}
